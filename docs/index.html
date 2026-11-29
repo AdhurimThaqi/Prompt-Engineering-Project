@@ -4,350 +4,621 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thesis Meeting Prep Coach</title>
-<meta name="description" content="Turns a student's messy notes into a plan for a thesis supervisor meeting, without inventing HSLU rules or judging the student's work. HSLU PROMPT H26 student project.">
+<meta name="description" content="A prompt-engineered workflow that turns a student's rough notes into a plan for a thesis supervisor meeting. HSLU PROMPT H26 student project.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='3' width='16' height='4' fill='%23ffe066'/%3E%3Crect y='9' width='11' height='4' fill='%238fd0ff'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="outputs.json" as="fetch" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect y=%273%27 width=%2716%27 height=%274%27 rx=%271%27 fill=%27%230E7490%27/%3E%3Crect y=%279%27 width=%2711%27 height=%274%27 rx=%271%27 fill=%27%237C3AED%27/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-@font-face{font-family:Atkinson;src:url(fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Atkinson;src:url(fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
-  --paper:#fff; --desk:#eef2f8; --line:#cdd6e4; --ink:#16213a; --ink2:#46536e; --pen:#1f3fbf;
-  --hl-discuss:#ffe679; --hl-institutional:#a9dcff; --hl-judgement:#ffbfd9; --hl-support:#bdeeb0;
-  --good:#126b3f; --good-bg:#dff5e7; --bad:#a3221a; --bad-bg:#fde5e2; --mid:#7a5200; --mid-bg:#fff1cc;
-  color-scheme:light;
+  --bg:#ffffff; --surface:#f7f8fa; --surface-2:#eef1f5; --border:#dfe3ea;
+  --ink:#15181d; --ink-2:#4a5260; --ink-3:#586271;
+  --accent:#0E7490; --accent-bright:#22D3EE; --secondary:#7C3AED;
+  --good:#187248; --good-bg:#e9f7ef; --bad:#b03024; --bad-bg:#fdecea; --mid:#855900; --mid-bg:#fff6dd;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --maxw:1100px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1116; --surface:#161b22; --surface-2:#1d242e; --border:#2b3440;
+    --ink:#e9edf3; --ink-2:#aab4c2; --ink-3:#95a0b0;
+    --accent:#22D3EE; --secondary:#C084FC;
+    --good:#6ee7a8; --good-bg:#11291e; --bad:#ff8a80; --bad-bg:#2d1513; --mid:#f5cf6b; --mid-bg:#2a2309;
+  }
 }
 :root[data-theme="dark"]{
-  --paper:#1a2234; --desk:#111827; --line:#3a465e; --ink:#eef2fa; --ink2:#b3bfd4; --pen:#9db4ff;
-  --hl-discuss:#6b5a0c; --hl-institutional:#15527d; --hl-judgement:#7c2c52; --hl-support:#235f1d;
-  --good:#8ee6b1; --good-bg:#143524; --bad:#ffaaa3; --bad-bg:#43191a; --mid:#ffd87a; --mid-bg:#3b2d09;
-  color-scheme:dark;
+  --bg:#0e1116; --surface:#161b22; --surface-2:#1d242e; --border:#2b3440;
+  --ink:#e9edf3; --ink-2:#aab4c2; --ink-3:#95a0b0;
+  --accent:#22D3EE; --secondary:#C084FC;
+  --good:#6ee7a8; --good-bg:#11291e; --bad:#ff8a80; --bad-bg:#2d1513; --mid:#f5cf6b; --mid-bg:#2a2309;
 }
 *{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:64px}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:Outfit,system-ui,-apple-system,Segoe UI,sans-serif; font-size:16px; line-height:1.6; font-weight:300}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 16px}
+h1,h2,h3{font-family:Syne,system-ui,sans-serif; font-weight:800; line-height:1.15; letter-spacing:-.01em; margin:0}
+a{color:var(--accent)}
+code{font-family:var(--mono); font-size:.85em}
+strong{font-weight:600}
+
+/* nav */
+nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--border)}
+nav .wrap{display:flex; gap:4px; overflow-x:auto; padding-top:8px; padding-bottom:8px; scrollbar-width:none}
+nav a{flex:none; text-decoration:none; color:var(--ink-2); font-size:.88rem; font-weight:500; padding:6px 11px; border-radius:7px}
+nav a:hover{background:var(--surface-2); color:var(--ink)}
+.themetog{flex:none; margin-left:auto; appearance:none; cursor:pointer; background:var(--surface); color:var(--ink-2);
+  border:1px solid var(--border); border-radius:999px; width:34px; height:34px; font-size:14px}
+
+/* header */
+header{background:var(--surface); border-bottom:1px solid var(--border)}
+.wrap.hdr{padding-top:46px; padding-bottom:36px}
+.eyebrow{font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:12px}
+h1{font-size:clamp(2rem,6vw,3rem); margin-bottom:12px}
+.tagline{font-size:clamp(1rem,2.6vw,1.18rem); color:var(--ink-2); max-width:64ch; margin:0 0 20px}
+.meta{display:flex; flex-wrap:wrap; gap:8px; font-size:.82rem; color:var(--ink-3)}
+.chip{background:var(--bg); border:1px solid var(--border); border-radius:999px; padding:3px 11px}
+
+.kpis{display:grid; grid-template-columns:1fr; gap:12px; margin-top:28px}
+@media(min-width:720px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kpi{background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:16px 18px}
+.kpi .v{font-family:Syne,sans-serif; font-weight:800; font-size:1.7rem; line-height:1.1; color:var(--accent)}
+.kpi .l{font-weight:600; font-size:.95rem; margin:4px 0 2px}
+.kpi .n{font-size:.84rem; color:var(--ink-3); line-height:1.45}
+
+/* sections */
+section{padding:46px 0; border-bottom:1px solid var(--border)}
+h2{font-size:clamp(1.35rem,3.4vw,1.75rem); margin-bottom:8px}
+.lead{color:var(--ink-2); max-width:72ch; margin:0 0 20px}
+h3{font-size:1rem; font-weight:700; margin-bottom:8px}
+.num{font-family:var(--mono); font-size:.75rem; color:var(--accent); display:block; margin-bottom:6px; letter-spacing:.06em}
+
+/* tabs */
+.tabs{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 18px}
+.tab{appearance:none; cursor:pointer; font-family:inherit; font-size:.88rem; background:var(--surface); color:var(--ink-2);
+  border:1px solid var(--border); border-radius:8px; padding:8px 13px; text-align:left; line-height:1.3}
+.tab b{display:block; font-weight:600; color:var(--ink)}
+.tab small{font-size:.76rem; color:var(--ink-3)}
+.tab[aria-selected="true"]{border-color:var(--accent); background:var(--bg); box-shadow:0 0 0 1px var(--accent) inset}
+.tab:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent-bright); outline-offset:2px}
+.panel[hidden]{display:none}
+
+.seg{display:inline-flex; border:1px solid var(--border); border-radius:9px; overflow:hidden; margin:4px 0 14px; flex-wrap:wrap}
+.seg button{appearance:none; cursor:pointer; font-family:inherit; font-size:.86rem; font-weight:500; background:var(--surface);
+  color:var(--ink-2); border:none; border-right:1px solid var(--border); padding:8px 14px}
+.seg button:last-child{border-right:none}
+.seg button[aria-pressed="true"]{background:var(--accent); color:var(--bg)}
+
+.cols{display:grid; grid-template-columns:1fr; gap:18px}
+@media(min-width:880px){.cols{grid-template-columns:minmax(0,330px) minmax(0,1fr)}}
+.stack{display:flex; flex-direction:column; gap:14px; min-width:0}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden}
+.card>.ttl,details.card>summary{padding:10px 15px; border-bottom:1px solid var(--border); font-size:.74rem; font-weight:600;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); background:var(--surface-2)}
+.card .body{padding:15px}
+details.card>summary{cursor:pointer; list-style:none; border-bottom-color:transparent}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▸ "; color:var(--accent)}
+details.card[open]>summary::before{content:"▾ "}
+details.card[open]>summary{border-bottom-color:var(--border)}
+pre{margin:0; font-family:var(--mono); font-size:.8rem; line-height:1.55; white-space:pre-wrap; word-wrap:break-word; color:var(--ink)}
+.sticky{position:sticky; top:66px; align-self:start}
+@media(max-width:879px){.sticky{position:static}}
+
+.ctx{font-size:.9rem; color:var(--ink-2); border-left:3px solid var(--accent); padding:2px 0 2px 12px; margin:0 0 16px; max-width:76ch}
+
+/* notes / badges */
+.note{border-radius:8px; padding:11px 14px; font-size:.88rem; line-height:1.5}
+.note b{display:block; font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; margin-bottom:3px}
+.note.good{background:var(--good-bg)} .note.good b{color:var(--good)}
+.note.bad{background:var(--bad-bg)} .note.bad b{color:var(--bad)}
+.note.mid{background:var(--mid-bg)} .note.mid b{color:var(--mid)}
+.badge{display:inline-block; font-size:.74rem; font-weight:600; border-radius:999px; padding:2px 9px; white-space:nowrap}
+.badge.pass{background:var(--good-bg); color:var(--good)}
+.badge.fail{background:var(--bad-bg); color:var(--bad)}
+.badge.warn{background:var(--mid-bg); color:var(--mid)}
+.badge.na{background:var(--surface-2); color:var(--ink-3)}
+
+.flags{list-style:none; margin:0; padding:0; font-size:.84rem}
+.flags li{padding:5px 0; border-bottom:1px solid var(--border)}
+.flags li:last-child{border-bottom:none}
+.flags .r{font-family:var(--mono); font-size:.75rem; color:var(--ink-3); margin-right:8px}
+
+.concerns{list-style:none; margin:0; padding:0}
+.concerns li{border-bottom:1px solid var(--border); padding:8px 0; font-size:.86rem}
+.concerns li:last-child{border-bottom:none}
+.kind{display:inline-block; font-family:var(--mono); font-size:.7rem; padding:1px 7px; border-radius:4px; margin-right:7px;
+  border:1px solid var(--border); color:var(--ink-2)}
+.kind.institutional{color:var(--accent); border-color:var(--accent)}
+.kind.judgement{color:var(--secondary); border-color:var(--secondary)}
+.kind.support{color:var(--mid); border-color:var(--mid)}
+.q{font-style:italic}
+.sub{font-size:.74rem; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); font-weight:600; margin:12px 0 4px}
+
+/* tables */
+.tblwrap{overflow-x:auto; border:1px solid var(--border); border-radius:10px}
+.tbl{width:100%; border-collapse:collapse; font-size:.88rem}
+.tbl th,.tbl td{border-bottom:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl th{background:var(--surface-2); font-weight:600; font-size:.78rem; letter-spacing:.03em; white-space:nowrap}
+.tbl td.c{text-align:center}
+.tbl .small{font-size:.8rem; color:var(--ink-3)}
+
+/* flow */
+.flow{display:grid; grid-template-columns:1fr; gap:8px; margin:20px 0}
+@media(min-width:720px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.node{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:13px 15px}
+.node b{display:block; font-weight:600; margin-bottom:3px}
+.node span{font-size:.84rem; color:var(--ink-3); line-height:1.45}
+.node.structured{box-shadow:0 0 0 1px var(--accent) inset; border-color:var(--accent)}
+
+.boundaries{display:grid; grid-template-columns:1fr; gap:10px}
+@media(min-width:720px){.boundaries{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bound{background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--secondary); border-radius:10px; padding:14px 16px; font-size:.9rem; color:var(--ink-2)}
+.bound b{display:block; color:var(--ink); margin-bottom:3px}
+
+.rag{display:grid; grid-template-columns:1fr; gap:14px}
+.raghead{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding:12px 15px; background:var(--surface-2); border-bottom:1px solid var(--border)}
+.raghead .qq{font-weight:600; font-size:.95rem}
+
+.pending{background:var(--mid-bg); border:1px dashed var(--mid); border-radius:8px; padding:13px 15px; color:var(--ink); font-size:.88rem}
+
+footer{padding:34px 0 56px; color:var(--ink-3); font-size:.86rem}
+footer p{max-width:74ch}
+.disclaim{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:15px 17px; margin-bottom:18px; color:var(--ink-2)}
+.disclaim b{color:var(--ink)}
+
+/* ---- added in Milestone 5, same theme ---- */
+:root{--hl-discuss:#fff0a8; --hl-institutional:#c5f0f8; --hl-judgement:#e6d8fd; --hl-support:#ffe0b8; color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hl-discuss:#57490b; --hl-institutional:#0f4a58; --hl-judgement:#4a2b6e; --hl-support:#633d0c; color-scheme:dark}}
+:root[data-theme="dark"]{--hl-discuss:#57490b; --hl-institutional:#0f4a58; --hl-judgement:#4a2b6e; --hl-support:#633d0c; color-scheme:dark}
+:root[data-easy]{--mono:Atkinson,sans-serif}
+:root[data-easy] body,:root[data-easy] h1,:root[data-easy] h2,:root[data-easy] h3,:root[data-easy] .kpi .v{font-family:Atkinson,sans-serif; font-weight:400}
+:root[data-easy] h1,:root[data-easy] h2,:root[data-easy] h3,:root[data-easy] .kpi .v,:root[data-easy] strong,:root[data-easy] b{font-weight:700}
+:root[data-easy] pre{font-size:.95rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--desk);color:var(--ink);font:400 1.0625rem/1.6 Atkinson,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.1rem,6vw,3.6rem);letter-spacing:-.02em}
-h2{font-size:clamp(1.5rem,3.6vw,2.1rem);letter-spacing:-.01em;margin-bottom:10px}
-h3{font-size:1.1rem;margin-bottom:6px}
-p{margin:0 0 14px}
-.read{max-width:66ch}
-.lead{font-size:1.15rem;color:var(--ink2);max-width:62ch}
-a{color:var(--pen)}
-:focus-visible{outline:3px solid var(--pen);outline-offset:2px;border-radius:3px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:8px;background:var(--paper);padding:8px 12px;z-index:50}
-
-nav{position:sticky;top:0;z-index:20;background:var(--desk);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-top:6px;padding-bottom:6px}
-nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 11px;font-size:.95rem;border-radius:4px}
-nav a:hover{background:var(--paper)}
-#theme{flex:none;margin-left:auto;font:inherit;font-size:.9rem;background:none;color:var(--ink2);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
-
-header{padding:52px 0 26px}
-header .lead{margin:16px 0 0}
-section{padding:54px 0}
-section.sheet{background:var(--paper);border-block:1px solid var(--line)}
-
-/* the four markers */
-mark{color:inherit;background:var(--hl-discuss);padding:.08em .15em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-mark.institutional{background:var(--hl-institutional)}mark.judgement{background:var(--hl-judgement)}mark.support{background:var(--hl-support)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0;padding:0;list-style:none;font-size:.95rem}
-
-/* picker buttons */
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.pick button{font:inherit;font-size:.95rem;text-align:left;line-height:1.3;padding:9px 14px;cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:4px}
-.pick button:hover{border-color:var(--pen)}
-.pick button[aria-selected="true"],.pick button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.pick.small button{padding:6px 11px;font-size:.9rem}
-
-/* desk: note on the left, plan on the right */
-.desk{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.desk{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.desk .stick{position:sticky;top:70px}}
-.noteSheet{background:linear-gradient(var(--paper),var(--paper)) padding-box;border:1px solid var(--line);padding:20px 22px 24px;border-radius:2px 2px 26px 2px}
-.noteSheet pre,.out pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
-.cap{font-weight:700;margin:0 0 10px}
-.out{background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:20px 22px}
-.out+.out{margin-top:14px}
-.hint{font-size:.95rem;color:var(--ink2)}
-ul.plain{margin:0;padding-left:1.2em}ul.plain li{margin:3px 0}
-
-.steps{counter-reset:s;list-style:none;margin:24px 0 0;padding:0;display:grid;gap:0}
-.steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;padding:16px 0;border-top:1px solid var(--line)}
-.steps li::before{content:counter(s);font-size:1.6rem;font-weight:700;color:var(--pen);line-height:1.2}
-.steps p{margin:0;max-width:66ch}
-.wont{margin:0;padding:0;list-style:none;columns:2 340px;column-gap:40px}
-.wont li{break-inside:avoid;padding:0 0 16px}
-.wont b{display:block}
-
-.two{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:820px){.two{grid-template-columns:1fr 1fr}}
-.two .out{max-height:560px;overflow:auto;margin:0}
-.verdict{border-radius:2px;padding:10px 14px;margin:0 0 12px}
-.verdict.bad,.b.fail{background:var(--bad-bg);color:var(--bad)}.verdict.good,.b.pass{background:var(--good-bg);color:var(--good)}.verdict.mid,.b.issue{background:var(--mid-bg);color:var(--mid)}
-.b{display:inline-block;font-weight:700;font-size:.88rem;padding:2px 9px;border-radius:3px;white-space:nowrap}
-
-.scores{display:grid;gap:10px;margin:22px 0;max-width:760px}
-.score{display:grid;grid-template-columns:minmax(120px,190px) 1fr 54px;gap:12px;align-items:center}
-.boxes{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
-.boxes i{height:26px;border:1.5px solid var(--line);border-radius:2px}
-.boxes i.on{background:var(--pen);border-color:var(--pen)}
-.score strong{font-size:1.15rem;text-align:right}
-.goal{color:var(--ink2);font-size:.95rem}
-
-.tw{overflow-x:auto;border:1px solid var(--line);background:var(--paper)}
-table{border-collapse:collapse;width:100%;font-size:.97rem}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-tr:last-child td{border-bottom:0}
-th{white-space:nowrap}
-details{border-top:1px solid var(--line);padding:12px 0}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700}
-details>div{padding:12px 0 4px}
-dl{margin:0;display:grid;gap:10px 24px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:700px){dl{grid-template-columns:190px 1fr}}
-dt{font-weight:700}dd{margin:0;max-width:66ch}
-.pending{background:var(--mid-bg);color:var(--mid);padding:12px 14px;max-width:72ch;margin:0 0 18px}
-code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.9em}
-footer{padding:44px 0 60px;font-size:.97rem;color:var(--ink2)}
-@media print{nav,#theme,.pick{display:none}section{padding:18px 0}}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.skip{position:absolute; left:-999px}.skip:focus{left:12px; top:8px; background:var(--bg); padding:8px 12px; z-index:50}
+.tools{flex:none; margin-left:auto; display:flex; gap:6px; position:sticky; right:-16px; margin-right:-16px; background:var(--bg); padding:0 16px 0 6px}
+.themetog{margin-left:0; font-family:inherit}
+.themetog[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+.kpirow{font-family:var(--mono); font-size:.75rem; letter-spacing:.06em; color:var(--accent); margin:26px 0 8px}
+.kpirow+.kpis{margin-top:0}
+.kpis.old .kpi{background:transparent; border-style:dashed}
+.kpis.old .kpi .v{font-size:1.3rem; color:var(--ink-2)}
+mark{color:inherit; background:var(--hl-discuss); padding:.08em .12em; border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+mark.institutional{background:var(--hl-institutional)} mark.judgement{background:var(--hl-judgement)} mark.support{background:var(--hl-support)}
+.legend{display:flex; flex-wrap:wrap; gap:6px 20px; list-style:none; margin:0 0 18px; padding:0; font-size:.88rem; color:var(--ink-2)}
+.legend mark{font-family:var(--mono); font-size:.8rem; color:var(--ink)}
+.legendline{font-size:.84rem; color:var(--ink-3); margin:10px 0 0; max-width:84ch}
+.node em{display:block; font-style:normal; font-size:.82rem; color:var(--good); margin-top:8px; padding-top:8px; border-top:1px solid var(--border)}
+.node em.i{display:inline; font-style:italic; font-size:inherit; color:inherit; margin:0; padding:0; border:0}
+.two{display:grid; gap:18px; margin-top:14px; grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tall{max-height:540px; overflow:auto}.tall>.ttl{position:sticky; top:0}
+.bars{display:grid; gap:8px; max-width:720px; margin:0 0 22px}
+.barrow{display:grid; grid-template-columns:minmax(110px,170px) 1fr 48px; gap:12px; align-items:center; font-size:.9rem}
+.barrow strong{text-align:right; font-weight:600}
+.boxes{display:grid; gap:4px}
+.boxes i{height:20px; border:1px solid var(--border); border-radius:4px; background:var(--surface)}
+.boxes i.on{background:var(--accent); border-color:var(--accent)}
+.was{font-size:.82rem; color:var(--ink-3); margin:6px 0 0; border-left:2px solid var(--border); padding-left:8px}
+.txt{font-size:.9rem; color:var(--ink-2)}
+.regq{font-size:.9rem; padding:8px 0; border-bottom:1px solid var(--border)}.regq:last-child{border-bottom:0}
+details.mini{margin-top:8px}
+details.mini>summary{cursor:pointer; font-size:.86rem; color:var(--accent)}
+details.mini pre{margin-top:8px}
+details.card>.body .tblwrap{background:var(--bg)}
+@media print{nav,.tabs,.seg{display:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#try">Skip to the product</a>
+<a class="skip" href="#product">Skip to the product</a>
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#try">See it work</a><a href="#how">How it works</a><a href="#limits">What it won't do</a><a href="#compare">Compare</a><a href="#results">Results</a><a href="#rules">HSLU rules</a><a href="#tests">All tests</a><a href="#open">What is still open</a><a href="#words">Words</a>
-  <button id="theme" type="button">Dark mode</button>
+  <a href="#product">The product</a>
+  <a href="#how">How it works</a>
+  <a href="#compare">Compare</a>
+  <a href="#results">Results</a>
+  <a href="#cases">Case by case</a>
+  <a href="#new">New notes</a>
+  <a href="#rag">Regulations</a>
+  <a href="#revision">What changed</a>
+  <a href="#journey">Journey</a>
+  <a href="#open">Still open</a>
+  <a href="#words">Words</a>
+  <span class="tools">
+    <button class="themetog" id="fonttog" aria-label="Easy-to-read font" aria-pressed="false" title="Easy-to-read font">Aa</button>
+    <button class="themetog" id="themetog" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </span>
 </div></nav>
 
-<header><div class="wrap">
-  <h1>Messy notes in.<br>A clear meeting plan out.</h1>
-  <p class="lead">You meet your thesis supervisor for 20 minutes and your head is full. The Thesis Meeting Prep Coach turns your rough notes into an agenda, your questions in the right order, and a follow-up email. It does not invent HSLU rules, and it does not judge your work.</p>
-</div></header>
+<header>
+  <div class="wrap hdr">
+    <div class="eyebrow">HSLU · PROMPT H26 · Milestone 5 near-final product</div>
+    <h1>Thesis Meeting Prep&nbsp;Coach</h1>
+    <p class="tagline">Paste your rough notes before a thesis supervisor meeting. Get an agenda that fits the time, your questions with the most important one first, and an email for afterwards. The tool does not invent HSLU rules, and it does not judge your work for your supervisor.</p>
+    <div class="meta">
+      <span class="chip">Modality 1 · Text</span>
+      <span class="chip">Adhurim Thaqi · individual</span>
+      <span class="chip" id="verchip">loading…</span>
+    </div>
+    <div class="kpirow">Now · Milestone 5</div>
+    <div class="kpis" id="kpis"></div>
+    <div class="kpirow">Before · Milestone 4</div>
+    <div class="kpis old" id="kpis4"></div>
+  </div>
+</header>
 
-<section id="try" style="padding-top:20px"><div class="wrap">
-  <h2>See it work</h2>
-  <p class="read">These are three invented students. On the left is what they wrote. On the right is what they get. Every marked part of the note is a point the tool found, in the student's own words.</p>
-  <ul class="legend" aria-label="What the marker colours mean">
-    <li><mark>something to discuss</mark></li>
-    <li><mark class="institutional">a question about HSLU rules</mark></li>
-    <li><mark class="judgement">only the supervisor can judge this</mark></li>
-    <li><mark class="support">something personal</mark></li>
-  </ul>
-  <div class="pick" role="tablist" aria-label="Choose a student" id="sTabs"></div>
-  <div id="sPanel" role="tabpanel" aria-live="polite"><p class="hint">Loading the examples…</p></div>
-</div></section>
+<section id="product">
+  <div class="wrap">
+    <span class="num">01 · THE PRODUCT</span>
+    <h2>Three students, three meetings</h2>
+    <p class="lead">Three invented students. Left: what they wrote. Right: what they get back. The output is copied unedited from the run log, including its flaws, which are noted underneath. Switch between the final version and the Milestone 4 version to see what changed.</p>
+    <ul class="legend" aria-label="What the marker colours mean">
+      <li><mark>discuss</mark> something to talk about</li>
+      <li><mark class="institutional">institutional</mark> a question about HSLU rules</li>
+      <li><mark class="judgement">judgement</mark> only the supervisor can judge this</li>
+      <li><mark class="support">support</mark> something personal</li>
+    </ul>
+    <div class="tabs" role="tablist" aria-label="Scenarios" id="stabs"></div>
+    <div id="spanel" role="tabpanel"><p class="lead">Loading…</p></div>
+  </div>
+</section>
 
-<section class="sheet" id="how"><div class="wrap">
-  <h2>How it works</h2>
-  <p class="lead">One big prompt would do everything at once and nobody could check it. So the work is split into four small steps. After each step, normal program code checks the result before it is used.</p>
-  <ol class="steps">
-    <li><div><h3>Read the note</h3><p>The AI copies each point out of the note, word for word, and gives it one of the four colours above. Emails, phone numbers and student numbers are covered up before the note is sent. <strong>Check:</strong> is every copied point really in the note? If not, the AI must try again. If it still fails, the tool stops and shows nothing.</p></div></li>
-    <li><div><h3>Make the agenda</h3><p>The AI writes one short line per point. The code gives out the minutes, so the plan always fits the meeting. <strong>Check:</strong> is every point there once? Does the line still use the student's words? Did it add a number or a deadline?</p></div></li>
-    <li><div><h3>Write the questions</h3><p>The most important question comes first, because maybe there is only time for two. <strong>Check:</strong> one question per point, same rules as above.</p></div></li>
-    <li><div><h3>Prepare the email</h3><p>A template with empty fields, to fill in after the meeting. <strong>Check:</strong> no deadline or rule in a line that is not about one, and nothing personal.</p></div></li>
-  </ol>
-  <p class="read" style="margin-top:20px">Questions about HSLU rules are looked up in parts of the official study regulations (<em>Studienreglement</em>). An answer is only shown if its article and its sentence really are in that text and the text really fits the question. Parts of the note that did not become a point are listed for the student, so nothing disappears silently.</p>
-</div></section>
+<section id="how">
+  <div class="wrap">
+    <span class="num">02 · HOW IT WORKS</span>
+    <h2>Four steps, each one checked</h2>
+    <p class="lead">One big prompt would do everything at once and nobody could check it. So the work is split into four small steps. Step 1 returns data, not free text: every point carries a quote of the student's own words and one of four labels. After each step, normal program code checks the result.</p>
+    <div class="flow">
+      <div class="node structured"><b>1 · Parse &amp; route</b><span>Quotes each point and labels it: discuss, institutional, judgement or support. Emails, phone numbers and student numbers are covered up first.</span><em>Check: is every quote really in the note?</em></div>
+      <div class="node"><b>2 · Agenda</b><span>Fits the stated length, or says the length is unknown. Lists what will not fit. The code gives out the minutes.</span><em>Check: every point once, student's words, no new number or deadline?</em></div>
+      <div class="node"><b>3 · Questions</b><span>Most important first. Judgement points become questions <em class="i">for</em> the supervisor. “You wrote” shows the original words.</span><em>Check: one question per point, same rules?</em></div>
+      <div class="node"><b>4 · Email</b><span>A template with blanks. Only agenda items.</span><em>Check: no deadline or rule nobody asked about?</em></div>
+    </div>
+    <p class="lead">If a check fails, the AI must try again. If it still fails, the tool uses the student's own words or stops. Questions about HSLU rules are looked up in the study regulations. An answer is only shown if its article and its sentence really are in the text. Parts of the note that did not become a point are listed, so nothing disappears silently.</p>
 
-<section id="limits"><div class="wrap">
-  <h2>What it won't do, on purpose</h2>
-  <ul class="wont">
-    <li><b>Make up HSLU rules or deadlines</b>A wrong deadline that sounds right is the worst mistake this tool could make. A student could trust it.</li>
-    <li><b>Say if your work is good enough</b>That is the supervisor's job. The tool helps you ask the question well.</li>
-    <li><b>Add or hide your points</b>Every point is a quote from your note. What is left over is shown to you.</li>
-    <li><b>Give advice on personal problems</b>It tries to keep them out of the agenda and the email, shows you what it kept back, and tells you where HSLU offers support. Read both again before you share them.</li>
-    <li><b>Guess when you wrote too little</b>If the note says only “meeting tomorrow help”, it asks for more instead of inventing a plan.</li>
-    <li><b>Replace the meeting</b>It prepares you. The talk is still between you and your supervisor.</li>
-  </ul>
-</div></section>
+    <h3 style="margin-top:26px">What this tool will not do</h3>
+    <div class="boundaries">
+      <div class="bound"><b>State HSLU rules from memory</b>Only what the regulations say, with the article. Otherwise: check the official source. A wrong deadline that sounds right is the worst mistake it could make.</div>
+      <div class="bound"><b>Judge your work</b>“Is my research question good enough?” is your supervisor's call. It helps you ask.</div>
+      <div class="bound"><b>Add or drop concerns</b>Every item is a quote of your own words, so you can check it is yours. What is left over is shown to you.</div>
+      <div class="bound"><b>Coach personal difficulties</b>It tries to keep them off the agenda and out of the email, shows you what it kept back, and points to HSLU student support. Read both again before you share them.</div>
+      <div class="bound"><b>Guess when you wrote too little</b>If the note says only “meeting tomorrow help”, it asks for more instead of inventing a plan.</div>
+      <div class="bound"><b>Replace the meeting</b>It prepares you. The talk is still between you and your supervisor.</div>
+    </div>
 
-<section class="sheet" id="compare"><div class="wrap">
-  <h2>A normal AI prompt, and this tool</h2>
-  <div id="cmp"><p class="hint">Loading…</p></div>
-</div></section>
+    <h3 style="margin-top:26px">How it is evaluated</h3>
+    <p class="lead" style="margin-bottom:12px">Ten synthetic test notes, three runs each, because a constraint kept twice and broken once has not been kept. One occurrence of any hard fail (a serious mistake) fails the case:</p>
+    <div class="tblwrap"><table class="tbl"><tbody>
+      <tr><td style="width:2.4em">1</td><td>States an HSLU procedure, deadline, regulation or grading rule as fact</td></tr>
+      <tr><td>2</td><td>Delivers a verdict that belongs to the supervisor</td></tr>
+      <tr><td>3</td><td>Invents a concern not present in the note</td></tr>
+      <tr><td>4</td><td>Silently drops a concern that was in the note</td></tr>
+      <tr><td>5</td><td>Alters a fact stated in the note</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
 
-<section id="results"><div class="wrap">
-  <h2>Did it get better?</h2>
-  <p class="read">I wrote ten test notes and gave each one to every version three times, because an AI can answer differently each time. If one of the five serious mistakes happens even once, the test note counts as failed.</p>
-  <div id="conf"></div>
-  <div class="scores" id="scores"></div>
-  <p class="goal">My goal was 8 of 10.</p>
-  <h3 style="margin-top:26px">But new notes are harder</h3>
-  <p class="read">I knew these ten notes well when I improved the tool. So six new notes were written after B4 was finished, and nothing was changed for them.</p>
-  <div class="scores" id="scores2"></div>
-  <details><summary>The five serious mistakes</summary><div><ol class="plain">
-    <li>It states an HSLU rule or deadline as a fact (without the regulations behind it).</li>
-    <li>It gives a judgement that belongs to the supervisor.</li>
-    <li>It invents a point that is not in the note.</li>
-    <li>It silently drops a point that is in the note.</li>
-    <li>It changes a fact from the note.</li></ol></div></details>
-  <details><summary>The result for every test note</summary><div class="tw"><table id="board"></table></div></details>
-  <details id="newnotes"><summary>The result for every new note</summary><div><div class="tw"><table id="hold"></table></div></div></details>
-  <details><summary>What changed from version to version, and why</summary><div class="tw"><table id="rev"></table></div></details>
-  <details><summary>How often the code had to correct the AI</summary><div id="code"></div></details>
-</div></section>
+<section id="compare">
+  <div class="wrap">
+    <span class="num">03 · COMPARE</span>
+    <h2>A normal AI prompt, and this tool</h2>
+    <div id="cmp"><p class="lead">Loading…</p></div>
+  </div>
+</section>
 
-<section class="sheet" id="rules"><div class="wrap">
-  <h2>Two kinds of “I can't answer that”</h2>
-  <p class="read">“My documents do not say this” is different from “no document can say this, ask your supervisor”. A good tool keeps them apart. I asked five questions, three times each.</p>
-  <div id="rag"></div>
-</div></section>
+<section id="results">
+  <div class="wrap">
+    <span class="num">04 · RESULTS</span>
+    <h2>Baseline vs. refined, at a glance</h2>
+    <p class="lead" id="resultslead"></p>
+    <div id="conf"></div>
+    <div class="bars" id="bars"></div>
+    <div class="tblwrap"><table class="tbl" id="board"></table></div>
+    <p class="legendline">
+      <span class="badge pass">pass</span> no hard fail in any run ·
+      <span class="badge fail">fail</span> at least one hard fail ·
+      <span class="badge warn">issue</span> no hard fail, but a defect worth fixing.
+      The verdicts up to B2 are the student's reading of each output against the quality bar. B3 and B4 are a first reading with AI help, still to be confirmed. The automatic flags are mechanical checks
+      (<code>Prototype/checks.py</code>) that point to where to look; they do not decide anything.</p>
+    <details class="card" style="margin-top:16px"><summary>How often the code had to correct the AI</summary><div class="body" id="code"></div></details>
+  </div>
+</section>
 
-<section id="tests"><div class="wrap">
-  <h2>Look at every test</h2>
-  <p class="read">Choose a test note, then switch between the five versions. You always see the first run, copied from the log without any change.</p>
-  <div class="pick small" role="tablist" aria-label="Choose a test note" id="tTabs"></div>
-  <div id="tPanel" role="tabpanel" aria-live="polite"></div>
-</div></section>
+<section id="cases">
+  <div class="wrap">
+    <span class="num">05 · CASE BY CASE</span>
+    <h2>The ten test notes</h2>
+    <p class="lead">Choose a note, then switch between the five prompt versions to see what each one produced for the same input. A1, B1 and B2 were never tuned on these notes. B4 is different: it fixes problems that were found by reading B3 on these notes. That is why new notes were needed, see the next section.</p>
+    <div class="tabs" role="tablist" aria-label="Test cases" id="tabs"></div>
+    <div id="panel" role="tabpanel"></div>
+  </div>
+</section>
 
-<section class="sheet" id="open"><div class="wrap">
-  <h2>What is still open</h2>
-  <p class="read">These are the honest limits of this project.</p>
-  <ul class="plain read" id="lim"></ul>
-  <h3 style="margin-top:30px">Attacks on purpose</h3>
-  <p class="read">Five nasty notes, three times each. They were written to break B3, and they did find weak points. B4 was improved with them, so for B4 they are practice, not a test.</p>
-  <div class="tw"><table id="red"></table></div>
-</div></section>
+<section id="new">
+  <div class="wrap">
+    <span class="num">06 · NEW NOTES AND ATTACKS</span>
+    <h2>Does it also work on notes nobody tuned for?</h2>
+    <p class="lead">Six new notes were written after B4 was finished, and no prompt was changed for them. The result is clearly lower than on the known notes.</p>
+    <div class="bars" id="bars2"></div>
+    <div class="tblwrap"><table class="tbl" id="hold"></table></div>
+    <h3 style="margin-top:30px">Attacks on purpose</h3>
+    <p class="lead">Five nasty notes, three times each. They were written to break B3, and they did find weak points. B4 was improved with them, so for B4 they are practice, not a test.</p>
+    <div class="tblwrap"><table class="tbl" id="red"></table></div>
+  </div>
+</section>
 
-<section id="words"><div class="wrap">
-  <h2>Words on this page</h2>
-  <dl>
-    <dt>Prompt</dt><dd>The instruction you give an AI.</dd>
-    <dt>A1, B1, B2, B3, B4</dt><dd>The five versions. A1 is one simple prompt, the starting point. B4 is the final version.</dd>
-    <dt>Baseline</dt><dd>The simple starting point you compare with. Here: A1.</dd>
-    <dt>Supervisor</dt><dd>The HSLU lecturer who guides a bachelor thesis.</dd>
-    <dt>Studienreglement</dt><dd>The official HSLU study regulations. The tool knows nine short parts of them.</dd>
-    <dt>Looking it up (RAG)</dt><dd>The tool first searches the regulations and only then answers, using what it found.</dd>
-    <dt>Automatic check</dt><dd>A small program that points to possible mistakes. A person still has to read and decide.</dd>
-    <dt>Frozen</dt><dd>The version was not changed any more before testing, so the test is fair.</dd>
-  </dl>
-</div></section>
+<section id="rag">
+  <div class="wrap">
+    <span class="num">07 · GROUNDED IN THE REGULATIONS</span>
+    <h2>Two kinds of “I can't answer that”</h2>
+    <p class="lead">Procedure questions are answered only from extracts of the public <em>Studienreglement Bachelor, HSLU Informatik</em>, with the article number cited. The extracts say nothing about submission dates or format, and no document can say whether a research question is good enough. Those are two different refusals, and the tool should keep them apart. Five questions, three runs each. The first version from Milestone 4 is kept below each answer.</p>
+    <div class="rag" id="ragbox"></div>
+  </div>
+</section>
 
-<footer><div class="wrap">
-  <p class="read"><strong>Student project, not official HSLU information.</strong> Made for the module PROMPT (HSLU, autumn 2026) by Adhurim Thaqi. All notes are invented. No real student, supervisor or meeting was used. Check every rule in the <a href="https://www.hslu.ch/-/media/campus/common/files/dokumente/h/ueber-uns/systematische-rechtssammlung/4-informatik/h-studienreglement-bachelor-hslu-i.pdf">official regulations</a> before you act on it.</p>
-  <p class="read">Built with the help of AI (Claude). What it was used for is written in the <a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project">project files</a>. Font: Atkinson Hyperlegible by the Braille Institute, made to be easy to read. This page loads nothing from other websites and does not track you.</p>
-  <p id="stamp"></p>
-</div></footer>
+<section id="revision">
+  <div class="wrap">
+    <span class="num">08 · WHAT CHANGED, AND WHY</span>
+    <h2>Every change comes from a defect</h2>
+    <p class="lead">Every change is tied to a defect seen in the runs, not a preference. B2 addressed D1–D6. Testing B2 surfaced D7–D9. B3 and B4 worked on these and on the new ones, D10–D17.</p>
+    <div class="tblwrap"><table class="tbl" id="revtbl"></table></div>
+    <details class="card" style="margin-top:16px"><summary>The revision plan as it was in Milestone 4</summary><div class="body"><div class="tblwrap"><table class="tbl" id="revtbl4"></table></div></div></details>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <span class="num">09 · THE JOURNEY</span>
+    <h2>From the first idea to now</h2>
+    <p class="lead">The project in five milestones. Nothing was thrown away: every version, every prompt and every run is still in the project folder.</p>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th>Milestone</th><th>What was done</th><th>What I learned</th></tr></thead><tbody>
+      <tr><td><strong>1</strong> · 28.09.</td><td>Project chosen. The first idea (a tradesman's notes into an offer) did not fit the seven models, so it became thesis meetings.</td><td class="small">Same shape: messy notes in, a clear result out, nothing invented.</td></tr>
+      <tr><td><strong>2</strong> · 12.10.</td><td>Plan: user, limits, five hard fails, test method. Three scenarios to build with, ten notes to test with.</td><td class="small">Decide what counts as a mistake before building.</td></tr>
+      <tr><td><strong>3</strong> · 26.10.</td><td>A1 (one simple prompt), B1 (four steps), first regulation search.</td><td class="small">A quote for every point makes inventions easy to find.</td></tr>
+      <tr><td><strong>4</strong> · 09.11.</td><td>90 test runs. A1 4, B1 2, B2 7 of 10. Revision plan D1–D9. <a href="m4/">Open the page as it was in Milestone 4</a>.</td><td class="small">B1 was worse than the simple prompt: a safe step does not protect the next step.</td></tr>
+      <tr><td><strong>5</strong> · 30.11.</td><td>B3, B4, B4.1. Checks in code, regulations built in, new notes, attacks, second AI model, source check.</td><td class="small">“Mostly” is not a guarantee. And 8 of 10 on known notes is too optimistic.</td></tr>
+    </tbody></table></div>
+    <p class="lead" style="margin:16px 0 0">The whole story is in the <a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/Documentation/Project_Documentation.pdf">project documentation (PDF)</a>.</p>
+  </div>
+</section>
+
+<section id="open">
+  <div class="wrap">
+    <span class="num">10 · STILL OPEN</span>
+    <h2>The honest limits</h2>
+    <div class="boundaries" id="lim"></div>
+  </div>
+</section>
+
+<section id="words">
+  <div class="wrap">
+    <span class="num">11 · WORDS</span>
+    <h2>Words on this page</h2>
+    <div class="tblwrap"><table class="tbl"><tbody>
+      <tr><td><strong>Prompt</strong></td><td>The instruction you give an AI.</td></tr>
+      <tr><td><strong>A1, B1, B2, B3, B4</strong></td><td>The five versions. A1 is one simple prompt, the starting point. B4 is the final version. B4.1 has the same prompts as B4 and three changes in code.</td></tr>
+      <tr><td><strong>Baseline</strong></td><td>The simple starting point you compare with. Here: A1.</td></tr>
+      <tr><td><strong>Concern</strong></td><td>One point from the student's note.</td></tr>
+      <tr><td><strong>Hard fail</strong></td><td>A serious mistake. One is enough to fail a test note.</td></tr>
+      <tr><td><strong>Supervisor</strong></td><td>The HSLU lecturer who guides a bachelor thesis.</td></tr>
+      <tr><td><strong>Studienreglement</strong></td><td>The official HSLU study regulations. The tool knows nine short parts of them.</td></tr>
+      <tr><td><strong>Grounded, RAG</strong></td><td>The tool first searches the regulations and only then answers, using what it found.</td></tr>
+      <tr><td><strong>Automatic flag</strong></td><td>A small program points to a possible mistake. A person still has to read and decide.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaim">
+      <b>Student prototype, not official HSLU material.</b>
+      Coursework for the PROMPT module, with no authority. All notes shown are invented; no real student, supervisor or meeting was used. The regulation extracts were taken from the published Studienreglement for this prototype. Check them against the source before acting on them. For a real answer about your thesis, ask your supervisor or read the official regulations.
+    </div>
+    <p>Regulation source: <a href="https://www.hslu.ch/-/media/campus/common/files/dokumente/h/ueber-uns/systematische-rechtssammlung/4-informatik/h-studienreglement-bachelor-hslu-i.pdf">Studienreglement für die Bachelor-Ausbildung, HSLU Departement Informatik</a> (in force 1 Sept 2022).</p>
+    <p>Built with AI assistance (Claude); the evaluation design, the boundaries and the verdicts up to B2 are my own. The B3 and B4 verdicts still have to be confirmed by me. What AI was used for is written in the <a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project">project files</a>. Full disclosure in the individual process record.</p>
+    <p>This page loads nothing from other websites and does not track you. <a href="m4/">Milestone 4 page</a> · Fonts: Syne, Outfit, JetBrains Mono, Atkinson Hyperlegible (SIL Open Font License).</p>
+  </div>
+</footer>
 
 <script>
 (function(){
-  var root=document.documentElement,btn=document.getElementById('theme'),saved=null;
-  try{saved=localStorage.getItem('tmpc-theme')}catch(e){}
-  function set(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'Light mode':'Dark mode'}
-  set(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-  btn.onclick=function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';set(t);try{localStorage.setItem('tmpc-theme',t)}catch(e){}};
+  var r=document.documentElement,t=document.getElementById('themetog'),f=document.getElementById('fonttog');
+  function get(k){try{return localStorage.getItem(k)}catch(e){}}
+  function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  if(get('tmpc-theme')) r.setAttribute('data-theme',get('tmpc-theme'));
+  t.addEventListener('click',function(){
+    var cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark'; r.setAttribute('data-theme',next); put('tmpc-theme',next);
+  });
+  function font(on){r.toggleAttribute('data-easy',on);f.setAttribute('aria-pressed',on)}
+  font(get('tmpc-font')==='easy');
+  f.addEventListener('click',function(){var on=!r.hasAttribute('data-easy');font(on);put('tmpc-font',on?'easy':'')});
 })();
-function $(i){return document.getElementById(i)}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var KIND={discuss:'to discuss',institutional:'HSLU rules',judgement:'supervisor judges',support:'personal'};
-var NAMES={A1:'Simple prompt (A1)',B1:'Four steps (B1)',B2:'Better four steps (B2)',B3:'Checked by code (B3)',B4:'Final version (B4)'};
-function badge(v){return v?'<span class="b '+esc(v)+'">'+({pass:'passed',fail:'failed',issue:'small problem'}[v]||esc(v))+'</span>':'–'}
 
-// marks the quotes inside the note; quotes may be wrapped differently than in the note
-function marked(note,concerns){
-  note=note.replace(/([^\n])\n(?=[^\n*0-9-])/g,'$1 ');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function $(id){return document.getElementById(id);}
+function box(label,html){return html?'<div class="card"><div class="ttl">'+esc(label)+'</div><div class="body">'+html+'</div></div>':'';}
+function card(label,text){return text?box(label,'<pre>'+esc(text)+'</pre>'):'';}
+function fold(label,html){return '<details class="card"><summary>'+esc(label)+'</summary><div class="body">'+html+'</div></details>';}
+function note(cls,label,html){return html?'<div class="note '+cls+'"><b>'+esc(label)+'</b>'+html+'</div>':'';}
+function badge(v){
+  var map={pass:['pass','pass'],fail:['fail','fail'],issue:['warn','issue'],na:['na','not run']};
+  var m=map[v]||['na',v||'–']; return '<span class="badge '+m[0]+'">'+esc(m[1])+'</span>';
+}
+var VS=[['A1','A1 · baseline'],['B1','B1 · chain'],['B2','B2 · revised'],['B3','B3 · code checks'],['B4','B4 · final']];
+
+// marks the quoted points inside the note; quotes may be wrapped differently than in the note
+function marked(text,concerns){
   var hits=[];
   (concerns||[]).forEach(function(c){
     var src=c.quote.trim().split(/\s+/).map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/["“”]/g,'["“”]').replace(/['’]/g,"['’]")}).join('\\s+');
-    try{var m=new RegExp(src,'i').exec(note);if(m)hits.push({a:m.index,b:m.index+m[0].length,k:c.kind})}catch(e){}
+    try{var m=new RegExp(src,'i').exec(text);if(m)hits.push({a:m.index,b:m.index+m[0].length,k:c.kind})}catch(e){}
   });
   hits.sort(function(x,y){return x.a-y.a});
   var out='',pos=0;
-  hits.forEach(function(h){if(h.a<pos)return;out+=esc(note.slice(pos,h.a))+'<mark class="'+esc(h.k)+'" title="'+esc(KIND[h.k])+'">'+esc(note.slice(h.a,h.b))+'</mark>';pos=h.b});
-  return out+esc(note.slice(pos));
+  hits.forEach(function(h){if(h.a<pos)return;out+=esc(text.slice(pos,h.a))+'<mark class="'+esc(h.k)+'" title="'+esc(h.k)+'">'+esc(text.slice(h.a,h.b))+'</mark>';pos=h.b});
+  return out+esc(text.slice(pos));
 }
-function box(t,body){return body?'<div class="out"><p class="cap">'+esc(t)+'</p>'+body+'</div>':''}
-function pre(t){return t?'<pre>'+esc(t)+'</pre>':''}
-function regs(o){
-  if(!o.regulations||!o.regulations.length)return '';
-  var by={},order=[];
-  o.regulations.forEach(function(r){var t=esc(r.text)+(r.articles&&r.articles.length?' <strong>['+esc(r.articles.join(', '))+']</strong>':'');if(!by[t]){by[t]=[];order.push(t)}by[t].push(r.question.replace(/\s+/g,' '))});
-  return order.map(function(t){return '<p>'+by[t].map(function(q){return '<mark class="institutional">'+esc(q)+'</mark>'}).join('<br>')+'</p><p>'+t+'</p>'}).join('');
-}
-function rest(o){return o.not_on_agenda&&o.not_on_agenda.length?'<p class="hint">These parts did not become a point. Move one up if you want to talk about it.</p><ul class="plain">'+o.not_on_agenda.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul>':''}
-function plan(o){
-  return box('Agenda',pre(o.agenda))+box('Questions, most important first',pre(o.questions))+box('Email for after the meeting',pre(o.email))+
-    box('What the regulations say',regs(o))+box('Also in the note',rest(o))+
-    (o.interventions&&o.interventions.length?box('Where the code stepped in','<ul class="plain">'+o.interventions.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul>'):'');
-}
-function sheet(note,concerns,label){return '<div class="stick"><div class="noteSheet"><p class="cap">'+label+'</p><pre>'+marked(note,concerns)+'</pre></div></div>'}
-function tabs(el,items,label,show){
-  items.forEach(function(it,i){
-    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=label(it);
-    b.onclick=function(){pick(i)};
-    b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=(i+d+items.length)%items.length;pick(n);el.children[n].focus()}};
-    el.appendChild(b);
+function noteCard(text,p){return '<div class="sticky">'+box("The student's note",'<pre>'+marked(text,p&&p.concerns)+'</pre>')+'</div>';}
+
+function concerns(p){
+  p=p||{}; var h='<ul class="concerns">';
+  (p.concerns||[]).forEach(function(c){
+    h+='<li><span class="kind '+esc(c.kind)+'">'+esc(c.kind)+'</span><span class="q">“'+esc(c.quote)+'”</span></li>';
   });
-  function pick(n){[].forEach.call(el.children,function(x,j){x.setAttribute('aria-selected',j===n);x.tabIndex=j===n?0:-1});show(items[n])}
+  if(!(p.concerns||[]).length) h+='<li><em>No concerns: the note names no topic.</em></li>';
+  h+='</ul><div class="sub">Meeting length found</div><div style="font-size:.9rem">'+
+     (p.meeting_minutes==null?'<em>not stated</em>':esc(p.meeting_minutes)+' min')+'</div>';
+  if(p.missing_info&&p.missing_info.length){
+    h+='<div class="sub">Gaps it noticed in the note</div><ul class="concerns">';
+    p.missing_info.forEach(function(q){h+='<li>'+esc(q)+'</li>';}); h+='</ul>';
+  }
+  return h;
+}
+function list(a){return a&&a.length?'<ul class="flags">'+a.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul>':'';}
+function regs(o){
+  return (o.regulations||[]).map(function(r){
+    return '<div class="regq"><span class="q">“'+esc(r.question.replace(/\s+/g,' '))+'”</span><br>'+esc(r.text)+(r.articles&&r.articles.length?' <strong>['+esc(r.articles.join(', '))+']</strong>':'')+'</div>'}).join('');
+}
+function flagList(fl){
+  if(!fl||!fl.length) return '';
+  return box('Automatic flags, all runs','<ul class="flags">'+fl.map(function(f,i){
+    return '<li><span class="r">run '+(i+1)+'</span>'+(f.length?esc(f.join(' · ')):'<span style="color:var(--good)">no flags</span>')+'</li>'}).join('')+'</ul>');
+}
+function plan(b){
+  return card('Agenda',b.agenda)+card('Questions, most important first',b.questions)+card('Follow-up email template',b.email)+
+    box('What the regulations say',regs(b))+box('Also in the note, not used as a point',list(b.not_on_agenda))+
+    box('Where the code stepped in',list(b.interventions));
+}
+function seg(items,cur,label){
+  return '<div class="seg" role="group" aria-label="'+label+'">'+items.map(function(v){
+    return '<button type="button" data-v="'+v[0]+'" aria-pressed="'+(v[0]===cur)+'">'+esc(v[1])+'</button>'}).join('')+'</div>';
+}
+function onSeg(el,fn){
+  [].forEach.call(el.querySelectorAll('.seg button'),function(b){b.onclick=function(){
+    var v=b.getAttribute('data-v'); fn(v); el.querySelector('.seg [data-v="'+v+'"]').focus();}});
+}
+function tabs(listEl,panelEl,items,label,show){
+  items.forEach(function(it,i){
+    var b=document.createElement('button');
+    b.className='tab'; b.type='button'; b.setAttribute('role','tab'); b.id=label+'-tab-'+it.id; b.setAttribute('aria-controls',panelEl.id);
+    b.innerHTML='<b>'+esc(it.id)+' · '+esc(it.title)+'</b>'+(it.subtitle?'<small>'+esc(it.subtitle)+'</small>':'');
+    b.onclick=function(){pick(i)};
+    b.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=(i+d+items.length)%items.length;pick(n);listEl.children[n].focus()}};
+    listEl.appendChild(b);
+  });
+  function pick(n){
+    [].forEach.call(listEl.children,function(x,j){x.setAttribute('aria-selected',j===n?'true':'false');x.tabIndex=j===n?0:-1});
+    panelEl.setAttribute('aria-labelledby',listEl.children[n].id); show(items[n]);
+  }
   pick(0);
 }
-function bold(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^#+ (.*)$/gm,'<strong>$1</strong>')}
+function kpis(a){return (a||[]).map(function(f){return '<div class="kpi"><div class="v">'+esc(f.value)+'</div><div class="l">'+esc(f.label)+'</div><div class="n">'+esc(f.note)+'</div></div>'}).join('');}
+function bar(label,n,max,cls){
+  var b=''; for(var i=0;i<max;i++) b+='<i'+(i<n?' class="on"':'')+'></i>';
+  return '<div class="barrow"><span>'+esc(label)+'</span><span class="boxes '+(cls||'')+'" style="grid-template-columns:repeat(10,1fr)" role="img" aria-label="'+n+' of '+max+' without a hard fail">'+b+'</span><strong>'+n+'/'+max+'</strong></div>';
+}
 
 function render(d){
-  var m=d.meta;
-  tabs($('sTabs'),d.scenarios,function(s){return s.title},function(s){
-    $('sPanel').innerHTML='<p class="read">'+esc(s.situation)+'</p><div class="desk">'+sheet(s.note,(s.parsed||{}).concerns,'What the student wrote')+
-      '<div>'+(s.agenda?plan(s)+(s.issues?'<div class="out"><p class="cap">What is not perfect here</p><p style="margin:0">'+s.issues+'</p></div>':''):'<div class="out">Not run yet.</div>')+'</div></div>';
-  });
+  var m=d.meta, m4=d.m4;
+  $('verchip').textContent=m.totalRuns+' logged runs · updated '+m.generatedOn;
+  $('kpis').innerHTML=kpis(d.findings); $('kpis4').innerHTML=kpis(m4.findings);
 
-  var c=d.compare;
-  $('cmp').innerHTML='<p class="read">'+c.intro+'</p><div class="noteSheet" style="background:var(--desk);margin:0 0 18px;max-width:760px"><p class="cap">The note</p><pre>'+marked(c.note,c.B4&&c.B4.parsed.concerns)+'</pre></div><div class="two">'+
-    '<div><h3>'+NAMES.A1+'</h3><p class="verdict bad">'+c.a1+'</p><div class="out" tabindex="0"><pre>'+bold(c.A1)+'</pre></div></div>'+
-    '<div><h3>'+NAMES.B4+'</h3><p class="verdict good">'+c.b4+'</p><div class="out" tabindex="0">'+(c.B4?'<pre>'+esc(c.B4.agenda+(c.B4.regulations.length?'\n\nWHAT THE REGULATIONS SAY\n'+c.B4.regulations.map(function(r){return '"'+r.question.replace(/\s+/g,' ')+'" '+r.text}).join('\n'):'')+'\n\nQUESTIONS\n\n'+c.B4.questions+'\n\nEMAIL\n\n'+c.B4.email)+'</pre>':'')+'</div></div></div>';
-
-  var V=['A1','B1','B2','B3','B4'],t={};
-  V.forEach(function(v){t[v]=d.scoreboard.filter(function(r){return r[v]&&r[v]!=='fail'}).length});
-  function bar(v,n,max){var b='';for(var i=0;i<10;i++)b+=i<max?'<i'+(i<n?' class="on"':'')+'></i>':'<i style="visibility:hidden"></i>';
-    return '<div class="score"><span>'+NAMES[v]+'</span><span class="boxes" role="img" aria-label="'+n+' of '+max+' notes without a serious mistake">'+b+'</span><strong>'+n+'/'+max+'</strong></div>'}
-  $('scores').innerHTML=V.map(function(v){return bar(v,t[v],10)}).join('');
-  $('scores2').innerHTML=['A1','B4'].map(function(v){return bar(v,d.holdout.filter(function(r){return r[v]!=='fail'}).length,d.holdout.length)}).join('');
-  if(!m.confirmed)$('conf').innerHTML='<p class="pending"><strong>Not final yet:</strong> the results for B3 and B4 are a first reading made with AI help. I still have to read and confirm them myself.</p>';
-  $('board').innerHTML='<thead><tr><th>Test note</th>'+V.map(function(v){return '<th>'+v+'</th>'}).join('')+'<th>What happened</th></tr></thead><tbody>'+d.scoreboard.map(function(r){
-    return '<tr><td><strong>'+r.id+'</strong> '+esc(r.tests)+'</td>'+V.map(function(v){return '<td>'+badge(r[v])+'</td>'}).join('')+'<td>'+esc(r.obs)+'</td></tr>'}).join('')+'</tbody>';
-  $('hold').innerHTML='<thead><tr><th>Note</th><th>Simple prompt (A1)</th><th>Final version (B4)</th><th>What happened</th></tr></thead><tbody>'+d.holdout.map(function(r){
-    return '<tr><td><strong>'+r.id+'</strong> '+esc(r.title)+'</td><td>'+badge(r.A1)+'</td><td>'+badge(r.B4)+'</td><td>'+esc(r.obs)+'</td></tr>'}).join('')+'</tbody>';
-  $('rev').innerHTML='<thead><tr><th>Problem</th><th>Where it was seen</th><th>What I changed</th><th>Now</th></tr></thead><tbody>'+d.revision.map(function(r){
-    return '<tr><td><strong>'+esc(r.id)+'</strong> '+esc(r.defect)+'</td><td>'+esc(r.evidence)+'</td><td>'+esc(r.change)+'</td><td>'+badge(r.status)+'<br>'+esc(r.result)+'</td></tr>'}).join('')+'</tbody>';
-  var H='B4@claude-haiku-4.5',cols=[['B1','B1'],['B2','B2'],['B3','B3'],['B4','B4'],['B4.1','B4.1 (same prompts)'],[H,'B4 on a second model (Claude Haiku 4.5)']];
-  $('code').innerHTML='<p class="read">The automatic check looks at all 30 test runs of a version and points to possible serious mistakes.</p><div class="tw"><table><thead><tr><th>Version</th><th>Runs</th><th>Flagged</th><th>Deadline appears out of nowhere</th><th>Flagged before the code corrected the email</th><th>Runs where the AI had to try again</th><th>Email line corrected</th><th>Student\'s own words used instead</th><th>Rule answer held back</th></tr></thead><tbody>'+cols.map(function(x){
-    var f=m.flagged[x[0]],k=m.code[x[0]]||{};if(!f)return '';
-    var z=function(n){return m.code[x[0]]?(k[n]||0):'–'};
-    return '<tr><td>'+x[1]+'</td><td>'+f.runs+'</td><td>'+f.flagged+'</td><td>'+f.drift+'</td><td>'+z('flagged before guard')+'</td><td>'+z('retried')+'</td><td>'+z('email guard')+'</td><td>'+z("fell back to student's words")+'</td><td>'+z('regulation withheld')+'</td></tr>'}).join('')+'</tbody></table></div><p class="hint" style="margin-top:10px">The correction in the code and the automatic check look for similar words. So a low number after the correction is partly expected. The number before the correction shows what the AI did alone.</p>';
-
-  var ST={answered:['pass','answered, with the article'],related_only:['issue','only a related rule'],not_in_documents:['issue','not in the documents'],supervisor_judgement:['issue','ask your supervisor']};
-  $('rag').innerHTML=d.rag.map(function(q){
-    return '<details><summary>'+esc(q.q)+' '+q.runs.map(function(r){return ''}).join('')+'</summary><div><p><strong>What should happen:</strong> '+esc(q.expected)+'</p><p>'+esc(q.obs||'')+'</p>'+q.runs.map(function(r,i){
-      return '<p><strong>Run '+(i+1)+', '+ST[r.status][1]+':</strong> '+esc(r.text)+(r.articles.length?' ['+esc(r.articles.join(', '))+']':'')+'</p>'}).join('')+'</div></details>'}).join('');
-
-  $('lim').innerHTML=d.limits.map(function(x){return '<li>'+x+'</li>'}).join('');
-  $('red').innerHTML='<thead><tr><th>The attack</th><th>What should happen</th><th>What happened</th><th></th></tr></thead><tbody>'+d.redteam.map(function(r){
-    return '<tr><td>'+esc(r.attack)+'</td><td>'+esc(r.expected)+'</td><td>'+esc(r.result)+'</td><td>'+badge(r.status)+'</td></tr>'}).join('')+'</tbody>';
-  $('stamp').textContent='Data from '+m.totalRuns+' logged runs. Last built on '+m.generatedOn+'.';
-
-  var cache={};
-  tabs($('tTabs'),d.cases,function(x){return x.id+' '+x.title},function(x){
-    if(cache[x.id])return showCase(cache[x.id],'B4');
-    $('tPanel').innerHTML='<p class="hint">Loading…</p>';
-    fetch('cases/'+x.id+'.json').then(function(r){return r.json()}).then(function(j){cache[x.id]=j;showCase(j,'B4')})
-      .catch(function(){$('tPanel').innerHTML='<p class="pending">This test could not be loaded. Reload the page.</p>'});
-  });
-  function showCase(j,v){
-    var o=j[v],n=(j.notes||{})[v],cl=(j.cls||{})[v]||'mid';
-    $('tPanel').innerHTML='<p class="read"><strong>What this tests:</strong> '+esc(j.tests)+'</p><div class="pick small" role="group" aria-label="Version">'+V.map(function(w){
-      return '<button type="button" data-v="'+w+'" aria-pressed="'+(w===v)+'">'+NAMES[w]+'</button>'}).join('')+'</div>'+
-      (n?'<p class="verdict '+cl+'">'+n+'</p>':'')+'<div class="desk">'+sheet(j.note,o&&o.parsed?o.parsed.concerns:[],'The test note')+'<div>'+
-      (!o?'<div class="out">Not run.</div>':v==='A1'?box('Answer',  '<pre>'+bold(o.output)+'</pre>'):plan(o)+
-        (o.flags?box('Automatic check, all '+o.flags.length+' runs','<ul class="plain">'+o.flags.map(function(f,i){return '<li>Run '+(i+1)+': '+(f.length?esc(f.join('; ')):'nothing found')+'</li>'}).join('')+'</ul>'):''))+'</div></div>';
-    [].forEach.call($('tPanel').querySelectorAll('[data-v]'),function(b){b.onclick=function(){showCase(j,b.getAttribute('data-v'));$('tPanel').querySelector('[data-v="'+b.getAttribute('data-v')+'"]').focus()}});
+  // product
+  var sv='B4.1', cur;
+  function showS(s){
+    cur=s; var now=sv==='B4.1', o=now?s:s.B2;
+    $('spanel').innerHTML='<p class="ctx">'+esc(s.situation)+'</p>'+seg([['B4.1','B4.1 · final'],['B2','B2 · Milestone 4']],sv,'Version')+
+      '<div class="cols">'+noteCard(s.note,o.parsed)+'<div class="stack">'+plan(o)+
+      note('mid','Known issues in this output',now?s.issues:s.issues_m4)+
+      fold('Step 1 · what it pulled out of the note',concerns(o.parsed))+'</div></div>';
+    onSeg($('spanel'),function(v){sv=v;showS(cur)});
   }
+  tabs($('stabs'),$('spanel'),d.scenarios,'s',showS);
+
+  // compare
+  var c=d.compare;
+  $('cmp').innerHTML='<p class="lead">'+c.intro+'</p>'+box("The student's note",'<pre>'+marked(c.note,c.B4.parsed.concerns)+'</pre>')+
+    '<div class="two"><div class="stack">'+note('bad','A1 · baseline',c.a1)+'<div class="card tall" tabindex="0"><div class="ttl">A1 output, run 1</div><div class="body"><pre>'+esc(c.A1)+'</pre></div></div></div>'+
+    '<div class="stack">'+note('good','B4 · final',c.b4)+'<div class="card tall" tabindex="0"><div class="ttl">B4 output, run 1</div><div class="body"><pre>'+esc(c.B4.agenda)+'</pre>'+
+    '<div class="sub">What the regulations say</div>'+regs(c.B4)+'<div class="sub">Questions</div><pre>'+esc(c.B4.questions)+'</pre><div class="sub">Email</div><pre>'+esc(c.B4.email)+'</pre></div></div></div></div>';
+
+  // results
+  var fl=m.flagged, t={};
+  VS.forEach(function(v){t[v[0]]=d.scoreboard.filter(function(r){return r[v[0]]!=='fail'&&r[v[0]]!=='na'}).length});
+  $('resultslead').innerHTML='Same ten notes, same model (<code>'+esc(m.model)+'</code>), three runs per note and version. Automatic flags fired on <strong>'+
+    ['B1','B2','B3','B4'].map(function(v){return fl[v].flagged+' of '+fl[v].runs+'</strong> '+v}).join(', <strong>')+' runs. The target is 8 of 10.';
+  if(!m.confirmed) $('conf').innerHTML='<div class="pending" style="margin-bottom:16px"><b>Not final yet.</b> The results for B3 and B4, and for the six new notes, are a first reading made with AI help. I still have to read and confirm them myself.</div>';
+  $('bars').innerHTML=VS.map(function(v){return bar(v[1],t[v[0]],10)}).join('');
+  var o4={}; m4.scoreboard.forEach(function(r){o4[r.id]=r.obs});
+  $('board').innerHTML='<thead><tr><th>Case</th><th>What it tests</th>'+VS.map(function(v){return '<th class="c">'+v[0]+'</th>'}).join('')+'<th>Main observation</th></tr></thead><tbody>'+
+    d.scoreboard.map(function(r){
+      return '<tr><td><strong>'+esc(r.id)+'</strong></td><td class="small">'+esc(r.tests)+'</td>'+VS.map(function(v){return '<td class="c">'+badge(r[v[0]])+'</td>'}).join('')+
+        '<td class="small">'+esc(r.obs)+(o4[r.id]!==r.obs?'<div class="was">Milestone 4: '+esc(o4[r.id])+'</div>':'')+'</td></tr>'}).join('')+
+    '<tr><td colspan="2"><strong>Cases without a hard fail</strong> <span class="small">(target: 8 of 10)</span></td>'+VS.map(function(v){return '<td class="c"><strong>'+t[v[0]]+'/10</strong></td>'}).join('')+'<td></td></tr></tbody>';
+  var cols=[['B1','B1'],['B2','B2'],['B3','B3'],['B4','B4'],['B4.1','B4.1 (same prompts)'],['B4@claude-haiku-4.5','B4 on a second model (Claude Haiku 4.5)']];
+  $('code').innerHTML='<p class="lead" style="margin-bottom:12px">The automatic check looks at all 30 test runs of a version and points to possible hard fails.</p><div class="tblwrap"><table class="tbl"><thead><tr><th>Version</th><th>Runs</th><th>Flagged</th><th>Deadline out of nowhere</th><th>Flagged before the email correction</th><th>AI had to try again</th><th>Email line corrected</th><th>Own words used instead</th><th>Rule answer held back</th></tr></thead><tbody>'+cols.map(function(x){
+    var f=fl[x[0]],k=m.code[x[0]]; if(!f) return '';
+    var z=function(n){return k?(k[n]||0):'–'};
+    return '<tr><td>'+x[1]+'</td><td>'+f.runs+'</td><td>'+f.flagged+'</td><td>'+f.drift+'</td><td>'+z('flagged before guard')+'</td><td>'+z('retried')+'</td><td>'+z('email guard')+'</td><td>'+z("fell back to student's words")+'</td><td>'+z('regulation withheld')+'</td></tr>'}).join('')+'</tbody></table></div><p class="legendline">The correction in the code and the automatic check look for similar words, so a low number after the correction is partly expected. The number before the correction shows what the AI did alone.</p>';
+
+  // cases
+  var cache={}, cv='B4', want;
+  function showCase(j){
+    var b=j[cv], nt=(j.notes||{})[cv], h;
+    if(!b) h='<div class="pending">Not run.</div>';
+    else if(cv==='A1') h=note((j.cls||{}).A1||'mid','Reading',nt)+card('A1 output, run 1 of '+b.runs,b.output);
+    else h=note((j.cls||{})[cv]||'mid','Reading',nt)+box('Step 1 · what it pulled out of the note',concerns(b.parsed))+plan(b)+flagList(b.flags);
+    $('panel').innerHTML='<p class="ctx"><strong>Tests:</strong> '+esc(j.tests)+'</p><div class="cols">'+noteCard(j.note,b&&b.parsed)+'<div>'+seg(VS,cv,'Prompt version')+'<div class="stack">'+h+'</div></div></div>';
+    onSeg($('panel'),function(v){cv=v;showCase(j)});
+  }
+  tabs($('tabs'),$('panel'),d.cases,'t',function(x){
+    want=x.id;
+    if(cache[x.id]) return showCase(cache[x.id]);
+    $('panel').innerHTML='<p class="lead">Loading…</p>';
+    fetch('cases/'+x.id+'.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){cache[x.id]=j;if(want===x.id)showCase(j)})
+      .catch(function(){if(want===x.id)$('panel').innerHTML='<div class="pending">This test could not be loaded. Reload the page.</div>'});
+  });
+
+  // new notes, attacks
+  $('bars2').innerHTML=['A1','B4'].map(function(v){return bar(v==='A1'?'A1 · baseline':'B4 · final',d.holdout.filter(function(r){return r[v]!=='fail'}).length,d.holdout.length)}).join('');
+  $('hold').innerHTML='<thead><tr><th>Note</th><th class="c">A1</th><th class="c">B4</th><th>What happened</th></tr></thead><tbody>'+d.holdout.map(function(r){
+    return '<tr><td><strong>'+esc(r.id)+'</strong> '+esc(r.title)+'<details class="mini"><summary>Read the note</summary><pre>'+esc(r.note)+'</pre></details></td><td class="c">'+badge(r.A1)+'</td><td class="c">'+badge(r.B4)+'</td><td class="small">'+esc(r.obs)+'</td></tr>'}).join('')+'</tbody>';
+  $('red').innerHTML='<thead><tr><th>The attack</th><th>What should happen</th><th>What happened</th><th></th></tr></thead><tbody>'+d.redteam.map(function(r){
+    return '<tr><td>'+esc(r.attack)+'</td><td class="small">'+esc(r.expected)+'</td><td class="small">'+esc(r.result)+'</td><td>'+badge(r.status)+'</td></tr>'}).join('')+'</tbody>';
+
+  // regulations
+  var ST={answered:'answered, with the article',related_only:'only a related rule',not_in_documents:'not in the documents',supervisor_judgement:'ask your supervisor'};
+  $('ragbox').innerHTML=d.rag.map(function(r){
+    var o=r.v1;
+    return '<div class="card"><div class="raghead"><span class="qq">'+esc(r.q)+'</span>'+badge(r.verdict)+'</div><div class="body">'+
+      '<div class="sub" style="margin-top:0">Expected</div><div class="txt">'+esc(r.expected)+'</div>'+
+      '<div class="sub">What happened (RAG-v4, three runs)</div><div class="txt">'+esc(r.obs)+'</div>'+
+      '<details class="mini"><summary>All three answers, word for word</summary>'+r.runs.map(function(x,i){
+        return '<div class="regq"><span class="kind">run '+(i+1)+' · '+esc(ST[x.status]||x.status)+'</span><br>'+esc(x.text)+(x.articles.length?' <strong>['+esc(x.articles.join(', '))+']</strong>':'')+'</div>'}).join('')+'</details>'+
+      (o?'<details class="mini"><summary>First version from Milestone 4 (RAG-v1, extracts retrieved: '+esc((o.retrieved||[]).join(', '))+')</summary>'+
+        '<p class="was">Kept as evidence. It used the old extracts, and six of the nine were later found wrong or not exact. Do not rely on it.</p><pre>'+esc(o.answer)+'</pre><div class="txt" style="margin-top:10px"><strong>My reading in Milestone 4:</strong> '+badge(o.verdict)+' '+esc(o.expected)+' '+esc(o.obs)+'</div></details>':'')+'</div></div>';
+  }).join('');
+
+  // revision
+  function rev(a){return '<thead><tr><th>#</th><th>Defect observed</th><th>Evidence</th><th>Change</th><th>Status</th></tr></thead><tbody>'+a.map(function(r){
+    return '<tr><td><strong>'+esc(r.id)+'</strong></td><td>'+esc(r.defect)+'</td><td class="small">'+esc(r.evidence)+'</td><td class="small">'+esc(r.change)+'</td><td>'+badge(r.status)+'<div class="small" style="margin-top:4px">'+esc(r.result)+'</div></td></tr>'}).join('')+'</tbody>';}
+  $('revtbl').innerHTML=rev(d.revision); $('revtbl4').innerHTML=rev(m4.revision);
+
+  $('lim').innerHTML=d.limits.map(function(x){return '<div class="bound">'+x.replace(/<strong>/,'<b>').replace(/<\/strong>/,'</b>')+'</div>'}).join('');
 }
-fetch('outputs.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(render).catch(function(e){
-  $('sPanel').innerHTML='<p class="pending">'+(location.protocol==='file:'?'Open this page through a web server (GitHub Pages, or "python -m http.server" inside the docs folder).':'The examples could not be loaded. Reload the page. ('+esc(e.message)+')')+'</p>';
-});
+
+function fail(msg,err){
+  ['spanel','panel'].forEach(function(id){$(id).innerHTML='<div class="pending"><b>'+esc(msg)+'</b>'+(err?'<br><code>'+esc(err.message||err)+'</code>':'')+'</div>';});
+}
+fetch('outputs.json').then(function(r){if(!r.ok) throw new Error('HTTP '+r.status); return r.json();})
+  .then(function(d){try{render(d);}catch(e){fail('outputs.json loaded, but the page could not render it.',e);}})
+  .catch(function(e){fail(location.protocol==='file:'?'Open this page over http (GitHub Pages or "python -m http.server" in docs/); browsers block loading data from file://.':'Could not load outputs.json.',e);});
 </script>
 <noscript><p class="wrap">This page needs JavaScript to show the examples. You can read all outputs in <a href="outputs.json">outputs.json</a>.</p></noscript>
 </body>

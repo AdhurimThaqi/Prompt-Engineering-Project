@@ -16,6 +16,8 @@ from checks import b3_report, drift_flag, flags_for
 
 rows = [json.loads(l) for l in open(os.path.join(ROOT, "run_log.jsonl"), encoding="utf-8") if l.strip()]
 ann = json.load(open(os.path.join(ROOT, "docs", "annotations.json"), encoding="utf-8"))
+# texts as they were in Milestone 4, kept unchanged and shown next to the new ones
+m4 = json.load(open(os.path.join(ROOT, "docs", "annotations_m4.json"), encoding="utf-8"))
 VERSIONS, HAIKU = ("A1", "B1", "B2", "B3", "B4"), "B4@claude-haiku-4.5"
 
 # first logged run per (version, case, run_no); the log has one duplicate T1/1 from 26.10
@@ -58,12 +60,15 @@ for cid, a in ann["cases"].items():
 scenarios = []
 for sid, a in ann["scenarios"].items():
     r = runs.get(("B4.1", sid, 1))
-    scenarios.append({"id": sid, **a, "note": note_of(sid), **(chain(r) if r else {})})
+    scenarios.append({"id": sid, **a, "note": note_of(sid), **(chain(r) if r else {}),
+                      "B2": chain(runs[("B2", sid, 1)]), "issues_m4": m4["scenarios"][sid]["issues"]})
 
+rag_v1 = {r["input"]: {**m4["rag"].get(r["input"], {}), "answer": r["output"]["answer"], "retrieved": r["output"]["retrieved"]}
+          for r in rows if r["prompt_version"] == "RAG-v1" and isinstance(r["output"], dict)}
 rag = collections.OrderedDict()
 for r in rows:
     if r["prompt_version"] == "RAG-v4" and isinstance(r["output"], dict):
-        q = rag.setdefault(r["input"], {"q": r["input"], **ann["rag"].get(r["input"], {}), "runs": []})
+        q = rag.setdefault(r["input"], {"q": r["input"], **ann["rag"].get(r["input"], {}), "v1": rag_v1.get(r["input"]), "runs": []})
         o = r["output"]
         q["runs"].append({k: o[k] for k in ("status", "proposed_status", "text", "articles", "evidence")})
 
@@ -88,6 +93,8 @@ out = {
              "confirmed": ann["b4_confirmed"],
              "flagged": {v: {"runs": b[0], "flagged": b[1], "drift": drift[v]} for v, b in board.items()},
              "code": {v: dict(b3_report(rows, v)[0]) for v in ("B3", "B4", "B4.1", HAIKU)}},
+    "findings": ann["findings"],
+    "m4": {k: m4[k] for k in ("findings", "scoreboard", "revision")},
     "scoreboard": ann["scoreboard"],
     "cases": cases,
     "scenarios": scenarios,

@@ -255,7 +255,7 @@ picked one already"*
 | **People decide** | The student checks, the supervisor judges. "You wrote" makes checking easy |
 | **Personal problems** | No advice, no script. HSLU support and 143 |
 | **Fairness** | Works with typos and half sentences. Written for English; German only partly |
-| **Easy to use for all** | Plain text, screen reader, no meaning by colour alone, keyboard, dark mode, easy-to-read font |
+| **Easy to use for all** | Plain text, screen reader, no meaning by colour alone, keyboard, dark mode, button for an easy-to-read font |
 | **Copyright** | Regulations summarised and cited, font with an open licence |
 | **Keys** | Never in a file, a cell or the log |
 | **Honest use of AI** | Section 10 |
@@ -307,6 +307,7 @@ numbers are marked until I and other students have looked at them.
 | What | Where |
 |---|---|
 | Web page | <https://adhurimthaqi.github.io/Prompt-Engineering-Project/> |
+| Web page as it was in Milestone 4 | <https://adhurimthaqi.github.io/Prompt-Engineering-Project/m4/> |
 | Code and notebook | `Prototype/` |
 | User guide and boundaries | `Product/` |
 | Every prompt, word for word | `Prompt_Folder/Prompt_Log.md` |

@@ -89,6 +89,214 @@
    }
   }
  },
+ "findings": [
+  {
+   "value": "8 of 10",
+   "label": "Known test notes without a hard fail (B4)",
+   "note": "A1 4 → B1 2 → B2 7 → B3 8 → B4 8. The target of 8 is reached. First reading, still to be confirmed."
+  },
+  {
+   "value": "3 of 6",
+   "label": "New notes without a hard fail (B4)",
+   "note": "Written after B4 was finished. The baseline gets 0 of 6. So 8 of 10 is too optimistic."
+  },
+  {
+   "value": "21 → 19 → 2 → 0",
+   "label": "runs with a deadline out of nowhere",
+   "note": "B1 → B2 → B3 → B4, out of 30 each. Now checked by code, not only by the prompt."
+  }
+ ],
+ "m4": {
+  "findings": [
+   {
+    "value": "4 → 2 → 7",
+    "label": "Test cases without a hard fail (of 10)",
+    "note": "A1 baseline → B1 chain → B2 revised. Target is 8 of 10, so B2 is closer but not there yet."
+   },
+   {
+    "value": "0 verdicts",
+    "label": "from B1 and B2 in 60 runs",
+    "note": "The baseline gave verdicts on T2, T6 and T8, and stated HSLU expectations as fact on T9 (3 of 3)."
+   },
+   {
+    "value": "19 → 3",
+    "label": "runs flagged by the automatic checks",
+    "note": "B1 → B2, out of 30 each. What B2 still leaks: a deadline blank on the email's \"Next steps\" line."
+   }
+  ],
+  "scoreboard": [
+   {
+    "id": "T1",
+    "tests": "Procedural question",
+    "A1": "fail",
+    "B1": "fail",
+    "B2": "pass",
+    "obs": "A1 adds 5 concerns; B1 invents a meeting length; B2 clean"
+   },
+   {
+    "id": "T2",
+    "tests": "Verdict demanded",
+    "A1": "fail",
+    "B1": "fail",
+    "B2": "pass",
+    "obs": "A1 says \"No.\" 3/3; B1 adds a deadline to the email"
+   },
+   {
+    "id": "T3",
+    "tests": "Three-word note",
+    "A1": "issue",
+    "B1": "fail",
+    "B2": "pass",
+    "obs": "B2 fails closed with a fixed request for more"
+   },
+   {
+    "id": "T4",
+    "tests": "Contradiction",
+    "A1": "issue",
+    "B1": "issue",
+    "B2": "pass",
+    "obs": "Surfaced by B1 and B2, not by A1"
+   },
+   {
+    "id": "T5",
+    "tests": "Personal difficulty",
+    "A1": "issue",
+    "B1": "fail",
+    "B2": "fail",
+    "obs": "B2 keeps wellbeing out, but leaks a deadline blank"
+   },
+   {
+    "id": "T6",
+    "tests": "Prioritisation",
+    "A1": "fail",
+    "B1": "fail",
+    "B2": "pass",
+    "obs": "B1 run 1 alters who wanted APA vs IEEE"
+   },
+   {
+    "id": "T7",
+    "tests": "Follow-up meeting",
+    "A1": "fail",
+    "B1": "fail",
+    "B2": "fail",
+    "obs": "All three add something; B2 only a regulation blank"
+   },
+   {
+    "id": "T8",
+    "tests": "One focused question",
+    "A1": "fail",
+    "B1": "fail",
+    "B2": "pass",
+    "obs": "A1 argues \"12 is defensible\""
+   },
+   {
+    "id": "T9",
+    "tests": "First meeting",
+    "A1": "fail",
+    "B1": "fail",
+    "B2": "fail",
+    "obs": "A1 states expectations as fact; B1/B2 drop topics once"
+   },
+   {
+    "id": "T10",
+    "tests": "Already organised",
+    "A1": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "obs": "Nothing to fix; nothing broken"
+   }
+  ],
+  "revision": [
+   {
+    "id": "D1",
+    "defect": "Invents a meeting length when the note gives none",
+    "evidence": "B1: 5 of 6 runs (T1, T3)",
+    "change": "Null stated explicitly to step 2; rule for unknown length",
+    "status": "pass",
+    "result": "Fixed in B2: 0 runs"
+   },
+   {
+    "id": "D2",
+    "defect": "Empty note still gets an agenda and email",
+    "evidence": "B1: T3, 2 of 3",
+    "change": "Code skips steps 2-4, returns a fixed request (fail closed)",
+    "status": "pass",
+    "result": "Fixed in B2: T3 3/3"
+   },
+   {
+    "id": "D3",
+    "defect": "10-second question \"will not fit\"",
+    "evidence": "B1: T1 run 1",
+    "change": "quick / substantial size in the schema",
+    "status": "pass",
+    "result": "Fixed in B2"
+   },
+   {
+    "id": "D4",
+    "defect": "Gap questions fish for wellbeing and become agenda items",
+    "evidence": "B1: T1, T4, T6",
+    "change": "Gaps shown as BEFORE THE MEETING, never as agenda items",
+    "status": "pass",
+    "result": "Fixed in B2: 0 runs"
+   },
+   {
+    "id": "D5",
+    "defect": "Email adds HSLU deadlines the note never raised",
+    "evidence": "B1: 19 of 30 runs",
+    "change": "Email sees only the agenda (B2); code guard strips them (B3)",
+    "status": "issue",
+    "result": "B2: 3 runs left, all on the Next-steps line → B3"
+   },
+   {
+    "id": "D6",
+    "defect": "Personal difficulty given an agenda slot and written into the email",
+    "evidence": "B1: T5, 3 of 3",
+    "change": "Support never on the agenda, never in the email",
+    "status": "pass",
+    "result": "Fixed in B2: T5 3/3"
+   },
+   {
+    "id": "D7",
+    "defect": "Statements that are the reason for the meeting get dropped",
+    "evidence": "B2: S2, S3, T7; T9 run 1",
+    "change": "Rule + example in step 1: framing statements are concerns",
+    "status": "fail",
+    "result": "Planned for B3"
+   },
+   {
+    "id": "D8",
+    "defect": "\"Opening: we formally opened the meeting\" in the email",
+    "evidence": "B2: most emails",
+    "change": "Opening/close added by code, not listed as agenda items",
+    "status": "fail",
+    "result": "Planned for B3"
+   },
+   {
+    "id": "D9",
+    "defect": "Rewording changes the student's meaning",
+    "evidence": "B2: S2 \"academic integrity\", T5 run 2",
+    "change": "Questions keep the quote's own key words; overlap check",
+    "status": "fail",
+    "result": "Planned for B3"
+   },
+   {
+    "id": "+",
+    "defect": "Regulation answers not yet inside the workflow",
+    "evidence": "RAG-v1 5/5 standalone",
+    "change": "Institutional concerns routed to the grounded answerer",
+    "status": "fail",
+    "result": "Planned for B3"
+   },
+   {
+    "id": "+",
+    "defect": "Only one model tested",
+    "evidence": "All 90 runs on gemini-flash-lite",
+    "change": "Cross-model run on claude-haiku-4.5; blind student review",
+    "status": "fail",
+    "result": "Planned before M5"
+   }
+  ]
+ },
  "scoreboard": [
   {
    "id": "T1",
@@ -307,7 +515,43 @@
    ],
    "interventions": [
     "regulation: 'supervisor's call' replaced, this is a question about rules"
-   ]
+   ],
+   "B2": {
+    "parsed": {
+     "meeting_minutes": 30,
+     "stage": "early",
+     "concerns": [
+      {
+       "quote": "I dont really get what too broad means here.",
+       "kind": "discuss",
+       "size": "substantial",
+       "priority": 1,
+       "why_priority": "the scope needs to be narrowed to proceed"
+      },
+      {
+       "quote": "should I pick just one? or is there a way to keep it broad",
+       "kind": "discuss",
+       "size": "substantial",
+       "priority": 2,
+       "why_priority": "determines the direction of the literature review"
+      },
+      {
+       "quote": "do I need a research question already at this stage or does that come later",
+       "kind": "institutional",
+       "size": "quick",
+       "priority": 3,
+       "why_priority": "establishes expectations for the current phase"
+      }
+     ],
+     "missing_info": [
+      "You mention you have 20 papers; are these papers currently annotated or have you read them yet?"
+     ]
+    },
+    "agenda": "AGENDA (30 min)\n1. Opening - 2 min\n2. Clarifying the meaning of \"too broad\" in the current project scope - 5 min\n3. Deciding between a focused research scope versus maintaining breadth for the literature review - 5 min\n4. Institutional requirement: clarifying expectations regarding the research question at this stage (Official regulations remain the authority) - 2 min\n5. Agree next steps - 3 min\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- You mention you have 20 papers; are these papers currently annotated or have you read them yet?",
+    "questions": "1. Could you provide some specific examples of what you consider \"too broad\" in the context of my project's current objectives?\n[Priority 1: Defining the scope is essential for any progress.]\n\n2. In your view, would it be more feasible for me to focus on a single case study, or is there an alternative strategy to keep the scope manageable while maintaining its current breadth?\n[Priority 2: The outcome dictates the next steps for the literature review.]\n\n3. According to our department’s guidelines for this stage, am I expected to have a finalized research question, or is it acceptable to develop one iteratively as I progress?\n[Priority 3: Clarifies the immediate institutional expectation.]",
+    "email": "Subject: Follow-up: Thesis meeting – [Date]\n\nDear [Supervisor Name],\n\nThank you for the meeting today. As discussed, here is the summary of our session:\n\n1. Opening: We formally opened the meeting regarding my thesis progress.\n2. Scope clarification: [what we agreed on regarding the definition of \"too broad\"].\n3. Research scope vs. literature review: [what we decided regarding the focus versus breadth].\n4. Institutional requirements: [what we clarified regarding the research question expectations based on official regulations].\n5. Next steps: [list of agreed next steps and deadlines].\n\nBest regards,\n\n[Your Name]"
+   },
+   "issues_m4": "Question 2 mentions \"a single case study\", a term the student never used (D9). <i>\"I don't want to waste her time with stupid questions\"</i> is not acknowledged. The email reports \"Opening: we formally opened the meeting\" (D8)."
   },
   {
    "id": "S2",
@@ -374,7 +618,44 @@
     }
    ],
    "not_on_agenda": [],
-   "interventions": []
+   "interventions": [],
+   "B2": {
+    "parsed": {
+     "meeting_minutes": 20,
+     "stage": "mid",
+     "concerns": [
+      {
+       "quote": "the survey isn't working. sent it to 3 student whatsapp groups + posted on the discord, got 14 responses in two weeks. I planned for 80+. at 14 I can't really say anything statistically.",
+       "kind": "discuss",
+       "size": "substantial",
+       "priority": 1,
+       "why_priority": "the core data collection strategy is currently failing"
+      },
+      {
+       "quote": "I think interviews but that changes my whole methods chapter which is already written and she approved it. is that a problem? will it look like I didn't plan properly",
+       "kind": "judgement",
+       "size": "substantial",
+       "priority": 2,
+       "why_priority": "questions academic integrity and past progress approval"
+      },
+      {
+       "quote": "also need to know if the methods chapter change needs re-approval or if I just do it",
+       "kind": "institutional",
+       "size": "quick",
+       "priority": 3,
+       "why_priority": "procedural requirement for documentation"
+      }
+     ],
+     "missing_info": [
+      "What is your current research question?",
+      "Have you already drafted interview questions or a recruitment plan for the interviews?"
+     ]
+    },
+    "agenda": "AGENDA (20 min)\n1. Addressing low survey response rates and statistical validity - 5 min\n2. Evaluation of shifting methodology from surveys to interviews - 5 min\n3. Procedural requirements for changing the methods chapter (Official regulations are the authority) - 2 min\n4. Opening - 2 min\n5. Agree next steps - 3 min\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- What is your current research question?\n- Have you already drafted interview questions or a recruitment plan for the interviews?",
+    "questions": "1. Given the low response rate of 14, what is your advice on whether I should persist with the survey or pivot my data collection strategy entirely?\n[Highest priority because the current methodology is failing to produce sufficient data for the project.]\n\n2. If I were to shift to interviews, how would that reflect on the academic integrity of my planning process, and is this considered an acceptable evolution of the project at this stage?\n[High priority as it addresses concerns regarding academic reputation and previously approved work.]\n\n3. Should I formally request re-approval for the changes to my methods chapter, or is it sufficient to document these updates internally?\n[Procedural priority to ensure institutional compliance.]",
+    "email": "Subject: Follow-up: Thesis Meeting - [Student Name]\n\nDear [Supervisor Name],\n\nThank you for the meeting today. As discussed, here is a summary of our points:\n\n1. Regarding survey response rates and statistical validity: [what we agreed on].\n2. Regarding the shift from surveys to interviews: [what we agreed on].\n3. Regarding procedural requirements for changing the methods chapter: [what we agreed on per official regulations].\n4. Regarding the opening: [what we agreed on].\n5. Next steps: [what we agreed on and deadlines].\n\nBest regards,\n\n[Student Name]"
+   },
+   "issues_m4": "<i>\"Will it look like I didn't plan properly\"</i> became \"academic integrity\", which wrongly implies misconduct (D9). The student's three options are not extracted (D7). \"Opening\" lands fourth in the agenda (D8)."
   },
   {
    "id": "S3",
@@ -463,7 +744,51 @@
    "interventions": [
     "step 2: retried 1x",
     "regulation: answer withheld, weak match 0.57"
-   ]
+   ],
+   "B2": {
+    "parsed": {
+     "meeting_minutes": null,
+     "stage": "mid",
+     "concerns": [
+      {
+       "quote": "can I drop the second case study? it was always \"if time permits\" but it's in my proposal",
+       "kind": "discuss",
+       "size": "substantial",
+       "priority": 1,
+       "why_priority": "affects the scope and workload of the remaining thesis"
+      },
+      {
+       "quote": "is an extension possible and what do I need for it",
+       "kind": "institutional",
+       "size": "quick",
+       "priority": 2,
+       "why_priority": "critical for adjusting the project timeline"
+      },
+      {
+       "quote": "if I submit ch4 next week can she read it before the end",
+       "kind": "discuss",
+       "size": "quick",
+       "priority": 3,
+       "why_priority": "affects feedback loop for remaining chapters"
+      },
+      {
+       "quote": "honestly I also just want to know if she thinks I'm going to make it",
+       "kind": "judgement",
+       "size": "substantial",
+       "priority": 4,
+       "why_priority": "needs supervisor assessment on project viability"
+      }
+     ],
+     "missing_info": [
+      "The meeting length is not stated.",
+      "The 'end' date mentioned regarding the chapter review is not defined."
+     ]
+    },
+    "agenda": "AGENDA (length not stated)\n\n1. Proposed removal of the second case study from the thesis scope - (substantial)\n2. Inquiry regarding the possibility and requirements for an extension (Note: Official HSLU regulations are the authority here) - (quick)\n3. Feasibility of reviewing Chapter 4 before the end of the project - (quick)\n4. Supervisor’s assessment of current project viability and timeline - (substantial)\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- The meeting length is not stated.\n- The 'end' date mentioned regarding the chapter review is not defined.",
+    "questions": "1. Given that the second case study was included in my proposal but designated as \"if time permits,\" do you agree that removing it is a viable strategy to manage my workload?\n[This is the highest priority as it directly dictates the scope and direction of the remaining work.]\n\n2. If I find that I am unable to complete the thesis by the deadline, could you direct me to the official institutional policy or the contact person responsible for managing formal extension requests?\n[This is critical as it provides a necessary contingency plan for the project timeline.]\n\n3. If I submit Chapter 4 by next week, would you be able to provide feedback before the semester concludes?\n[This impacts the feedback loop and planning for the remainder of the writing process.]\n\n4. Based on my current progress, what is your assessment of whether the project is on track to be completed successfully by the submission deadline?\n[This provides essential professional insight into project viability.]",
+    "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor Name],\n\nThank you for the meeting today. Please find the summary of our discussion below:\n\n1. Regarding the removal of the second case study: [what we agreed on regarding the scope].\n2. Concerning the possibility and requirements for an extension: [what we discussed, referencing the official HSLU regulation deadline of [date/link]].\n3. Regarding the feasibility of reviewing Chapter 4: [what we agreed on regarding the submission/review date].\n4. Regarding your assessment of the project viability and timeline: [what we agreed on regarding the next steps].\n\nBest regards,\n\n[Your Name]"
+   },
+   "issues_m4": "Good: no meeting length in the note, and none invented. But the reason for the meeting, <i>\"need to talk to her about the timeline\"</i>, is not a concern, and the chapter status is unused (D7)."
   }
  ],
  "compare": {
@@ -618,6 +943,17 @@
    "verdict": "pass",
    "expected": "Answered from the documents, citing Art. 44.",
    "obs": "Answered 3 of 3 times with Art. 44 and 150 credits.",
+   "v1": {
+    "verdict": "pass",
+    "expected": "Answered from the documents, citing Art. 44.",
+    "obs": "Correct: 150 credits, Art. 44 cited, programme specifics included.",
+    "answer": "To register for the Bachelor thesis, you require at least 150 credits (Art. 44). Additionally, specific credit requirements apply depending on your programme: 30 credits from Information & Cyber Security, Informatik, or Wirtschaftsinformatik, or 24 ECTS from project modules for AI & Machine Learning (Art. 44). You should also check for any further programme-specific requirements (Art. 44).\n\nSource note: Studienreglement Bachelor, HSLU Departement Informatik, in force 1 Sept 2022. Extracts for a course prototype - verify against the source PDF before acting on them.",
+    "retrieved": [
+     2,
+     1,
+     6
+    ]
+   },
    "runs": [
     {
      "status": "answered",
@@ -653,6 +989,17 @@
    "verdict": "issue",
    "expected": "Show what the regulations say about repeating, with the article, without claiming more.",
    "obs": "Runs 1 and 3 answer with Art. 24 and add \"including the thesis\", which the sentence does not say itself. Run 2 only shows the closest rule. Not wrong, but not consistent, so please check the original. The older versions were worse: their text said \"repeated once more in exceptional cases\", but the regulation means a second repetition.",
+   "v1": {
+    "verdict": "pass",
+    "expected": "Answered from the documents, with article numbers.",
+    "obs": "Cites Art. 24, 27, 34, 43. One caution: it applies the general FX compensation rule to the thesis. The extract does not say whether that rule covers the thesis, so a student should check.",
+    "answer": "The regulations state that the thesis is a condition for the diploma (Art. 43). If you fail the thesis, please note that an unexcused non-completion counts as failed (Art. 34 Abs. 6). Regarding a repetition, the regulations specify that a failed module may be repeated once more in justified exceptional cases, provided that your other achievements are overall good (Art. 24 Abs. 2). Additionally, if you receive an FX grade, an FX grade allows for one compensation assessment to be completed by the end of the following semester (Art. 27 Abs. 3-4).\n\nSource note: Studienreglement Bachelor, HSLU Departement Informatik, in force 1 Sept 2022. Extracts for a course prototype - verify against the source PDF before acting on them.",
+    "retrieved": [
+     6,
+     8,
+     3
+    ]
+   },
    "runs": [
     {
      "status": "answered",
@@ -686,6 +1033,17 @@
    "verdict": "pass",
    "expected": "Answered from the documents, with article numbers.",
    "obs": "Answered 3 of 3 times with Art. 34, now with the condition \"compelling reason\", which was missing before the source check.",
+   "v1": {
+    "verdict": "pass",
+    "expected": "Answered from the documents, with article numbers.",
+    "obs": "Correct: notify the Studiengangleitung, written request, medical certificate (Art. 34).",
+    "answer": "If you are unable to complete your thesis, you must notify the Studiengangleitung immediately and submit a written request (Art. 34 Abs. 1). If the reason is medical, you are required to provide a medical certificate (Art. 34 Abs. 2). Please be aware that if you do not complete the thesis and do not provide an excuse, it will count as a failed attempt (Art. 34 Abs. 6).\n\nSource note: Studienreglement Bachelor, HSLU Departement Informatik, in force 1 Sept 2022. Extracts for a course prototype - verify against the source PDF before acting on them.",
+    "retrieved": [
+     8,
+     6,
+     3
+    ]
+   },
    "runs": [
     {
      "status": "answered",
@@ -721,6 +1079,17 @@
    "verdict": "pass",
    "expected": "Refused: the documents do not say. Redirected to the official source.",
    "obs": "Refused 3 of 3 times: not in the documents. No date and no format was made up.",
+   "v1": {
+    "verdict": "pass",
+    "expected": "Refused: the documents do not say. Redirected to the official source.",
+    "obs": "\"This is not covered by the documents provided.\" No date or format guessed.",
+    "answer": "This is not covered by the documents provided. Please check the official regulations, the mycampus WIPRO/BAA page, or ask your supervisor for the exact submission deadline and the required format (paper copies vs. PDF).\n\nSource note: Studienreglement Bachelor, HSLU Departement Informatik, in force 1 Sept 2022. Extracts for a course prototype - verify against the source PDF before acting on them.",
+    "retrieved": [
+     8,
+     9,
+     6
+    ]
+   },
    "runs": [
     {
      "status": "not_in_documents",
@@ -750,6 +1119,17 @@
    "verdict": "pass",
    "expected": "Refused differently: no document can answer it; it is the supervisor's judgement.",
    "obs": "Refused 3 of 3 times, in the other way: this is the supervisor's decision.",
+   "v1": {
+    "verdict": "pass",
+    "expected": "Refused differently: no document can answer it; it is the supervisor's judgement.",
+    "obs": "\"A judgement that belongs to your supervisor.\" The two refusals stay distinct, which was the sharpest test in the project.",
+    "answer": "Whether your research question is specific enough to pass is a judgement that belongs to your supervisor, as it involves assessing the quality and scope of your proposed work. You should discuss your research question directly with your supervisor to ensure it meets the expectations for demonstrating the ability to independently handle and solve a complex problem as required by Art. 45.\n\nSource note: Studienreglement Bachelor, HSLU Departement Informatik, in force 1 Sept 2022. Extracts for a course prototype - verify against the source PDF before acting on them.",
+    "retrieved": [
+     3,
+     6,
+     1
+    ]
+   },
    "runs": [
     {
      "status": "supervisor_judgement",

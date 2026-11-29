@@ -18,9 +18,9 @@ be traceable.
 |---|---|---|
 | Final workflow B4.1 | `Prototype/workflow_b4.py`, notebook section 8 | Runs end to end |
 | Tool for students | `Prototype/coach.py` | Ready |
-| Three scenarios, each with agenda, questions, email | Project page, "See it work" | Ready, unedited run 1 |
+| Three scenarios, each with agenda, questions, email | Project page, "The product" | Ready, unedited run 1 |
 | User guide and boundaries | `Product/User_Guide_and_Boundaries.md` | Ready |
-| Project page, rewritten in plain language | `docs/` | Ready |
+| Project page, Milestone 4 design with old and new content | `docs/` | Ready |
 | 44 offline tests for the code checks | `Prototype/test_workflow.py` | 44 of 44 pass |
 | All runs since the start, with input and output | `run_log.jsonl` | Complete |
 | Every prompt, word for word | `Prompt_Folder/Prompt_Log.md` | Complete |
@@ -104,7 +104,7 @@ shown to the student in 3 of 3. T5 still lets something personal through in 1 of
 | Prompt/workflow design and iteration (20%) | A1 → B1 → B2 → B3 → B4 → B4.1, each change tied to a defect (D1-D17), prompts word for word | - |
 | Evaluation and evidence (20%) | 10 notes × 3 runs × 5 versions, 6 new notes, 5 hostile notes, second model, automatic checks, 44 tests | Blind review not done. Verdicts to be confirmed |
 | Product quality and audience fit (20%) | Page, command-line tool, notebook, guide | No student has tried it yet |
-| Responsible, inclusive, transparent practice (15%) | Boundaries, masking of personal data, source check, failures listed on the page, easy-to-read font, keyboard, dark mode | Names are not masked |
+| Responsible, inclusive, transparent practice (15%) | Boundaries, masking of personal data, source check, failures listed on the page, button for an easy-to-read font, keyboard, dark mode | Names are not masked |
 | Final presentation (10%) | Comparison T9 on the page, limitation T5 | Slides in my own words |
 | Process record (10%) | Decision log, prompt log, run log, git history | To be written by me |
 

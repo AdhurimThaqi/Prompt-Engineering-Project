@@ -20,7 +20,7 @@
 | 1 | Problem and user | 0:40 | - | Documentation, section 2 |
 | 2 | Baseline and its danger | 0:40 | `figures/2_comparison.png` (left half) | T9, A1 |
 | 3 | How it works | 1:00 | `figures/3_how_it_works.png` | Documentation, section 3 |
-| 4 | Product demo | 1:20 | Web page, "See it work", middle student (S2). Backup: `figures/4_product.png` | Page |
+| 4 | Product demo | 1:20 | Web page, "The product", middle student (S2). Backup: `figures/4_product.png` | Page |
 | 5 | Comparison | 0:40 | `figures/2_comparison.png` | T9 |
 | 6 | Evidence | 1:00 | `figures/6_results.png`. Say both numbers: 8 of 10 **and** 3 of 6 | Documentation, section 6 |
 | 7 | Limit and what I learned | 0:40 | T5 run 1, or the wrong regulation parts | Documentation, section 7 |

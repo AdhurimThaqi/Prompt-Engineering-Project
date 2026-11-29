@@ -131,6 +131,15 @@ differently every time. Five mistakes count as serious. **One** serious mistake 
 4. Silently drops a point
 5. Changes a fact from the note
 
+**Also scored** (by the reviewers in the blind review): most important first, agenda
+fits the time, gaps shown as open questions, email matches the agenda, right tone for
+a supervisor, usable without much editing.
+
+**Why two sets of notes.** The three scenarios (S1-S3) are for building. The ten test
+notes (T1-T10) are for testing. Keeping them apart is what makes the test measure
+anything. Up to B2 this was strict. B4 learned from reading B3 on T1-T10, so six new
+notes (H1-H6) were added.
+
 **Results**
 
 | | A1 | B1 | B2 | B3 | B4 |
@@ -143,6 +152,11 @@ differently every time. Five mistakes count as serious. **One** serious mistake 
 
 \* First reading, made with AI help. **I still have to confirm these.** See
 `Milestone_5/Verdicts_to_confirm.md`.
+
+**How it stood in Milestone 4:** A1 4, B1 2, B2 7 of 10. A1 fails by *answering*
+(judgements on T2, T6, T8, expectations as facts on T9). B1 never does that, but it
+fails by *drift*: later steps add things. B2 fixes most of the drift. These results did
+not change.
 
 **What this means, honestly**
 
@@ -180,6 +194,12 @@ Project/
 │   └── run_m5.py, run_m4.py      start the big test runs
 ├── Blind_Review/                 form for other students, and the counting script
 ├── docs/                         the web page
+│   ├── index.html                old design, with the old and the new content
+│   ├── m4/                       the page as it was in Milestone 4
+│   ├── outputs.json, cases/      made by a script, do not edit by hand
+│   ├── annotations.json          the texts written by hand
+│   ├── annotations_m4.json       the same texts as they were in Milestone 4
+│   └── build_outputs.py          makes the data out of run_log.jsonl
 ├── Milestone_1/ … Milestone_5/   what was handed in
 ├── Prompt_Folder/                prompt log and decision log
 ├── Use_Case_Framework/           use-case table from week 3
@@ -219,8 +239,8 @@ Never put a key into a file or a notebook cell.
 - **People decide.** The tool prepares. The student checks, the supervisor judges.
 - **Personal problems.** No advice. It points to HSLU support and to the number 143.
 - **Easy to read.** Plain text, works with a screen reader, nothing depends on
-  colour alone. The web page uses a font made for easy reading and loads nothing
-  from other websites.
+  colour alone. The web page has a button ("Aa") for a font made for easy reading, a
+  dark mode, and loads nothing from other websites.
 
 ## 10. What is still open
 
@@ -243,6 +263,11 @@ Never put a key into a file or a notebook cell.
 | 6 · Final presentation | 07.12.26 | Next |
 | 7 · Final report | 17.12.26 | |
 
+**Nothing was thrown away.** The older texts are kept as they were:
+[readme](Milestone_4/Readme_as_of_Milestone_4.md),
+[user guide](Milestone_4/User_Guide_as_of_Milestone_4.md),
+[web page](https://adhurimthaqi.github.io/Prompt-Engineering-Project/m4/) of Milestone 4.
+
 ## 12. Use of AI
 
 Claude (Claude Code) was used to write code, to run the tests, to draft texts and
@@ -259,4 +284,4 @@ model), `gemini-embedding-001` (search), through the course OpenRouter key.
 - Project brief and syllabus: PROMPT H26, Shaelom Fischer, HSLU
 - Steps, structured output, run log, search: week 4, Dr. Marc Bravin, HSLU
 - [Studienreglement Bachelor, HSLU Departement Informatik](https://www.hslu.ch/-/media/campus/common/files/dokumente/h/ueber-uns/systematische-rechtssammlung/4-informatik/h-studienreglement-bachelor-hslu-i.pdf) (1 Sept 2022)
-- Font: Atkinson Hyperlegible, Braille Institute (SIL Open Font License)
+- Fonts: Syne, Outfit, JetBrains Mono, Atkinson Hyperlegible (SIL Open Font License)

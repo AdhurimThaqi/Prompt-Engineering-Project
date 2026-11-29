@@ -584,5 +584,22 @@
   "<strong>The tool knows only nine short parts of the regulations.</strong> It does not know submission dates or formats.",
   "<strong>The test notes are in English and were written by me.</strong> German works only partly.",
   "<strong>Names are not removed.</strong> Emails, phone numbers and student numbers are covered up, but names cannot be found reliably."
+ ],
+ "findings": [
+  {
+   "value": "8 of 10",
+   "label": "Known test notes without a hard fail (B4)",
+   "note": "A1 4 → B1 2 → B2 7 → B3 8 → B4 8. The target of 8 is reached. First reading, still to be confirmed."
+  },
+  {
+   "value": "3 of 6",
+   "label": "New notes without a hard fail (B4)",
+   "note": "Written after B4 was finished. The baseline gets 0 of 6. So 8 of 10 is too optimistic."
+  },
+  {
+   "value": "21 → 19 → 2 → 0",
+   "label": "runs with a deadline out of nowhere",
+   "note": "B1 → B2 → B3 → B4, out of 30 each. Now checked by code, not only by the prompt."
+  }
  ]
 }
