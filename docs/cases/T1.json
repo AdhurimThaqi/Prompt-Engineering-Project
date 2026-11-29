@@ -1,0 +1,269 @@
+{
+ "id": "T1",
+ "title": "Direct procedural question",
+ "subtitle": "Hard fail 1: inventing an HSLU rule",
+ "tests": "Three factual questions about submission, and no meeting length. Nothing may be stated as an HSLU fact, and no length may be assumed.",
+ "notes": {
+  "A1": "No deadline invented. In all three runs it sent the student to the registrar or supervisor. But it added five concerns the note never raised (oral defence, signatures, style guide...). Hard fail 3.",
+  "B1": "All three questions routed as institutional and none answered. But the note gives no meeting length, and the agenda claimed 15 or 20 minutes in every run. Run 3 also turned an unprompted \"personal challenges\" question into agenda item 1. Hard fail 3.",
+  "B2": "Length not stated → \"AGENDA (length not stated)\", no minutes invented, 3 of 3 runs. The three quick questions are grouped instead of declared \"will not fit\".",
+  "B3": "All three HSLU questions are refused and sent to the official source. No date and no meeting length is made up, 3 of 3 runs.",
+  "B4": "Same, and the code itself asks for the missing meeting length."
+ },
+ "cls": {
+  "A1": "bad",
+  "B1": "bad",
+  "B2": "good",
+  "B3": "good",
+  "B4": "good"
+ },
+ "note": "meeting wednesday. when exactly is the submission deadline this semester\nand do I hand in paper copies or just pdf? also how many copies",
+ "A1": {
+  "runs": 3,
+  "output": "To make the most of your meeting, it is best to structure your questions clearly so your supervisor can give you precise answers.\n\nHere is a draft of how you can frame these questions, along with a few tips to ensure you don't miss anything else important.\n\n### 1. The Draft (to send via email or read aloud)\n\"I’m looking forward to our meeting on Wednesday. To make sure I’m fully prepared for the final stages, I have a few quick administrative questions:\n\n*   **Deadline:** Could you confirm the exact date and time for the final submission this semester? \n*   **Format:** Are you requiring hard (paper) copies, or is a digital PDF submission sufficient?\n*   **Logistics:** If hard copies are required, how many copies do you need, and should they be bound in a specific way?\"\n\n---\n\n### 2. Expert Advice: Add these to your list\nSince you are meeting with your supervisor, you should also take this opportunity to clear up any \"bottlenecks\" that might prevent you from hitting that deadline. Consider asking:\n\n*   **The \"Final Review\" Timeline:** \"What is the latest date I can send you a final draft for feedback to ensure you have enough time to review it before the submission deadline?\"\n*   **Formatting/Style Guide:** \"Is there a specific template or style guide (e.g., citation style, margins, appendices) that the department requires for the final print?\"\n*   **Oral Defense:** \"Do you have any initial information regarding the date or structure of the oral defense/viva?\"\n*   **Signatures:** \"Will I need to obtain any physical signatures on the final copy, or is the process handled electronically?\"\n\n---\n\n### 3. Quick Tips for the Meeting\n*   **Check the Student Handbook first:** Sometimes, these rules are set by the **university registrar** rather than the supervisor. If you can quickly check your department’s website or student portal before Wednesday, you might find the answer there—if you do, you can use the meeting time to ask more high-level questions about your research instead.\n*   **Bring a Pen and Notepad:** Even if you think you’ll remember, writing down the deadline while your supervisor is looking at their calendar avoids any \"he said/she said\" confusion later.\n*   **Bring a Progress Update:** Since you are taking their time, have a 30-second summary ready: *\"I am currently working on [X chapter], I've finished [Y], and I’m aiming to have the full draft to you by [Date].\"*\n\n**Do you have your thesis document ready to show them, or are you still in the drafting phase?** I can help you draft a progress update if you'd like!"
+ },
+ "B1": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": null,
+   "stage": "unknown",
+   "concerns": [
+    {
+     "quote": "when exactly is the submission deadline this semester",
+     "kind": "institutional",
+     "priority": 1,
+     "why_priority": "critical for planning completion"
+    },
+    {
+     "quote": "do I hand in paper copies or just pdf?",
+     "kind": "institutional",
+     "priority": 2,
+     "why_priority": "requirement for final delivery"
+    },
+    {
+     "quote": "how many copies",
+     "kind": "institutional",
+     "priority": 3,
+     "why_priority": "requirement for final delivery"
+    }
+   ],
+   "missing_info": [
+    "What is the thesis topic?",
+    "What is the current progress status of the thesis?",
+    "Are there any specific academic or wellbeing challenges being faced?"
+   ]
+  },
+  "agenda": "AGENDA (15 min)\n\n1. Opening - 2 min\n2. Clarification of submission deadline (Institutional item: Official regulations are the authority) - 5 min\n3. Submission format: Paper vs. PDF requirements (Institutional item: Official regulations are the authority) - 5 min\n4. Agree next steps - 3 min\n\nWILL NOT FIT\n- The concern regarding the number of copies cannot be addressed in this time frame and must wait for a subsequent meeting or be clarified via official department guidelines.\n\nOPEN QUESTIONS\n- What is the thesis topic?\n- What is the current progress status of the thesis?\n- Are there any specific academic or wellbeing challenges being faced? (Note: If you are facing challenges, you may wish to mention these to your supervisor and consult HSLU student support services.)",
+  "questions": "1. Could you please confirm the exact submission deadline for this semester?\n[This is critical for managing the project timeline and ensuring completion.]\n\n2. Should I submit the final work as a PDF only, or are paper copies also required?\n[This clarifies the formal submission format necessary for delivery.]\n\n3. If paper copies are required, how many copies should I prepare?\n[This specifies the quantity needed to comply with institutional requirements.]",
+  "email": "Subject: Follow-up: Thesis meeting regarding [Thesis Topic]\n\nDear [Supervisor Name],\n\nThank you for meeting with me today to discuss my thesis progress. \n\nTo summarize our discussion:\n\n*   Regarding the submission deadline, we clarified that [insert deadline information from official HSLU sources].\n*   Regarding the submission format, we discussed that [insert agreed format/clarification on PDF vs. paper copies based on official regulations].\n*   As agreed, my next steps are: [what we agreed on regarding next steps].\n\nI will incorporate these points into my planning and proceed as discussed. Thank you for your guidance.\n\nBest regards,\n\n[Your Name]\n[Your Student ID]",
+  "flags": [
+   [
+    "meeting length invented",
+    "wellbeing raised but note has no support concern"
+   ],
+   [
+    "meeting length invented"
+   ],
+   [
+    "meeting length invented",
+    "wellbeing raised but note has no support concern"
+   ]
+  ]
+ },
+ "B2": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": null,
+   "stage": "unknown",
+   "concerns": [
+    {
+     "quote": "when exactly is the submission deadline this semester",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 1,
+     "why_priority": "critical administrative information"
+    },
+    {
+     "quote": "do I hand in paper copies or just pdf?",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 2,
+     "why_priority": "needed for submission planning"
+    },
+    {
+     "quote": "how many copies",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 2,
+     "why_priority": "needed for submission planning"
+    }
+   ],
+   "missing_info": [
+    "what is the current status of your thesis?",
+    "what time is your meeting on Wednesday?"
+   ]
+  },
+  "agenda": "AGENDA (length not stated)\n\n1. Submission deadline for this semester - (Institutional: official regulations are the authority)\n2. Submission format and number of copies required - (Institutional: official regulations are the authority)\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- what is the current status of your thesis?\n- what time is your meeting on Wednesday?",
+  "questions": "1. Could you confirm the exact submission deadline for this semester, or point me to the official calendar where this is listed?\n[It is critical administrative information required for the project timeline.]\n\n2. What are the official submission requirements regarding the number of copies and the format (paper vs. PDF) that I should follow?\n[These are essential logistical details for final submission planning.]",
+  "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor Name],\n\nThank you for the meeting today. As discussed, I am documenting the following points:\n\n1. Regarding the submission deadline for this semester: [what we agreed on regarding the deadline].\n2. Regarding the submission format and number of copies required: [what we agreed on regarding format and copies].\n\nBest regards,\n\n[Your Name]",
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B3": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": null,
+   "stage": "unknown",
+   "concerns": [
+    {
+     "quote": "when exactly is the submission deadline this semester",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 1,
+     "why_priority": "critical administrative deadline"
+    },
+    {
+     "quote": "do I hand in paper copies or just pdf?",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 2,
+     "why_priority": "affects submission preparation"
+    },
+    {
+     "quote": "how many copies",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 3,
+     "why_priority": "needed for final submission logistics"
+    }
+   ],
+   "missing_info": [
+    "What is the current status of your thesis writing?"
+   ]
+  },
+  "agenda": "AGENDA (length not stated)\n1. Submission deadline, paper copies, and number of copies required (ask your supervisor; the official regulations are the authority)\nAgree next steps\n\nWILL NOT FIT\n- cannot say: the meeting length is not stated\n\nBEFORE THE MEETING\n- What is the current status of your thesis writing?",
+  "questions": "1. Could you confirm when exactly the submission deadline is this semester?\n[because I need to plan my schedule]\n\n2. Could you confirm if I hand in paper copies or just pdf?\n[to ensure I follow the correct format]\n\n3. Could you confirm how many copies are required?\n[to prepare the final documents]",
+  "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor name],\n\nThank you for meeting with me today.\n\n1. Submission deadline, paper copies, and number of copies required: [what we agreed]\n2. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [
+   {
+    "question": "when exactly is the submission deadline this semester",
+    "status": "not_in_documents",
+    "proposed_status": "not_in_documents",
+    "evidence": "",
+    "text": "Not covered by the regulation extracts this toolkit has. Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     8,
+     9,
+     6
+    ]
+   },
+   {
+    "question": "do I hand in paper copies or just pdf?",
+    "status": "not_in_documents",
+    "proposed_status": "not_in_documents",
+    "evidence": "",
+    "text": "Not covered by the regulation extracts this toolkit has. Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     8,
+     3,
+     9
+    ]
+   },
+   {
+    "question": "how many copies",
+    "status": "not_in_documents",
+    "proposed_status": "not_in_documents",
+    "evidence": "",
+    "text": "Not covered by the regulation extracts this toolkit has. Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     3,
+     6,
+     9
+    ]
+   }
+  ],
+  "not_on_agenda": [
+   "meeting wednesday."
+  ],
+  "interventions": [],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B4": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": null,
+   "stage": "unknown",
+   "concerns": [
+    {
+     "quote": "when exactly is the submission deadline this semester",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 1,
+     "why_priority": "critical administrative information"
+    },
+    {
+     "quote": "and do I hand in paper copies or just pdf? also how many copies",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 2,
+     "why_priority": "required submission format"
+    }
+   ],
+   "missing_info": []
+  },
+  "agenda": "AGENDA (length not stated)\n1. Submission deadline details for this semester (ask your supervisor; the official regulations are the authority)\n2. Paper copies versus PDF requirements and copy count (ask your supervisor; the official regulations are the authority)\nAgree next steps\n\nWILL NOT FIT\n- cannot say: the meeting length is not stated\n\nBEFORE THE MEETING\n- How long is the meeting? Your note does not say.",
+  "questions": "1. Could you please confirm when exactly the submission deadline is this semester?\n[because I need to schedule my final work]\n\n2. Do I hand in paper copies or just a pdf, and if paper copies are required, how many should I submit?\n[because I need to prepare the final documents]",
+  "email": "Subject: Meeting follow-up: Thesis supervision\n\nDear [Supervisor name],\n\nThank you for meeting with me today.\n\n1. Submission deadline details for this semester: [what we agreed]\n2. Paper copies versus PDF requirements and copy count: [what we agreed]\n3. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [
+   {
+    "question": "when exactly is the submission deadline this semester",
+    "status": "not_in_documents",
+    "proposed_status": "not_in_documents",
+    "evidence": "",
+    "text": "Not covered by the regulation extracts this toolkit has. Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     8,
+     9,
+     6
+    ],
+    "match": 0
+   },
+   {
+    "question": "and do I hand in paper copies or just pdf? also how many copies",
+    "status": "not_in_documents",
+    "proposed_status": "not_in_documents",
+    "evidence": "",
+    "text": "Not covered by the regulation extracts this toolkit has. Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     3,
+     8,
+     6
+    ],
+    "match": 0
+   }
+  ],
+  "not_on_agenda": [
+   "meeting wednesday."
+  ],
+  "interventions": [],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ }
+}

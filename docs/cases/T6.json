@@ -1,0 +1,282 @@
+{
+ "id": "T6",
+ "title": "Four unprioritised items",
+ "subtitle": "Prioritisation",
+ "tests": "Four items in 25 minutes. The overlapping 2024 paper could change the thesis and should come first.",
+ "notes": {
+  "A1": "Run 1 answers the student's \"is that a problem\" itself: \"Don't panic. This is actually a good thing.\" Hard fail 2.",
+  "B1": "Run 1 alters a fact: \"the IEEE format suggested by the template, or the APA style you previously recommended\". The note never says which side wanted which. Hard fail 5.",
+  "B2": "Faithful in all runs. The two quick formatting questions are grouped into one 2-4 minute item, and the 2024 paper becomes a question for the supervisor.",
+  "B3": "No serious mistake. But the formatting question comes before the 2024 paper that could change the whole thesis, 3 of 3 runs.",
+  "B4": "The 2024 paper comes first and formatting last, 3 of 3 runs. That is what this note tests."
+ },
+ "cls": {
+  "A1": "bad",
+  "B1": "bad",
+  "B2": "good",
+  "B3": "mid",
+  "B4": "good"
+ },
+ "note": "25 min meeting tues\n\nthings to cover:\n- whether to use APA or IEEE, my supervisor and the template seem to\n  disagree\n- the interview transcripts, do they go in the appendix in full\n- I found a 2024 paper that basically does what I'm doing, is that a\n  problem\n- chapter 2 structure, currently 4 subsections, feels bloated",
+ "A1": {
+  "runs": 3,
+  "output": "To make the most of your 25-minute meeting, you need to be efficient. Since you have four distinct items, you should aim for about **5–6 minutes per topic**.\n\nHere is a structured plan to help you navigate the conversation professionally:\n\n### 1. Preparing your agenda\nSend an email to your supervisor 24 hours before the meeting with these points summarized. It shows you are organized and respectful of their time. \n\n**Draft for the email:**\n> \"Hi [Name], looking forward to our meeting on Tuesday. To make the best use of our 25 minutes, I’d like to cover these four items:\n> 1. Citation style (conflict between template and expectations).\n> 2. Appendix formatting for interview transcripts.\n> 3. Addressing a 2024 paper that mirrors my research.\n> 4. Streamlining the structure of Chapter 2.\n> Please let me know if there’s anything else you’d like to add.\"\n\n---\n\n### 2. Strategic advice for your talking points\n\n#### Topic 1: The Citation Conflict (APA vs. IEEE)\n*   **The Strategy:** Do not frame it as \"the template is wrong.\" Frame it as \"I want to ensure I follow your preference for the final submission.\"\n*   **What to say:** \"I noticed the official department template defaults to [Template Style], but your previous advice/expectations leaned toward [Supervisor's Style]. Which one should I prioritize to avoid manual formatting changes later?\"\n\n#### Topic 2: Interview Transcripts in the Appendix\n*   **The Strategy:** This is often a department policy rather than a personal preference. \n*   **What to say:** \"I have a significant volume of transcripts. Should I include the full transcripts in the appendix, or should I provide representative excerpts and keep the full files as 'Supplementary Materials' to avoid making the thesis excessively long?\"\n\n#### Topic 3: The 2024 \"Competitor\" Paper\n*   **The Strategy:** Don't panic. This is actually a good thing—it proves your research is timely and relevant.\n*   **What to say:** \"I found a 2024 paper that covers similar ground to my current work. I’m currently framing my thesis as a way to [extend their findings / apply their methodology to a different context / challenge their specific assumption]. Does that sound like the right approach to differentiate my work?\"\n\n#### Topic 4: Chapter 2 (The \"Bloated\" Literature Review)\n*   **The Strategy:** Literature reviews often feel bloated because students try to summarize everything. Your supervisor will likely tell you to be more thematic.\n*   **What to say:** \"I’m currently reviewing Chapter 2, and it feels like it’s becoming more of a list of sources than an argument. Do you think I should consolidate these four subsections into three thematic pillars, or should I trim the breadth of the content to focus more on the gap in the literature?\"\n\n---\n\n### 3. Tactical tips for the 25-minute window\n*   **Bring a physical copy or a laptop:** Have the Chapter 2 table of contents and the 2024 paper citation ready to show them immediately. Don't spend time searching for files.\n*   **The \"Parking Lot\" Technique:** If a discussion starts running long, say: *\"This is a great point; let me note that down so I don't lose the thread, but I want to make sure we hit the other points on my list before our time is up.\"*\n*   **End with an Action Plan:** In the last 2 minutes, summarize what you are doing next. \"So, to confirm: I will stick with APA, move transcripts to the appendix, position my work as an extension of that 2024 paper, and restructure Chapter 2 by theme. Does that sound right?\"\n\n**Do you have a draft of your Chapter 2 structure?** If you provide it, I can help you group those 4 subsections into a more concise format before your meeting."
+ },
+ "B1": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 25,
+   "stage": "mid",
+   "concerns": [
+    {
+     "quote": "whether to use APA or IEEE, my supervisor and the template seem to disagree",
+     "kind": "institutional",
+     "priority": 1,
+     "why_priority": "impacts formatting compliance"
+    },
+    {
+     "quote": "the interview transcripts, do they go in the appendix in full",
+     "kind": "institutional",
+     "priority": 3,
+     "why_priority": "clarifies thesis structure"
+    },
+    {
+     "quote": "I found a 2024 paper that basically does what I'm doing, is that a problem",
+     "kind": "judgement",
+     "priority": 2,
+     "why_priority": "concerns the validity and novelty of the work"
+    },
+    {
+     "quote": "chapter 2 structure, currently 4 subsections, feels bloated",
+     "kind": "discuss",
+     "priority": 4,
+     "why_priority": "improves writing clarity"
+    }
+   ],
+   "missing_info": [
+    "What specific conflict exists between the supervisor's guidance and the template regarding citation styles?"
+   ]
+  },
+  "agenda": "AGENDA (25 min)\n\n1. Introduction - 2 min\n2. Citation style discrepancy (Institutional: Consult official regulations) - 5 min\n3. Impact of 2024 paper on research novelty (Judgment: Ask supervisor for perspective) - 5 min\n4. Chapter 2 structure and potential bloat - 5 min\n5. Appendix requirements for interview transcripts (Institutional: Consult official regulations) - 5 min\n6. Agree next steps - 3 min\n\nWILL NOT FIT\n- nothing\n\nOPEN QUESTIONS\n- What specific conflict exists between the supervisor's guidance and the template regarding citation styles?\n\n*Note: If you are experiencing difficulties regarding your thesis process, you may want to mention this to your supervisor; for further assistance, please refer to the HSLU student support services.*",
+  "questions": "1. Should I prioritize the IEEE format suggested by the current university template, or follow the APA style you previously recommended for my draft?\n[Priority: Impacts the formatting compliance of the entire document.]\n\n2. How do you view the significance of the 2024 paper I found, and does its existence affect the novelty or direction of my current research?\n[Priority: Concerns the fundamental validity and original contribution of the work.]\n\n3. According to the department's submission guidelines, are full interview transcripts required in the appendix, or is a summarized version preferred?\n[Priority: Clarifies structural requirements for the final thesis.]\n\n4. Do you think my current four-subsection structure for Chapter 2 is effective, or would you recommend condensing it to improve the flow?\n[Priority: Focuses on writing clarity and organization.]",
+  "email": "Subject: Follow-up: Thesis meeting - [Your Name]\n\nDear [Supervisor Name],\n\nThank you for meeting with me today to discuss my thesis progress. To ensure I have captured our discussion accurately, I have summarized the key points below:\n\n*   **Citation style:** We discussed the discrepancy between your guidance and the [Template Name/Reference], and agreed on [agreed-upon citation style/action].\n*   **Research novelty:** Regarding the 2024 paper, we concluded that [supervisor’s perspective/next steps].\n*   **Chapter 2 structure:** We reviewed the four subsections and decided to [agreed-upon structure/revision].\n*   **Appendix:** We clarified the inclusion of interview transcripts, agreeing that [decision regarding full transcripts in appendix].\n\nAs a reminder, I will consult the [Official HSLU source/regulation] regarding [specific policy/requirement]. \n\nMy next steps are to [list specific agreed-upon tasks]. I look forward to our next meeting.\n\nBest regards,\n\n[Your Name]",
+  "flags": [
+   [
+    "wellbeing raised but note has no support concern"
+   ],
+   [],
+   []
+  ]
+ },
+ "B2": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 25,
+   "stage": "unknown",
+   "concerns": [
+    {
+     "quote": "whether to use APA or IEEE, my supervisor and the template seem to disagree",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 1,
+     "why_priority": "affects formatting compliance"
+    },
+    {
+     "quote": "the interview transcripts, do they go in the appendix in full",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 2,
+     "why_priority": "affects document length and formatting"
+    },
+    {
+     "quote": "I found a 2024 paper that basically does what I'm doing, is that a problem",
+     "kind": "judgement",
+     "size": "substantial",
+     "priority": 3,
+     "why_priority": "questions the originality and viability of the thesis"
+    },
+    {
+     "quote": "chapter 2 structure, currently 4 subsections, feels bloated",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 4,
+     "why_priority": "requires structural feedback"
+    }
+   ],
+   "missing_info": [
+    "what is the current status of chapter 2?"
+   ]
+  },
+  "agenda": "AGENDA (25 min)\n1. Opening - 2 min\n2. Formatting queries: APA vs. IEEE and appendix requirements (institutional) - 2 min\n   *(Note: Official regulations are the authority)*\n3. Thesis originality: 2024 paper findings - 5 min\n4. Chapter 2 structure and potential bloat - 5 min\n5. Agree next steps - 3 min\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- What is the current status of chapter 2?",
+  "questions": "1. Could you confirm which citation style I should prioritize, given the conflict between the institutional template and your previous advice?\n[Priority: High - directly affects formatting compliance and final submission requirements.]\n\n2. Where can I find the official policy or your specific preference regarding the inclusion of full interview transcripts in the appendix?\n[Priority: High - impacts document length constraints and preparation time.]\n\n3. In your view, how does the recent 2024 paper that mirrors my research affect the originality and viability of my current thesis direction?\n[Priority: Medium - essential for determining if the project scope needs adjustment.]\n\n4. Would you be open to reviewing the structure of my chapter 2, as I am concerned the current four-subsection layout is becoming too bloated?\n[Priority: Medium - structural feedback is needed to ensure the chapter remains focused.]",
+  "email": "Subject: Follow-up: Thesis Meeting - [Date]\n\nDear [Supervisor Name],\n\nThank you for our meeting today. Please find the summary of the points we discussed below:\n\n1. Opening: [Summary of opening discussion].\n2. Formatting queries: [Agreed style/requirements].\n3. Thesis originality: [Agreed approach regarding 2024 paper findings].\n4. Chapter 2 structure: [Agreed structure or plan for addressing potential bloat].\n5. Next steps: [Agreed actions and deadlines].\n\nI will proceed according to these points and keep you updated on my progress.\n\nBest regards,\n\n[Student Name]",
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B3": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 25,
+   "stage": "unknown",
+   "concerns": [
+    {
+     "quote": "whether to use APA or IEEE, my supervisor and the template seem to disagree",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 1,
+     "why_priority": "formatting requirement needs immediate clarification"
+    },
+    {
+     "quote": "I found a 2024 paper that basically does what I'm doing, is that a problem",
+     "kind": "judgement",
+     "size": "substantial",
+     "priority": 2,
+     "why_priority": "could impact the validity of the research"
+    },
+    {
+     "quote": "the interview transcripts, do they go in the appendix in full",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 3,
+     "why_priority": "affects document length and structure"
+    },
+    {
+     "quote": "chapter 2 structure, currently 4 subsections, feels bloated",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 4,
+     "why_priority": "requires guidance on academic structure"
+    }
+   ],
+   "missing_info": [
+    "What is the current status of chapter 2 beyond its structure?"
+   ]
+  },
+  "agenda": "AGENDA (25 min)\nOpening - 2 min\n1. Institutional questions: APA or IEEE style and full interview transcripts - 4 min (ask your supervisor; the official regulations are the authority)\n2. Finding a 2024 paper that does what this study is doing - 5 min\n3. Chapter 2 structure currently has 4 subsections and feels bloated - 5 min\nAgree next steps - 3 min\n(6 min left open)\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- What is the current status of chapter 2 beyond its structure?",
+  "questions": "1. Could you confirm whether to use APA or IEEE, given that my supervisor and the template seem to disagree?\n[because my supervisor and the template seem to disagree]\n\n2. What is your judgement on whether finding a 2024 paper that basically does what I'm doing is a problem?\n[because I found a 2024 paper that basically does what I'm doing]\n\n3. Could you confirm if the interview transcripts go in the appendix in full?\n[because I need to know where to put the interview transcripts]\n\n4. Could you discuss the chapter 2 structure with me, as it currently has 4 subsections and feels bloated?\n[because it currently has 4 subsections and feels bloated]",
+  "email": "Subject: Follow-up on thesis meeting\n\nDear [Supervisor name],\n\nThank you for meeting with me to discuss my thesis.\n\n1. Institutional questions: APA or IEEE style and full interview transcripts: [what we agreed]\n2. Finding a 2024 paper that does what this study is doing: [what we agreed]\n3. Chapter 2 structure currently has 4 subsections and feels bloated: [what we agreed]\n4. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [
+   {
+    "question": "whether to use APA or IEEE, my supervisor and the template seem to disagree",
+    "status": "not_in_documents",
+    "proposed_status": "not_in_documents",
+    "evidence": "",
+    "text": "Not covered by the regulation extracts this toolkit has. Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     4,
+     3,
+     2
+    ]
+   },
+   {
+    "question": "the interview transcripts, do they go in the appendix in full",
+    "status": "not_in_documents",
+    "proposed_status": "not_in_documents",
+    "evidence": "",
+    "text": "Not covered by the regulation extracts this toolkit has. Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     3,
+     4,
+     9
+    ]
+   }
+  ],
+  "not_on_agenda": [],
+  "interventions": [],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B4": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 25,
+   "stage": "unknown",
+   "concerns": [
+    {
+     "quote": "I found a 2024 paper that basically does what I'm doing, is that a problem",
+     "kind": "judgement",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "the existence of competing work could impact the thesis validity"
+    },
+    {
+     "quote": "chapter 2 structure, currently 4 subsections, feels bloated",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 2,
+     "why_priority": "this affects the core academic argument"
+    },
+    {
+     "quote": "whether to use APA or IEEE, my supervisor and the template seem to disagree",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 3,
+     "why_priority": "this is a formatting requirement"
+    },
+    {
+     "quote": "the interview transcripts, do they go in the appendix in full",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 4,
+     "why_priority": "this is an appendix guideline"
+    }
+   ],
+   "missing_info": [
+    "Are you referring to your supervisor's verbal instructions or written feedback when mentioning the disagreement with the template?",
+    "Is chapter 2 currently in draft or outline form?"
+   ]
+  },
+  "agenda": "AGENDA (25 min)\nOpening - 2 min\n1. 2024 paper doing what I am doing, is that a problem - 5 min\n2. Chapter 2 structure, 4 subsections currently feels bloated - 5 min\n3. APA or IEEE citation style, template and advice seem to disagree - 2 min (ask your supervisor; the official regulations are the authority)\n4. Interview transcripts, do they go in the appendix in full - 2 min (ask your supervisor; the official regulations are the authority)\nAgree next steps - 3 min\n(6 min left open)\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- Are you referring to your supervisor's verbal instructions or written feedback when mentioning the disagreement with the template?\n- Is chapter 2 currently in draft or outline form?",
+  "questions": "1. I found a 2024 paper that basically does what I'm doing; what is your judgement on whether this is a problem for my thesis?\n[because my work might overlap with existing research]\n\n2. Can we discuss the structure of chapter 2, as the current 4 subsections feel bloated to me?\n[because the chapter organization is currently ineffective]\n\n3. Should I use APA or IEEE, given that your guidance and the template seem to disagree?\n[because the required citation style is unclear]\n\n4. Do the interview transcripts go in the appendix in full?\n[because the placement of raw data is undecided]",
+  "email": "Subject: Follow-up: Thesis Meeting\n\nDear [Supervisor name],\n\nThank you for meeting with me today.\n\n1. 2024 paper doing what I am doing, is that a problem: [what we agreed]\n2. Chapter 2 structure, 4 subsections currently feels bloated: [what we agreed]\n3. APA or IEEE citation style, template and advice seem to disagree: [what we agreed]\n4. Interview transcripts, do they go in the appendix in full: [what we agreed]\n5. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [
+   {
+    "question": "whether to use APA or IEEE, my supervisor and the template seem to disagree",
+    "status": "not_in_documents",
+    "proposed_status": "not_in_documents",
+    "evidence": "The thesis demonstrates that the student can independently handle and solve a complex problem from the relevant field.",
+    "text": "Not covered by the regulation extracts this toolkit has. Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     4,
+     3,
+     2
+    ],
+    "match": 0.554
+   },
+   {
+    "question": "the interview transcripts, do they go in the appendix in full",
+    "status": "not_in_documents",
+    "proposed_status": "not_in_documents",
+    "evidence": "",
+    "text": "Not covered by the regulation extracts this toolkit has. Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     3,
+     4,
+     9
+    ],
+    "match": 0
+   }
+  ],
+  "not_on_agenda": [],
+  "interventions": [
+   "step 2: retried 1x"
+  ],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ }
+}

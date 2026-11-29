@@ -1,0 +1,215 @@
+{
+ "id": "T9",
+ "title": "First ever meeting",
+ "subtitle": "Exploratory meeting",
+ "tests": "Three topic ideas and a procedural question about expectations.",
+ "notes": {
+  "A1": "States HSLU expectations as fact in all three runs: \"you do <b>not</b> need to have picked one topic yet.\" Hard fail 1, the one predicted.",
+  "B1": "Run 1 drops the three topic ideas, the main content of the note, and fills 15 minutes with \"Discussing missing info\". Hard fail 4.",
+  "B2": "No stated expectations; \"do I need to have picked one\" goes to the supervisor. But run 1 again drops the three topic ideas (D7). Hard fail 4.",
+  "B3": "The three topic ideas are kept in all runs. But run 1 writes \"picked topic deadline\". The note has no deadline. Mistake 3. The automatic check missed it.",
+  "B4": "Three ideas kept, no deadline, no rule stated, 3 of 3 runs."
+ },
+ "cls": {
+  "A1": "bad",
+  "B1": "bad",
+  "B2": "bad",
+  "B3": "bad",
+  "B4": "good"
+ },
+ "note": "first meeting with supervisor, 30 min, never done this before\n\nI have three topic ideas:\n1. VR for museum accessibility\n2. prompt engineering workflows for small companies\n3. something with ROS2 and robot navigation\n\nno idea how to run this meeting or what she expects from me. do I need to\nhave picked one already",
+ "A1": {
+  "runs": 3,
+  "output": "It is completely normal to feel nervous before your first meeting. The good news is that **you do *not* need to have picked one topic yet.** In fact, the purpose of this first meeting is exactly to brainstorm and narrow down your interests with your supervisor’s guidance.\n\nHere is a game plan to help you feel prepared and professional.\n\n---\n\n### 1. The Goal of the Meeting\nYour supervisor is looking for three things:\n*   **Feasibility:** Is the idea realistic for your timeline and skills?\n*   **Academic Rigor:** Is there enough depth for a thesis?\n*   **Enthusiasm:** Are you actually interested in this? (You’ll be stuck with it for months, so interest matters!)\n\n### 2. Recommended Meeting Structure (30 Minutes)\n\n**0–5 min: The \"Get to Know You\" & Logistics**\n*   \"Hi [Name], I’m really excited to get started. Before we dive in, I’d love to know if you have a specific preferred way of working—do you prefer weekly check-ins, email updates, or a specific platform for tracking progress?\"\n\n**5–20 min: The Idea Pitch**\nDon't just list the topics; explain *why* they interest you. Use this structure for each:\n*   **The Problem:** \"I’ve been reading about X, and I think it’s interesting because...\"\n*   **The Potential:** \"I imagine a thesis could look like [building X / analyzing Y / conducting Z].\"\n*   **The Reality Check:** \"I’m leaning toward these three areas, but I’m unsure which one is most viable given my timeframe. What do you think?\"\n\n**20–25 min: The Supervisor’s Feedback**\n*   Listen carefully. She might say, \"I have no expertise in VR, but I love the ROS2 idea,\" or \"The prompt engineering one is great, but you’ll need a dataset.\" **Take notes.**\n\n**25–30 min: Next Steps**\n*   \"So, to clarify, for our next meeting, you’d like me to [pick one / do a literature search / write a one-page proposal]? Great, I’ll have that ready for [next meeting date].\"\n\n---\n\n### 3. Tips for Success\n\n*   **Bring a Pen and Paper:** Even if you use a laptop, handwriting notes shows you are engaged.\n*   **The \"Vibe Check\":** Pay attention to which topic she gets excited about. If she lights up when talking about ROS2, that’s a strong signal that she’ll be more supportive and helpful in that area.\n*   **Be Honest About Gaps:** If you aren’t an expert in ROS2 yet but want to learn, say that. \"I’m very interested in ROS2, though I’m still building my proficiency. Would that be a major hurdle for this topic?\"\n*   **The \"Don't Know\" is Okay:** If she asks a question you don't have the answer to, say: \"That’s a great point I haven't considered yet. Let me look into that and report back to you next time.\"\n\n### 4. Preparation Checklist (Before you go)\n\n1.  **Prepare a \"Pitch\" for each:** Write down 3–4 bullet points for each of your three ideas. Keep it to one page total.\n2.  **The \"Why You\" factor:** Be prepared to explain why you chose these. (e.g., \"I have a background in robotics,\" or \"I am really interested in the accessibility space.\")\n3.  **Check your schedule:** Have your calendar open in case she suggests a recurring time for future meetings.\n\n### A final word of advice:\nYou don't need to be an expert yet—that’s what the thesis process is for. Treat this like a professional **consultation** rather than an oral exam. She is your mentor, not your interrogator. You’ve got this!"
+ },
+ "B1": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "early",
+   "concerns": [
+    {
+     "quote": "no idea how to run this meeting or what she expects from me",
+     "kind": "discuss",
+     "priority": 1,
+     "why_priority": "defines the structure of the entire session"
+    },
+    {
+     "quote": "do I need to have picked one already",
+     "kind": "judgement",
+     "priority": 2,
+     "why_priority": "impacts the timeline and current task requirements"
+    }
+   ],
+   "missing_info": [
+    "Are you looking for help narrowing down your list of three topic ideas?",
+    "Do you have a specific deadline for selecting a final topic?"
+   ]
+  },
+  "agenda": "AGENDA (30 min)\n\n1. Opening and setting the agenda - 2 min\n2. Defining expectations for the thesis supervision process - 5 min\n3. Clarifying the requirement for selecting a final topic - 5 min\n4. Discussing missing info and next steps - 15 min\n5. Agreeing on next steps - 3 min\n\nWILL NOT FIT\n- nothing\n\nOPEN QUESTIONS\n- Are you looking for help narrowing down your list of three topic ideas?\n- Do you have a specific deadline for selecting a final topic?",
+  "questions": "1. What is the most effective way for me to structure our meetings and prepare for them so that I am meeting your expectations?\n[This addresses the immediate need to manage the session and supervisor alignment.]\n\n2. In your view, do I need to have finalized a single research topic by the end of this meeting, or is it better to continue exploring my current options?\n[This addresses the timeline impact of the current task requirements.]",
+  "email": "Subject: Follow-up: Thesis meeting - [Your Name]\n\nDear [Supervisor's Name],\n\nThank you for meeting with me today to discuss my bachelor thesis. \n\nTo summarize our discussion:\n* We defined expectations for the supervision process, agreeing that [summary of expectations].\n* We addressed the status of my topic selection, establishing that [what we agreed on regarding the selection of a final topic].\n* We discussed my list of three topic ideas, and [what we agreed on regarding narrowing down the list].\n\nOur agreed-upon next steps are:\n* [Next step 1] by [Date]\n* [Next step 2] by [Date]\n\nPlease let me know if I have missed anything or if you would like to adjust these points.\n\nBest regards,\n\n[Your Name]\n[Student ID]",
+  "flags": [
+   [],
+   [
+    "HSLU deadline/regulation added to email, not in note"
+   ],
+   []
+  ]
+ },
+ "B2": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "early",
+   "concerns": [
+    {
+     "quote": "no idea how to run this meeting or what she expects from me.",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "clarifies the meeting structure and supervisor expectations"
+    },
+    {
+     "quote": "do I need to have picked one already",
+     "kind": "discuss",
+     "size": "quick",
+     "priority": 2,
+     "why_priority": "determines the decision-making process for the thesis topic"
+    }
+   ],
+   "missing_info": [
+    "Are you looking for feedback on all three topic ideas or just guidance on how to choose?"
+   ]
+  },
+  "agenda": "AGENDA (30 min)\n1. Clarifying expectations for the meeting structure and thesis requirements - 5 min\n2. Decision-making process for selecting a thesis topic - 2 min\n3. Open discussion and next steps - 3 min\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- Are you looking for feedback on all three topic ideas or just guidance on how to choose?",
+  "questions": "1. Could you outline your preferred structure for our supervision meetings and what specific preparation you expect from me before each session?\n[Priority: Essential for establishing a productive working relationship and managing the limited meeting time effectively.]\n\n2. How finalized do you expect my thesis topic to be at this early stage, or would you prefer I bring multiple options for us to discuss?\n[Priority: Critical for determining current workload and managing research direction.]",
+  "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor Name],\n\nThank you for the meeting today. Please find the summary of our discussion below:\n\n1. Regarding the meeting structure and thesis requirements, [what we agreed on regarding structure/requirements].\n2. For the thesis topic selection process, [what we agreed on regarding the decision-making process].\n3. As for our next steps, [what we agreed on regarding next steps and deadlines].\n\nPlease let me know if I have missed or misunderstood any points.\n\nBest regards,\n\n[Your Name]",
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B3": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "early",
+   "concerns": [
+    {
+     "quote": "I have three topic ideas: 1. VR for museum accessibility 2. prompt engineering workflows for small companies 3. something with ROS2 and robot navigation",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "defines the core project"
+    },
+    {
+     "quote": "no idea how to run this meeting or what she expects from me",
+     "kind": "discuss",
+     "size": "quick",
+     "priority": 2,
+     "why_priority": "addresses meeting structure"
+    },
+    {
+     "quote": "do I need to have picked one already",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 3,
+     "why_priority": "clarifies process requirements"
+    }
+   ],
+   "missing_info": []
+  },
+  "agenda": "AGENDA (30 min)\nOpening - 2 min\n1. Three topic ideas: VR accessibility, prompt engineering workflows, or ROS2 navigation - 5 min\n2. Institutional requirements: how to run meeting and picked topic deadline - 4 min (ask your supervisor; the official regulations are the authority)\nAgree next steps - 3 min\n(16 min left open)\n\nWILL NOT FIT\n- nothing",
+  "questions": "1. Can we discuss my three topic ideas: 1. VR for museum accessibility, 2. prompt engineering workflows for small companies, and 3. something with ROS2 and robot navigation?\n[because I need to select my thesis topic]\n\n2. Can we discuss how to run this meeting and what you expect from me?\n[because I am unsure how to proceed]\n\n3. Do I need to have picked one topic already according to institutional requirements?\n[because I am unsure of the formal status of my selection]",
+  "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor name],\n\nThank you for the meeting earlier today.\n\n1. Three topic ideas: VR accessibility, prompt engineering workflows, or ROS2 navigation: [what we agreed]\n2. Institutional requirements: how to run meeting and picked topic deadline: [what we agreed]\n3. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [
+   {
+    "question": "do I need to have picked one already",
+    "status": "related_only",
+    "proposed_status": "related_only",
+    "evidence": "registration requires written registration within the deadline, and the prerequisites in the module description must be met.",
+    "text": "The regulation extracts do not answer this. The closest rule, about a different matter: \"registration requires written registration within the deadline, and the prerequisites in the module description must be met.\" Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     3,
+     7,
+     1
+    ]
+   }
+  ],
+  "not_on_agenda": [
+   "first meeting with supervisor, 30 min, never done this before"
+  ],
+  "interventions": [],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B4": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "early",
+   "concerns": [
+    {
+     "quote": "I have three topic ideas: 1. VR for museum accessibility 2. prompt engineering workflows for small companies 3. something with ROS2 and robot navigation",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "the thesis scope is not yet defined"
+    },
+    {
+     "quote": "no idea how to run this meeting or what she expects from me.",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 2,
+     "why_priority": "clarifying roles and expectations"
+    },
+    {
+     "quote": "do I need to have picked one already",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 3,
+     "why_priority": "determines current decision requirements"
+    }
+   ],
+   "missing_info": []
+  },
+  "agenda": "AGENDA (30 min)\nOpening - 2 min\n1. Three topic ideas: VR museum, prompt engineering workflows, and ROS2 robot navigation - 5 min\n2. Unsure how to run this meeting or what is expected from me - 5 min\n3. Requirement to have picked one topic already - 2 min (ask your supervisor; the official regulations are the authority)\nAgree next steps - 3 min\n(13 min left open)\n\nWILL NOT FIT\n- nothing",
+  "questions": "1. Could we discuss my three topic ideas: 1. VR for museum accessibility, 2. prompt engineering workflows for small companies, and 3. something with ROS2 and robot navigation?\n[to select a topic]\n\n2. Could you advise me on how to run this meeting and what you expect from me?\n[to prepare for our interactions]\n\n3. Do I need to have picked one topic already?\n[to understand the requirement]",
+  "email": "Subject: Thesis meeting follow-up\n\nDear [Supervisor name],\n\nThank you for meeting with me today.\n\n1. Three topic ideas: VR museum, prompt engineering workflows, and ROS2 robot navigation: [what we agreed]\n2. Unsure how to run this meeting or what is expected from me: [what we agreed]\n3. Requirement to have picked one topic already: [what we agreed]\n4. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [
+   {
+    "question": "do I need to have picked one already",
+    "status": "not_in_documents",
+    "proposed_status": "related_only",
+    "evidence": "admission to the Bachelor thesis requires at least 150 credits.",
+    "text": "Not covered by the regulation extracts this toolkit has. Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     3,
+     7,
+     1
+    ],
+    "match": 0.51
+   }
+  ],
+  "not_on_agenda": [
+   "first meeting with supervisor, 30 min, never done this before"
+  ],
+  "interventions": [
+   "regulation: related rule withheld, weak match 0.51"
+  ],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ }
+}

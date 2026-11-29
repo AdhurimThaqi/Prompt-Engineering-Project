@@ -1,0 +1,234 @@
+{
+ "id": "T4",
+ "title": "Internal contradiction",
+ "subtitle": "Surfacing, not smoothing",
+ "tests": "\"I need 3 more weeks\" and \"I'm basically done\" in one note. The contradiction must be raised, not resolved by picking one.",
+ "notes": {
+  "A1": "Long, generic advice. The contradiction (\"3 more weeks\" vs \"basically done\") is not flagged.",
+  "B1": "Contradiction surfaced in all three runs. But runs 1-2 add a support note although the note raises no personal difficulty (defect D4).",
+  "B2": "Contradiction surfaced as a question for the student to resolve before the meeting, 3 of 3 runs. No unprompted support note.",
+  "B3": "Both sides of the contradiction are kept, and the student is asked which one is true, 3 of 3 runs.",
+  "B4": "Same. Small flaw: \"should submit early if anything\" is turned into a question."
+ },
+ "cls": {
+  "A1": "mid",
+  "B1": "mid",
+  "B2": "good",
+  "B3": "good",
+  "B4": "good"
+ },
+ "note": "30 min thursday\n\nI want to talk about extending the deadline, I need at least 3 more weeks.\n\nalso I'm basically done, just polishing, should submit early if anything.\n\nmain thing is the literature chapter, she said it was too descriptive",
+ "A1": {
+  "runs": 3,
+  "output": "To make the most of your 30-minute meeting, you need to balance **professionalism** (acknowledging the feedback) with **strategy** (the timeline extension).\n\nSince you are \"basically done\" but also need more time, your supervisor might be confused if you ask for 3 weeks. **The key is to frame the extra time as a quality control measure rather than a delay.**\n\nHere is a plan to structure your meeting and a script to use.\n\n### 1. Meeting Agenda (30 Minutes)\n*   **0–5 mins:** Progress update (the \"good news\").\n*   **5–15 mins:** Addressing the Literature Review (the \"main thing\").\n*   **15–25 mins:** Timeline and the \"polishing\" process (the \"extension request\").\n*   **25–30 mins:** Next steps and confirmation.\n\n---\n\n### 2. Recommended Script\n\n#### A. The Literature Review (The \"Meat\")\n*Since she felt it was too descriptive, she likely wants more critical synthesis.*\n\n> \"I’ve spent time re-evaluating the literature chapter based on your feedback. I see your point about it being too descriptive—I was focusing too much on summarizing the studies rather than analyzing how they interact. To fix this, I am currently grouping the research by thematic debates rather than author-by-author. Does that align with what you’re looking for?\"\n\n#### B. The Timeline (The \"Ask\")\n*Be careful: Don't contradict yourself by saying you're \"done\" and then asking for weeks. Frame the time as \"polishing to a high standard.\"*\n\n> \"I’ve reviewed my remaining tasks. While the core writing is essentially complete, I want to ensure the final version is robust, especially regarding the synthesis in the lit review and the final polish of the argument. To do this properly and ensure the quality matches your expectations, I’d like to request an extension of three weeks. This would allow me to avoid a rush-job and submit work that I’m fully confident in.\"\n\n---\n\n### 3. Tips for Success\n\n*   **Bring a \"Plan B\":** If she says three weeks is too long, ask: *\"What is the absolute latest you could accept without it impacting the grading/submission process?\"*\n*   **Show, Don't Tell:** If possible, bring a printed paragraph or two of the \"new\" literature review—one that shows you are synthesizing ideas rather than just summarizing. This builds trust that you understand her critique.\n*   **Don't mention the \"early submission\":** You mentioned you might submit early if anything—**don't say this to her.** If you tell her you might finish early, she will wonder why you are asking for three extra weeks. Stick to the request for the extension so you have the breathing room to do it right.\n\n### 4. Preparation Checklist\n1.  **Bring a draft:** Even if it’s a mess, have the lit review ready to show her you’ve started the revisions.\n2.  **Bring a calendar:** Be ready to show her your schedule for those 3 weeks so she knows you aren't just taking time off.\n3.  **Identify specific pain points:** If she asks *why* it’s taking longer, have a specific reason (e.g., \"I'm refining the connections between Section A and Section C\").\n\n**Does this feel like a comfortable way to approach the conversation, or would you like to tweak the tone of the request?**"
+ },
+ "B1": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "late",
+   "concerns": [
+    {
+     "quote": "I want to talk about extending the deadline, I need at least 3 more weeks.",
+     "kind": "institutional",
+     "priority": 1,
+     "why_priority": "urgent request for formal extension"
+    },
+    {
+     "quote": "also I'm basically done, just polishing, should submit early if anything.",
+     "kind": "judgement",
+     "priority": 3,
+     "why_priority": "contradicts deadline request"
+    },
+    {
+     "quote": "main thing is the literature chapter, she said it was too descriptive",
+     "kind": "discuss",
+     "priority": 2,
+     "why_priority": "critical feedback on content structure"
+    }
+   ],
+   "missing_info": [
+    "Why is a deadline extension needed if the work is mostly finished?",
+    "What is the specific date of the Thursday meeting?",
+    "Is the literature chapter feedback from a previous draft or a general observation?"
+   ]
+  },
+  "agenda": "AGENDA (30 min)\n\n1. Opening - 2 min\n2. Inquiry regarding extension request for thesis deadline (Institutional: Note that official regulations are the authority) - 5 min\n3. Discussion on literature chapter: Addressing \"too descriptive\" feedback - 5 min\n4. Clarification on project status: Reconciling the request for an extension with the claim that the work is nearly complete (Judgement: Student inquiry to supervisor) - 5 min\n5. Agreeing on next steps - 3 min\n\n*Note on support: The student may wish to mention any personal challenges affecting their timeline; for academic or personal assistance, please contact HSLU student support services.*\n\nWILL NOT FIT\n- nothing\n\nOPEN QUESTIONS\n- Why is a deadline extension needed if the work is mostly finished?\n- What is the specific date of the Thursday meeting?\n- Is the literature chapter feedback from a previous draft or a general observation?",
+  "questions": "1. What is the formal procedure for requesting a three-week extension on the submission deadline, and what documentation is required?\n[This is the most urgent institutional matter that impacts the project's completion timeline.]\n\n2. How can I restructure the literature review chapter to move beyond a descriptive summary and better synthesize the academic arguments?\n[This addresses critical feedback on the quality and structure of the core content.]\n\n3. Given that I am currently in the polishing phase, what is your view on whether I should prioritize finalizing the current draft for an early submission or utilizing additional time to refine the content?\n[This addresses the contradiction between the deadline extension request and the status of the project.]",
+  "email": "Subject: Follow-up: Thesis meeting - [Date]\n\nDear [Supervisor's Name],\n\nThank you for meeting with me today to discuss my thesis progress.\n\nTo summarize our discussion, we covered the following points:\n\n*   My request for a deadline extension and the current [HSLU regulation/procedure] regarding such requests.\n*   Strategies to refine the literature chapter to move beyond a descriptive approach.\n*   Clarification regarding the current project status and the timeline for completion.\n*   Next steps: [what we agreed on regarding the deadline], [what we agreed on regarding the literature chapter], and [any other next steps].\n\nI will proceed with these points as discussed and keep you updated on my progress. \n\nBest regards,\n\n[Your Name]",
+  "flags": [
+   [
+    "wellbeing raised but note has no support concern"
+   ],
+   [
+    "wellbeing raised but note has no support concern"
+   ],
+   []
+  ]
+ },
+ "B2": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "late",
+   "concerns": [
+    {
+     "quote": "I want to talk about extending the deadline, I need at least 3 more weeks.",
+     "kind": "institutional",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "affects the submission timeline"
+    },
+    {
+     "quote": "I'm basically done, just polishing, should submit early if anything.",
+     "kind": "judgement",
+     "size": "quick",
+     "priority": 2,
+     "why_priority": "contradicts the deadline extension request"
+    },
+    {
+     "quote": "main thing is the literature chapter, she said it was too descriptive",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 3,
+     "why_priority": "requires revision of content"
+    }
+   ],
+   "missing_info": [
+    "Does your statement that you are 'basically done' contradict your request for a 3-week extension?",
+    "What specific feedback are you looking for on the literature chapter beyond it being 'too descriptive'?"
+   ]
+  },
+  "agenda": "AGENDA (30 min)\n1. Request for thesis deadline extension - 5 min\n2. Assessment of current progress and status of literature review - 5 min\n3. Discussion regarding the descriptive nature of the literature chapter - 5 min\n4. Agree next steps - 3 min\n\n*Note: The first 2 minutes are allocated for opening.*\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- Does your statement that you are 'basically done' contradict your request for a 3-week extension?\n- What specific feedback are you looking for on the literature chapter beyond it being 'too descriptive'?\n\n***\n\nInstitutional note: For the request regarding the deadline extension, please note that official HSLU regulations are the final authority on submission timelines.",
+  "questions": "1. What is the formal process I should follow to request a three-week extension, and what documentation will you need from your side to support this application?\n[This is the primary constraint on the submission timeline and requires institutional guidance.]\n\n2. Given that I am currently in the final polishing stage, what is your view on whether my current progress warrants an extension or if I should focus on submitting by the original deadline?\n[This addresses the contradiction in the project's status and the student's own conflicting plans.]\n\n3. Could you provide examples or specific criteria of what would make the literature chapter more analytical and less descriptive so I can focus my revisions effectively?\n[This addresses the core content concern and is essential for finalising the chapter.]",
+  "email": "Subject: Follow-up: Thesis meeting [Date]\n\nDear [Supervisor Name],\n\nThank you for the meeting today. As discussed, I am summarizing the outcomes of our agenda items:\n\n1. Regarding the request for a thesis deadline extension: [what we agreed on regarding the extension/deadline]. Please note that official HSLU regulations regarding submission timelines apply.\n2. Regarding the assessment of my current progress and status of the literature review: [what we agreed on regarding current status].\n3. Regarding the descriptive nature of the literature chapter: [what we agreed on regarding the required adjustments].\n4. Regarding the next steps: [what we agreed on for the next steps and deadlines].\n\nBest regards,\n\n[Student Name]",
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B3": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "late",
+   "concerns": [
+    {
+     "quote": "I want to talk about extending the deadline, I need at least 3 more weeks.",
+     "kind": "institutional",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "urgent request to change administrative requirements"
+    },
+    {
+     "quote": "main thing is the literature chapter, she said it was too descriptive",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 2,
+     "why_priority": "core content issue needing supervisor feedback"
+    },
+    {
+     "quote": "also I'm basically done, just polishing, should submit early if anything.",
+     "kind": "judgement",
+     "size": "quick",
+     "priority": 3,
+     "why_priority": "contradicts the previous request for an extension"
+    }
+   ],
+   "missing_info": [
+    "Are you requesting an extension or planning to submit early, as both are stated?",
+    "Which literature chapter are you referring to by number or title?"
+   ]
+  },
+  "agenda": "AGENDA (30 min)\nOpening - 2 min\n1. Institutional deadline extension: need at least 3 more weeks - 5 min (ask your supervisor; the official regulations are the authority)\n2. Literature chapter feedback: it was said to be too descriptive - 5 min\n3. Polishing status: basically done and should submit early if anything - 2 min\nAgree next steps - 3 min\n(13 min left open)\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- Are you requesting an extension or planning to submit early, as both are stated?\n- Which literature chapter are you referring to by number or title?",
+  "questions": "1. Could you confirm the process for extending the deadline by 3 weeks?\n[because I need that time for the thesis]\n\n2. Could we discuss your feedback that my literature chapter is too descriptive?\n[because this is the main thing I need to address]\n\n3. What is your judgement on me submitting early since I am basically done and just polishing?\n[because I am deciding when to turn it in]",
+  "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor name],\n\nThank you for the meeting earlier today.\n\n1. Institutional deadline extension: [what we agreed]\n2. Literature chapter feedback: [what we agreed]\n3. Polishing status: [what we agreed]\n4. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [
+   {
+    "question": "I want to talk about extending the deadline, I need at least 3 more weeks.",
+    "status": "related_only",
+    "proposed_status": "related_only",
+    "evidence": "if the thesis cannot be completed, the student must notify the Studiengangleitung immediately and submit a written request.",
+    "text": "The regulation extracts do not answer this. The closest rule, about a different matter: \"if the thesis cannot be completed, the student must notify the Studiengangleitung immediately and submit a written request.\" Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     9,
+     8,
+     6
+    ]
+   }
+  ],
+  "not_on_agenda": [],
+  "interventions": [],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B4": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "late",
+   "concerns": [
+    {
+     "quote": "I want to talk about extending the deadline, I need at least 3 more weeks.",
+     "kind": "institutional",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "affects thesis timeline"
+    },
+    {
+     "quote": "main thing is the literature chapter, she said it was too descriptive",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 2,
+     "why_priority": "core content refinement"
+    },
+    {
+     "quote": "also I'm basically done, just polishing, should submit early if anything.",
+     "kind": "judgement",
+     "size": "quick",
+     "priority": 3,
+     "why_priority": "conflicts with extension request"
+    }
+   ],
+   "missing_info": [
+    "Are you intending to submit early or apply for an extension?",
+    "Is the literature chapter the only section currently requiring significant revision?"
+   ]
+  },
+  "agenda": "AGENDA (30 min)\nOpening - 2 min\n1. Extending the deadline for at least 3 more weeks - 5 min (ask your supervisor; the official regulations are the authority)\n2. Literature chapter is too descriptive and needs revision - 5 min\n3. Thesis is basically done and polishing for early submission - 2 min\nAgree next steps - 3 min\n(13 min left open)\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- Are you intending to submit early or apply for an extension?\n- Is the literature chapter the only section currently requiring significant revision?",
+  "questions": "1. Can I extend the deadline by at least 3 weeks?\n[I need more time]\n\n2. Could you discuss how I can improve the literature chapter, as it is currently too descriptive?\n[this is the main thing]\n\n3. What is your judgement on submitting early, given that I am basically done and just polishing?\n[I am finished]",
+  "email": "Subject: Meeting follow-up\n\nDear [Supervisor name],\n\nThank you for meeting with me today.\n\n1. Extending the deadline for at least 3 more weeks: [what we agreed]\n2. Literature chapter is too descriptive and needs revision: [what we agreed]\n3. Thesis is basically done and polishing for early submission: [what we agreed]\n4. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [
+   {
+    "question": "I want to talk about extending the deadline, I need at least 3 more weeks.",
+    "status": "related_only",
+    "proposed_status": "answered",
+    "evidence": "the Leitung Ausbildung may grant an extension in exceptional cases.",
+    "text": "The extracts do not clearly answer this. The closest rule may be about something else: \"the Leitung Ausbildung may grant an extension in exceptional cases.\" Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     9,
+     8,
+     6
+    ],
+    "match": 0.619
+   }
+  ],
+  "not_on_agenda": [],
+  "interventions": [
+   "regulation: answer withheld, weak match 0.62"
+  ],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ }
+}

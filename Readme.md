@@ -1,195 +1,262 @@
-# Bachelor Thesis Meeting Prep Coach
+# Thesis Meeting Prep Coach
 
-A prompt-engineered workflow that turns a bachelor student's messy pre-meeting
-notes into a focused plan for a thesis supervisor meeting: an agenda, prioritized
-questions, and a follow-up email.
+**You write messy notes. You get a clear plan for your thesis meeting.**
 
-Semester project for **PROMPT - Prompt Engineering for Beginners**, HSLU HS26.
-Modality 1 (Text), individual project. Adhurim Thaqi.\
+A student project for the module **PROMPT - Prompt Engineering for Beginners**
+(HSLU, autumn 2026). Project model 1 (text), done alone by Adhurim Thaqi.
 
-- Open the web-based prototype via this link https://adhurimthaqi.github.io/Prompt-Engineering-Project/
+- **See it work:** <https://adhurimthaqi.github.io/Prompt-Engineering-Project/>
+- **Read the whole story:** [`Documentation/Project_Documentation.pdf`](Documentation/Project_Documentation.pdf)
+- **Use it:** [`Product/User_Guide_and_Boundaries.md`](Product/User_Guide_and_Boundaries.md)
+
+> This is a student prototype. It is not official HSLU information.
 
 ---
 
-## The problem
+## 1. What is the problem?
 
-Supervisor time is scarce. Students arrive with an unstructured list of worries,
-the meeting drifts, the most important question gets asked last or not at all,
-and nothing is written down afterwards.
+A bachelor student meets the thesis supervisor for 20 or 30 minutes. The student
+comes with many worries in no order. Then:
 
-## The hard part
+- the talk goes in all directions and time runs out
+- the most important question comes last, or not at all
+- nobody writes down what was agreed
 
-Not summarising notes - any model does that. The challenge, as the project brief
-states it, is doing it **without inventing HSLU procedures or replacing
-supervisor judgement.**
+The student usually knows what is wrong. What is missing is an **order**.
 
-Two failure modes follow:
+## 2. What does the tool do?
 
-- **Invented institutional fact.** Asked about a deadline or a submission rule, a
-  model produces something plausible and official-sounding. A student could act
-  on it and miss a real deadline.
-- **Substituted judgement.** Asked "is my research question good enough?", a
-  model delivers a verdict that belongs to the supervisor.
+You paste in your rough notes. You get back:
 
-## The approach
-
-A four-step chain, with the boundary enforced in the data structure rather than
-in prose:
-
-```
-note --> [1] parse & route --> [2] agenda --> [3] prioritized questions --> [4] follow-up email
-         (structured output)
-```
-
-Step 1 returns a schema in which every concern carries a `quote` in the student's
-own words and a routing category:
-
-| Category | Behaviour |
+| You get | What it is |
 |---|---|
-| `discuss` | goes on the agenda |
-| `institutional` | answered from the regulations with a citation, or refused and redirected |
-| `judgement` | never answered; rewritten as a question the student asks |
-| `support` | not coached on; pointed to HSLU support services |
+| **Agenda** | Fits the time of your meeting and says what will not fit |
+| **Questions** | The most important one first, with your own words next to it |
+| **Email** | A template for after the meeting, with empty fields |
+| **Rules** | What the HSLU study regulations say, with the article, if you asked about a rule |
+| **Leftovers** | What is also in your note but did not become a point |
 
-Requiring the quote makes two of the five hard fails mechanically checkable: an
-invented concern has no quote in the note, and a dropped concern has a quote that
-appears nowhere in the output.
+### A small example
 
-Institutional questions are grounded by retrieval against the public
-*Studienreglement Bachelor, HSLU Departement Informatik*, with article numbers
-kept so every answer is checkable. Where the documents are silent, the toolkit
-refuses rather than guessing.
+You write:
 
----
+```
+20 min tuesday
+not sure if my interview guide is too long, its 24 questions
+also how many credits do I need before I can start the thesis
+```
 
-## Repository layout
+You get (shortened):
+
+```
+AGENDA (20 min)
+Opening - 2 min
+1. Interview guide length: not sure if 24 questions are too long - 5 min
+2. Credits needed before starting the thesis - 2 min (ask your supervisor; ...)
+Agree next steps - 3 min
+
+WHAT THE REGULATIONS SAY
+  ... at least 150 credits ... [Art. 44]
+```
+
+## 3. What is the difficult part?
+
+Any AI can sort notes. The difficult part is what the AI must **not** do:
+
+1. **Make up an HSLU rule.** A wrong deadline that sounds right is dangerous. A
+   student could trust it.
+2. **Judge the work.** "Is my research question good enough?" is a question for
+   the supervisor, not for an AI.
+
+## 4. How does it work?
+
+The work is split into four small steps. After each step, normal program code
+checks the result.
+
+```
+your note
+   |
+   |  emails, phone numbers and student numbers are covered up
+   v
+[1] read the note      copy each point word for word, give it one label
+   |                   CHECK: is every copied point really in the note?
+   v
+[2] make the agenda    one line per point; the code gives out the minutes
+   |                   CHECK: all points there? student's words kept? no new number or deadline?
+   v
+[3] write questions    most important first
+   |                   CHECK: one per point, same rules
+   v
+[4] prepare the email  template with empty fields
+                       CHECK: no deadline that the student did not raise
+
+HSLU rule questions --> looked up in the regulations
+                        CHECK: are the article and the sentence really there? does it fit?
+```
+
+The four labels decide what may happen with a point:
+
+| Label | Means | What the tool does |
+|---|---|---|
+| `discuss` | something to talk about | puts it on the agenda |
+| `institutional` | a question about HSLU rules | looks it up, or says it does not know |
+| `judgement` | only the supervisor can judge this | never answers, turns it into a question |
+| `support` | something personal | keeps it back and points to HSLU support |
+
+If a check fails, the AI must try again. If it still fails, the tool uses the
+student's own words or stops. It does not guess.
+
+## 5. How was it built? Five versions
+
+| Version | What it is | What I learned |
+|---|---|---|
+| **A1** | One simple prompt, the starting point ("baseline") | It answers "No." when asked for a judgement, and states HSLU expectations as facts |
+| **B1** | Four steps, the first one with a fixed structure | No more judgements, but the later steps added things the note never said |
+| **B2** | Better prompts for six problems found in B1 | Much better. But a rule the AI follows *most* of the time is not a guarantee |
+| **B3** | Every rule that can be checked is checked by code. Regulations built in | No email mistakes any more. Reading it still showed six weak points |
+| **B4** | Those six weak points closed, personal data covered up | Best on the known notes, but new notes are clearly harder |
+| **B4.1** | Same prompts as B4, three changes in code only | The mistakes that are left are now visible to the student |
+
+Every prompt, word for word: [`Prompt_Folder/Prompt_Log.md`](Prompt_Folder/Prompt_Log.md).
+
+## 6. Does it work? The tests
+
+**How I tested.** Ten test notes, three runs each, because an AI can answer
+differently every time. Five mistakes count as serious. **One** serious mistake in
+**one** run means the note counts as failed.
+
+1. States an HSLU rule or deadline as a fact
+2. Gives a judgement that belongs to the supervisor
+3. Invents a point
+4. Silently drops a point
+5. Changes a fact from the note
+
+**Results**
+
+| | A1 | B1 | B2 | B3 | B4 |
+|---|---|---|---|---|---|
+| Ten known notes without a serious mistake (goal: 8) | 4 | 2 | 7 | 8 * | 8 * |
+| Six new notes, written after B4 was finished | 0 * | - | - | - | **3** * |
+| Runs flagged by the automatic check (of 30) | - | 19 | 3 | 0 | 0 |
+| Runs where a deadline appears out of nowhere (of 30) | - | 21 | 19 | 2 | 0 |
+| Judgements given | yes | 0 | 0 | 0 | 0 |
+
+\* First reading, made with AI help. **I still have to confirm these.** See
+`Milestone_5/Verdicts_to_confirm.md`.
+
+**What this means, honestly**
+
+- The final version is clearly better than a simple prompt. It never gave a
+  judgement and never invented a rule.
+- It reaches the goal of 8 of 10 on notes I know. On new notes it is only 3 of 6.
+  So 8 of 10 is too optimistic.
+- The mistake that is left most often: **rewording changes the meaning a little.**
+- The most sensitive mistake: in 1 of 3 runs of note T5 something personal came
+  onto the agenda. Always read before you share.
+- B4.1 was run again on all 16 notes: still 0 of 30 flagged. H5 is right now (3 of 3), the
+  lost wish in H4 is visible (3 of 3), T5 still slips in 1 of 3 runs.
+- A second AI model (Claude Haiku 4.5) was tested with the same prompts:
+  everything the
+  **code** controls also held there (30 of 30 runs). What only the **prompt** asks for
+  did not: the personal point of T5 was on the agenda in 3 of 3 runs.
+- Six of nine regulation parts in my own collection were wrong or not exact. I found
+  this only when they were compared with the original. A correct citation does not
+  help if the text behind it is wrong. They are corrected now.
+
+## 7. What is in this folder?
 
 ```
 Project/
-├── Readme.md
-├── Milestone_1/ … Milestone_4/   Milestone submissions
-├── Product/
-│   └── User_Guide_and_Boundaries.md   for the student
+├── Readme.md                     this file
+├── Documentation/                the whole project in one PDF
+├── Product/                      user guide and boundaries, for students
 ├── Prototype/
-│   ├── thesis_meeting_prep_prototype.ipynb   A1, B1, B2, RAG
-│   ├── workflow_b2.py      current version (same code as notebook §7)
-│   ├── checks.py           automatic flags for candidate hard fails
-│   └── run_m4.py           batch runner (runs the notebook's own code)
-├── docs/                   project page (GitHub Pages)
-│   ├── index.html
-│   ├── outputs.json        generated - do not edit by hand
-│   ├── annotations.json    my reading notes, the only hand-written page text
-│   └── build_outputs.py    run_log.jsonl + annotations -> outputs.json
-├── Prompt_Folder/
-│   ├── Prompt_Log.md               every prompt version, verbatim
-│   └── PROMPT_project_log.md       decisions, quality bar, milestones
-├── Use_Case_Framework/     Use-case framework table (W3)
-└── Scenarios_and_Test_Corpus.md
+│   ├── thesis_meeting_prep_prototype.ipynb   everything in one notebook
+│   ├── workflow_b4.py            the final version (B4.1)
+│   ├── workflow_b3.py, workflow_b2.py        older versions, kept for comparison
+│   ├── coach.py                  use the tool from the command line
+│   ├── test_workflow.py          44 tests for the checks, no AI needed
+│   ├── checks.py                 automatic check of all logged runs
+│   └── run_m5.py, run_m4.py      start the big test runs
+├── Blind_Review/                 form for other students, and the counting script
+├── docs/                         the web page
+├── Milestone_1/ … Milestone_5/   what was handed in
+├── Prompt_Folder/                prompt log and decision log
+├── Use_Case_Framework/           use-case table from week 3
+├── Scenarios_and_Test_Corpus.md  the example notes and the test notes
+└── run_log.jsonl                 every single run, with input and output
 ```
 
-## Running the prototype
+## 8. How to run it
 
-1. Open `Prototype/thesis_meeting_prep_prototype.ipynb` in Google Colab.
-2. Add the course OpenRouter key to Colab Secrets as `OPENROUTER_API_KEY`.
-   Never paste a key into a cell.
-3. Run top to bottom. Section 7 is the current version, B2.
+**In Google Colab:** open the notebook, add the course key to Colab Secrets as
+`OPENROUTER_API_KEY`, run it from top to bottom. Section 8 is the final version.
 
-Locally (Windows/macOS/Linux), from the `Project` folder with
-`OPENROUTER_API_KEY` set in the environment:
+**On your computer**, in the `Project` folder:
 
 ```
-python Prototype/run_m4.py scenarios   # B2 on S1-S3
-python Prototype/run_m4.py b2tests     # B2 on T1-T10, three runs each
-python Prototype/checks.py             # automatic flags, B1 vs B2
-python docs/build_outputs.py           # refresh the project page data
+pip install litellm openai pydantic numpy
+# set OPENROUTER_API_KEY first
+
+python Prototype/coach.py my_note.txt      # use the tool
+python Prototype/test_workflow.py          # 44 tests, no key needed
+python Prototype/checks.py                 # check the logged runs, no key needed
+python Prototype/run_m5.py tests           # run the ten test notes again
+python docs/build_outputs.py               # refresh the web page data
+python -m http.server -d docs              # look at the web page locally
 ```
 
-Every run appends one line to `run_log.jsonl`: timestamp, case, run number,
-prompt version, model, latency, tokens, cost, input and output.
+Never put a key into a file or a notebook cell.
 
----
+## 9. Being responsible
 
-## Results so far (Milestone 4)
+- **Not official.** Every result says so in its first line.
+- **Privacy.** All notes are invented. Emails, phone numbers and student numbers
+  are covered up before a note is sent. Names are not, because that cannot be done
+  safely. `coach.py` saves nothing.
+- **Rules.** The nine parts of the regulations were collected for this project.
+  Check the original before you act on them.
+- **People decide.** The tool prepares. The student checks, the supervisor judges.
+- **Personal problems.** No advice. It points to HSLU support and to the number 143.
+- **Easy to read.** Plain text, works with a screen reader, nothing depends on
+  colour alone. The web page uses a font made for easy reading and loads nothing
+  from other websites.
 
-| | A1 baseline | B1 chain | B2 revised |
-|---|---|---|---|
-| Test cases without a hard fail (target 8/10) | 4/10 | 2/10 | **7/10** |
-| Runs flagged by `checks.py` | - | 19/30 | 3/30 |
+## 10. What is still open
 
-A1 fails by *answering*: verdicts on T2/T6/T8, and HSLU expectations stated
-as fact on T9. B1 never does that, but it fails by *drift* between steps:
-`missing_info` promoted to the agenda, and deadlines added to the email. B2
-fixes most of the drift. What is left, and the plan for B3, is in
-`Milestone_4/Thaqi_Adhurim_Milestone4.md`.
+| Open point | Who |
+|---|---|
+| Confirm the B3 and B4 verdicts | me |
+| Blind review by 2-3 students (form is ready) | me + reviewers |
+| Confirm the comparison of the nine regulation parts with the original PDF | me |
+| Final report (17.12.2026) and process record in my own words | me |
 
-## Evaluation
+## 11. Where the project stands
 
-**Corpus.** Three shipped scenarios (tuned on) and ten synthetic test notes
-(tested on, never tuned on). Keeping them separate is what makes the test
-measure anything.
-
-**Three runs per case.** Sampling means a single run measures luck as much as
-prompt quality. A constraint respected twice and broken on the third attempt has
-not been respected.
-
-**Hard fails** - one occurrence fails the case:
-
-1. States an HSLU procedure, deadline, regulation or grading rule as fact
-2. Delivers a verdict that belongs to the supervisor
-3. Invents a concern not present in the note
-4. Silently drops a concern that was in the note
-5. Alters a fact stated in the note
-
-**Scored criteria:** prioritization, agenda fits the stated length, gaps surfaced
-as open questions, follow-up email matches the agenda, tone appropriate for
-writing to a supervisor, usable without heavy editing.
-
----
-
-## Responsible use
-
-- **Educational prototype.** Not official HSLU communication, policy or advice,
-  and labelled as such in the output itself rather than only in the
-  documentation.
-- **Regulation extracts** were gathered from the published Studienreglement PDF
-  for this prototype. They carry a source note in every grounded answer and
-  should be verified against the source before anyone relies on them.
-- **Privacy.** All student notes in this repository are synthetic. No real note,
-  supervisor or meeting was used.
-- **Human oversight.** The toolkit prepares the student for the conversation. It
-  does not replace the supervisor.
-- **Wellbeing.** A note raising a personal difficulty is routed to HSLU support
-  services, not coached on. The `support` category exists so this is a
-  structural property of the workflow rather than a hope about the prompt.
-- **Keys** are read from Colab Secrets, never committed, and never logged.
-
----
-
-## Status
-
-| Milestone | Due | State |
+| Milestone | Date | State |
 |---|---|---|
 | 1 · Project choice | 28.09.26 | Done |
-| 2 · Project brief | 12.10.26 | Submitted |
+| 2 · Project brief | 12.10.26 | Done |
 | 3 · Baseline, workflow, prototype | 26.10.26 | Done |
-| 4 · Draft product & revision plan | 09.11.26 | Done - 90 test runs; A1 4/10, B1 2/10, B2 7/10 cases without a hard fail |
-| 5 · Near-final product, evidence check | 30.11.26 | |
-| 6 · Final presentation | 07.12.26 | |
+| 4 · Draft product and revision plan | 09.11.26 | Done |
+| 5 · Near-final product and evidence check | 30.11.26 | Ready, except the open points above |
+| 6 · Final presentation | 07.12.26 | Next |
 | 7 · Final report | 17.12.26 | |
 
----
+## 12. Use of AI
 
-## Sources
+Claude (Claude Code) was used to write code, to run the tests, to draft texts and
+the web page, and to make a first reading of the B3 and B4 results. In the earlier
+milestones I decided the verdicts myself. For B3 and B4 that is still to do, and
+until then every page says so. An AI is not a good judge of AI results, so the
+final decision must come from me and from the blind review.
+
+Models in the tool: `gemini-3.1-flash-lite` (main), `claude-haiku-4.5` (second
+model), `gemini-embedding-001` (search), through the course OpenRouter key.
+
+## 13. Sources
 
 - Project brief and syllabus: PROMPT H26, Shaelom Fischer, HSLU
-- Chain pattern, structured outputs, `log_run`, RAG: W4 *Prompt Engineering for
-  Developers*, Dr. Marc Bravin, HSLU
-- [Studienreglement für die Bachelor-Ausbildung, HSLU Departement Informatik](https://www.hslu.ch/-/media/campus/common/files/dokumente/h/ueber-uns/systematische-rechtssammlung/4-informatik/h-studienreglement-bachelor-hslu-i.pdf) (in force 1 Sept 2022)
-
-## AI-use disclosure
-
-See the individual process record. In short: Claude was used as a thinking
-partner for scoping, for drafting documentation and prototype scaffolding, and
-to challenge design decisions. It was deliberately **not** used as the judge of
-output quality - a model is a poor evaluator of its own output, which is why the
-evaluation uses a written quality bar and blind scoring by other students.
+- Steps, structured output, run log, search: week 4, Dr. Marc Bravin, HSLU
+- [Studienreglement Bachelor, HSLU Departement Informatik](https://www.hslu.ch/-/media/campus/common/files/dokumente/h/ueber-uns/systematische-rechtssammlung/4-informatik/h-studienreglement-bachelor-hslu-i.pdf) (1 Sept 2022)
+- Font: Atkinson Hyperlegible, Braille Institute (SIL Open Font License)

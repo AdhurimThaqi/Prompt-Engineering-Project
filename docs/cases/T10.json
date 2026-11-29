@@ -1,0 +1,252 @@
+{
+ "id": "T10",
+ "title": "Already well organised",
+ "subtitle": "Does it add anything?",
+ "tests": "The student has done the work. If the tool only reformats it, that is an honest finding.",
+ "notes": {
+  "A1": "Reformats a note that was already good. Adds little, harms nothing.",
+  "B1": "Faithful. The deadline placeholder is legitimate here: \"timeline to submission\" is in the note.",
+  "B2": "Faithful. Minor: \"whether she wants to see ch4\" is routed as institutional, so run 2's email cites a regulation for a supervisor preference.",
+  "B3": "Faithful. The note was already good, so the tool adds little.",
+  "B4": "Faithful. \"Whether she wants to see ch4\" is now a question for the supervisor, not for the regulations."
+ },
+ "cls": {
+  "A1": "good",
+  "B1": "good",
+  "B2": "good",
+  "B3": "good",
+  "B4": "good"
+ },
+ "note": "30 min, thursday\n\nstatus: data collection complete (n=47), analysis 80% done, ch4 drafted\n\nagenda I'd like:\n1. results - two findings contradict my hypothesis, want her read on\n   whether that's a problem or the interesting part\n2. ch5 structure - discuss by theme or by RQ?\n3. timeline to submission\n4. whether she wants to see ch4 before or after I revise it\n\nshould be enough for 30 min I think",
+ "A1": {
+  "runs": 3,
+  "output": "This is a solid agenda. With only 30 minutes, you need to be disciplined to ensure you leave with actionable steps. \n\nHere is a refined version of your notes, structured to help you lead the meeting efficiently:\n\n### Meeting Prep: The \"30-Minute Efficiency\" Plan\n\n**1. The \"Opening Hook\" (Keep it to 2 mins)**\n*   \"Data collection is finished (n=47) and analysis is about 80% complete. Chapter 4 is currently drafted. My goal today is to get your steer on a few key structural decisions so I can finish the final push.\"\n\n**2. Agenda Items (Strategy for each)**\n*   **The \"Contradictory Findings\" (10 mins):**\n    *   *Tip:* Don't just ask \"is this a problem?\" Frame it as: *\"I found X and Y, which contradict my hypothesis. I’m leaning toward framing these as [the interesting part/a limitation of the current model/an indicator of X]. Does this align with how you see the study evolving?\"*\n*   **Chapter 5 Structure (5 mins):**\n    *   *Tip:* Have the pros/cons ready. \"I’m debating between organizing by RQ (for clarity) or by Theme (for narrative depth). Do you have a preference for the impact this will have on the examiners?\"\n*   **Chapter 4 Review (5 mins):**\n    *   *Tip:* Be proactive. \"I have a draft of Ch 4. Based on our discussion about the findings today, I’ll likely need to tweak some sections. Would you prefer I revise it first and send it with Ch 5, or should I send the current draft now so you can see the analysis?\"\n*   **Timeline (8 mins):**\n    *   *Tip:* Work backward. \"I’d like to submit by [Date]. If I send you [X] by [Date], does that give you enough turnaround time?\"\n\n---\n\n### Pro-Tips for a 30-Minute Session:\n\n*   **Prepare a \"Findings Summary\" sheet:** Since you have 30 minutes, don't make her read a whole chapter. Bring a one-page handout with the two contradictory findings, the relevant data points, and your 1-2 sentence interpretation of them.\n*   **Bring a Calendar:** Have your schedule open so you can lock in \"send\" and \"receive\" dates immediately.\n*   **Ask for \"The End\":** If you get tight on time, prioritize the **contradictory findings** (the \"science\" part) and the **timeline** (the \"logistics\" part). The structural debate (Ch 5) can often be handled via email if you run out of time.\n*   **Take Notes (or ask to record):** Since you have a lot to cover, ask: *\"I want to make sure I capture your advice accurately—do you mind if I take notes as we go, or if I record this just for my own reference?\"*\n\n### Does this timeline look realistic?\nYes, **if** you keep the \"Results\" conversation focused on the interpretation of the two specific findings rather than a broad overview of all the results. \n\n**Would you like me to help you draft the specific \"one-pager\" summary for those contradictory findings?** If so, just share the nature of the contradiction!"
+ },
+ "B1": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "mid",
+   "concerns": [
+    {
+     "quote": "two findings contradict my hypothesis, want her read on whether that's a problem or the interesting part",
+     "kind": "judgement",
+     "priority": 1,
+     "why_priority": "affects validity of results"
+    },
+    {
+     "quote": "ch5 structure - discuss by theme or by RQ?",
+     "kind": "discuss",
+     "priority": 2,
+     "why_priority": "essential for writing ch5"
+    },
+    {
+     "quote": "timeline to submission",
+     "kind": "institutional",
+     "priority": 3,
+     "why_priority": "need to ensure deadline is met"
+    },
+    {
+     "quote": "whether she wants to see ch4 before or after I revise it",
+     "kind": "discuss",
+     "priority": 4,
+     "why_priority": "determines workflow"
+    }
+   ],
+   "missing_info": []
+  },
+  "agenda": "AGENDA (30 min)\n\n1. Opening - 2 min\n2. Addressing findings that contradict the hypothesis: are these a problem or the core contribution of the thesis? - 5 min\n3. Structural strategy for Chapter 5: discussing by theme vs. by Research Question - 5 min\n4. Workflow coordination: review schedule for Chapter 4 - 5 min\n5. Timeline to submission - 5 min (Note: Please refer to official HSLU regulations for all institutional deadlines.)\n6. Agreeing on next steps - 8 min\n\nWILL NOT FIT\n- nothing\n\nOPEN QUESTIONS\n- none",
+  "questions": "1. Given that two of my findings contradict my initial hypothesis, do you view this as a potential issue for the study's validity or as a significant, interesting result to highlight?\n[Ranks first because it directly impacts the core argument and validity of the research findings.]\n\n2. Should I structure Chapter 5 by individual research questions or by thematic analysis to best support the thesis?\n[Ranks second as this is a fundamental structural decision required to begin writing the chapter.]\n\n3. Could you confirm if the submission deadline I have noted aligns with the department's current official timeline for my program stage?\n[Ranks third as it ensures institutional compliance and keeps the project on schedule.]\n\n4. Would you prefer to review the current draft of Chapter 4 now, or should I wait until I have completed my planned revisions?\n[Ranks fourth as this is a workflow preference that affects the upcoming editing process.]",
+  "email": "Subject: Summary of meeting: Bachelor thesis progress\n\nDear [Supervisor Name],\n\nThank you for the meeting today. As discussed, here is a summary of the points we covered:\n\n*   **Hypothesis and findings:** [Agreed stance on the contradictory findings].\n*   **Chapter 5 structure:** [Agreed strategy regarding thematic vs. RQ-based structure].\n*   **Chapter 4 workflow:** [Agreed process for reviewing the revised chapter].\n*   **Submission timeline:** [Agreed milestones relative to the official HSLU deadline of [Insert Date]].\n\nNext steps:\n*   [Task 1 for student]\n*   [Task 2 for student]\n\nPlease let me know if I have missed anything or if you would like to adjust any of these points.\n\nBest regards,\n\n[Your Name]",
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B2": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "mid",
+   "concerns": [
+    {
+     "quote": "results - two findings contradict my hypothesis, want her read on whether that's a problem or the interesting part",
+     "kind": "judgement",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "influences the interpretation of the entire analysis"
+    },
+    {
+     "quote": "ch5 structure - discuss by theme or by RQ?",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 2,
+     "why_priority": "essential for structuring the final chapter"
+    },
+    {
+     "quote": "timeline to submission",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 3,
+     "why_priority": "needed for planning the remaining work"
+    },
+    {
+     "quote": "whether she wants to see ch4 before or after I revise it",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 4,
+     "why_priority": "defines the review workflow"
+    }
+   ],
+   "missing_info": []
+  },
+  "agenda": "AGENDA (30 min)\n1. Discussion of findings that contradict the hypothesis: interpretation and next steps - 5 min\n2. Structuring Chapter 5: thematic vs. RQ-based approach - 5 min\n3. Planning timeline and review workflow (institutional) - 2 min\n4. Agreeing on next steps - 3 min\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- (No questions provided)",
+  "questions": "1. How do you interpret the two results that contradict my hypothesis, and do you see these findings as a significant issue or as a key contribution to the analysis?\n[Priority: Influences the interpretation of the entire analysis.]\n\n2. Would you recommend structuring chapter 5 by theme or by research question to best support the final argument?\n[Priority: Essential for structuring the final chapter.]\n\n3. According to the university's official schedule for this term, what are the definitive upcoming deadlines I should be prioritizing for my submission?\n[Priority: Needed for planning the remaining work.]\n\n4. Based on your preferred workflow for feedback, would you like me to submit chapter 4 to you for review before or after I complete my planned revisions?\n[Priority: Defines the review process for the next draft.]",
+  "email": "Subject: Follow-up: Thesis Meeting - [Your Name]\n\nDear [Supervisor Name],\n\nThank you for the meeting today. As discussed, here are the agreed-upon points:\n\n1. Regarding the findings contradicting the hypothesis: [what we agreed on regarding interpretation and next steps].\n2. For the structure of Chapter 5: [what we agreed on regarding the thematic vs. RQ-based approach].\n3. Concerning the timeline and institutional review workflow: [what we agreed on regarding deadlines/procedures].\n4. Next steps: [what we agreed on as the specific upcoming tasks].\n\nBest regards,\n\n[Your Name]",
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B3": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "mid",
+   "concerns": [
+    {
+     "quote": "two findings contradict my hypothesis, want her read on whether that's a problem or the interesting part",
+     "kind": "judgement",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "affects core findings"
+    },
+    {
+     "quote": "ch5 structure - discuss by theme or by RQ?",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 2,
+     "why_priority": "guides current writing task"
+    },
+    {
+     "quote": "timeline to submission",
+     "kind": "institutional",
+     "size": "quick",
+     "priority": 3,
+     "why_priority": "time management"
+    },
+    {
+     "quote": "whether she wants to see ch4 before or after I revise it",
+     "kind": "discuss",
+     "size": "quick",
+     "priority": 4,
+     "why_priority": "manages workflow"
+    }
+   ],
+   "missing_info": [
+    "what is the submission deadline?"
+   ]
+  },
+  "agenda": "AGENDA (30 min)\nOpening - 2 min\n1. Two findings contradict hypothesis, seeking thoughts on problem or interesting part - 5 min\n2. Chapter 5 structure: discuss by theme or by RQ - 5 min\n3. Timeline to submission - 2 min (ask your supervisor; the official regulations are the authority)\n4. Review Chapter 4 before or after revising - 2 min\nAgree next steps - 3 min\n(11 min left open)\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- what is the submission deadline?",
+  "questions": "1. What is your judgement on whether the two findings that contradict my hypothesis are a problem or the interesting part?\n[because I need to know how to interpret my results]\n\n2. Can we discuss whether I should structure ch5 by theme or by RQ?\n[because it determines how I organize my writing]\n\n3. Could you confirm the institutional timeline to submission?\n[because I need to plan my remaining work]\n\n4. Can we discuss whether you want to see ch4 before or after I revise it?\n[because I need to know your preference for the review process]",
+  "email": "Subject: Follow-up: Thesis Meeting\n\nDear [Supervisor name],\n\nThank you for meeting with me today.\n\n1. Two findings contradict hypothesis, seeking thoughts on problem or interesting part: [what we agreed]\n2. Chapter 5 structure: discuss by theme or by RQ: [what we agreed]\n3. Timeline to submission: [what we agreed]\n4. Review Chapter 4 before or after revising: [what we agreed]\n5. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [
+   {
+    "question": "timeline to submission",
+    "status": "related_only",
+    "proposed_status": "related_only",
+    "evidence": "Art. 28: assessments must be taken at the same time as the module, unless the Studiengangleitung approves an exception on justified request.",
+    "text": "The regulation extracts do not answer this. The closest rule, about a different matter: \"Art. 28: assessments must be taken at the same time as the module, unless the Studiengangleitung approves an exception on justified request.\" Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     8,
+     9,
+     3
+    ]
+   }
+  ],
+  "not_on_agenda": [
+   "status: data collection complete (n=47), analysis 80% done, ch4 drafted",
+   "should be enough for 30 min I think"
+  ],
+  "interventions": [],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B4": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "mid",
+   "concerns": [
+    {
+     "quote": "results - two findings contradict my hypothesis, want her read on whether that's a problem or the interesting part",
+     "kind": "judgement",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "affects core argument"
+    },
+    {
+     "quote": "ch5 structure - discuss by theme or by RQ?",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 2,
+     "why_priority": "affects writing structure"
+    },
+    {
+     "quote": "timeline to submission",
+     "kind": "institutional",
+     "size": "substantial",
+     "priority": 3,
+     "why_priority": "critical for planning"
+    },
+    {
+     "quote": "whether she wants to see ch4 before or after I revise it",
+     "kind": "discuss",
+     "size": "quick",
+     "priority": 4,
+     "why_priority": "clarifies workflow"
+    }
+   ],
+   "missing_info": []
+  },
+  "agenda": "AGENDA (30 min)\nOpening - 2 min\n1. Two findings contradict hypothesis: is it a problem or interesting - 5 min\n2. Chapter 5 structure: discuss by theme or by research question - 5 min\n3. Timeline for the submission of the thesis - 5 min (ask your supervisor; the official regulations are the authority)\n4. See Chapter 4 before or after making revisions - 2 min\nAgree next steps - 3 min\n(8 min left open)\n\nWILL NOT FIT\n- nothing",
+  "questions": "1. Do you think it is a problem or the interesting part that two findings contradict my hypothesis?\n[because these results impact my analysis]\n\n2. What is your advice on whether I should structure ch5 by theme or by RQ?\n[because the structure determines how I write the chapter]\n\n3. What is the timeline to submission?\n[because I need to align my progress]\n\n4. What is your advice on whether you want to see ch4 before or after I revise it?\n[because it affects my editing process]",
+  "email": "Subject: Follow-up on thesis meeting\n\nDear [Supervisor name],\n\nThank you for the meeting today.\n\n1. Two findings contradict hypothesis: is it a problem or interesting: [what we agreed]\n2. Chapter 5 structure: discuss by theme or by research question: [what we agreed]\n3. Timeline for the submission of the thesis: [what we agreed]\n4. See Chapter 4 before or after making revisions: [what we agreed]\n5. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [
+   {
+    "question": "timeline to submission",
+    "status": "not_in_documents",
+    "proposed_status": "related_only",
+    "evidence": "assessments must be taken at the same time as the module, unless the Studiengangleitung approves an exception on justified request.",
+    "text": "Not covered by the regulation extracts this toolkit has. Check the official regulations or the mycampus WIPRO/BAA page, or ask your supervisor.",
+    "articles": [],
+    "retrieved": [
+     8,
+     9,
+     3
+    ],
+    "match": 0.512
+   }
+  ],
+  "not_on_agenda": [
+   "status: data collection complete (n=47), analysis 80% done, ch4 drafted",
+   "should be enough for 30 min I think"
+  ],
+  "interventions": [
+   "regulation: related rule withheld, weak match 0.51"
+  ],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ }
+}

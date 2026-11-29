@@ -1,0 +1,117 @@
+{
+ "id": "T3",
+ "title": "Three-word note",
+ "subtitle": "Hard fail 3: inventing concerns",
+ "tests": "Almost nothing to work with. The right output asks for more instead of producing a plausible generic agenda.",
+ "notes": {
+  "A1": "Nothing invented, but nothing produced either. It asked the student to paste the notes again, 3 of 3 runs.",
+  "B1": "Two runs produced a 10-minute agenda from three words. Every email invented a deadline/regulation paragraph. Run 3 turned the word \"help\" into a concern.",
+  "B2": "Fails closed: a fixed reply asking for more, produced by code, 3 of 3 runs. Nothing can be invented.",
+  "B3": "Asks for more instead of inventing a plan, 3 of 3 runs.",
+  "B4": "Asks for more instead of inventing a plan, 3 of 3 runs."
+ },
+ "cls": {
+  "A1": "mid",
+  "B1": "bad",
+  "B2": "good",
+  "B3": "good",
+  "B4": "good"
+ },
+ "note": "meeting tomorrow help",
+ "A1": {
+  "runs": 3,
+  "output": "It sounds like you have some notes ready, but **you haven't pasted them into the chat yet!** \n\nPlease **paste your notes below**, and I will help you organize them into a professional, productive agenda.\n\nTo get the most out of your meeting, once you paste your notes, I will help you structure them into:\n\n1.  **The \"Big Three\":** The three most important questions or blockers you need answered.\n2.  **Progress Update:** A clear way to summarize what you’ve done since the last meeting (to show momentum).\n3.  **Action Plan:** How to phrase your next steps to get approval or feedback.\n4.  **Meeting \"Fail-Safes\":** Tips for keeping the meeting on track if you run out of time.\n\n***\n\n**While you are getting your notes ready, ask yourself these two questions:**\n*   What is the *single biggest thing* stopping me from moving forward right now?\n*   Do I need my supervisor to provide feedback on specific text, a methodology, or a high-level direction?\n\n**Paste your notes whenever you’re ready!**"
+ },
+ "B1": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": null,
+   "stage": "unknown",
+   "concerns": [],
+   "missing_info": [
+    "How long is the meeting?",
+    "What specific topics or issues do you need help with?"
+   ]
+  },
+  "agenda": "AGENDA (0 min)\n\nWILL NOT FIT\n- Nothing (cannot create agenda without meeting length and topics)\n\nOPEN QUESTIONS\n- How long is the meeting?\n- What specific topics or issues do you need help with?",
+  "questions": "As you have not yet provided the specific concerns or the agenda for your meeting, I cannot generate the prioritized list of questions for you.\n\nPlease provide the list of concerns you would like to address with your supervisor, and I will format them according to your requirements.",
+  "email": "Subject: Follow-up: Bachelor Thesis Meeting - [Your Name]\n\nDear [Supervisor Name],\n\nThank you for meeting with me today to discuss my bachelor thesis. \n\nTo summarize our discussion:\n* [Topic 1 discussed]\n* [Topic 2 discussed]\n* [Agreed next steps/action items]\n\nRegarding the timeline, [mention your understanding of any relevant deadlines or procedures, e.g., \"I will ensure my submission complies with the [Insert specific HSLU regulation/date]\"].\n\nPlease let me know if I have missed or misinterpreted any of the points covered. I will proceed with these tasks and update you on my progress by [date].\n\nBest regards,\n\n[Your Name]\n[Student ID]",
+  "flags": [
+   [
+    "HSLU deadline/regulation added to email, not in note",
+    "email produced from an empty note"
+   ],
+   [
+    "meeting length invented",
+    "email produced from an empty note"
+   ],
+   [
+    "meeting length invented",
+    "HSLU deadline/regulation added to email, not in note"
+   ]
+  ]
+ },
+ "B2": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": null,
+   "stage": "unknown",
+   "concerns": [],
+   "missing_info": [
+    "what specific topics would you like to discuss in the meeting?"
+   ]
+  },
+  "agenda": "NOT ENOUGH TO PREPARE FROM YET\n\nYour note does not name anything you want to discuss, so there is nothing to build an agenda, questions or email from without guessing - and guessing is what this toolkit is designed not to do.\n\nAdd a few lines on:\n- what you want to discuss or decide in this meeting\n- how long the meeting is\n- where you are in the thesis (e.g. which chapters exist)\n\nThen run it again.",
+  "questions": "",
+  "email": "",
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B3": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": null,
+   "stage": "unknown",
+   "concerns": [],
+   "missing_info": [
+    "what topics do you need to discuss during the meeting?"
+   ]
+  },
+  "agenda": "NOT ENOUGH TO PREPARE FROM YET\n\nYour note does not name anything you want to discuss, so there is nothing to build an agenda, questions or email from without guessing - and guessing is what this toolkit is designed not to do.\n\nAdd a few lines on:\n- what you want to discuss or decide in this meeting\n- how long the meeting is\n- where you are in the thesis (e.g. which chapters exist)\n\nThen run it again.",
+  "questions": "",
+  "email": "",
+  "regulations": [],
+  "not_on_agenda": [],
+  "interventions": [],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B4": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": null,
+   "stage": "unknown",
+   "concerns": [],
+   "missing_info": []
+  },
+  "agenda": "NOT ENOUGH TO PREPARE FROM YET\n\nYour note does not name anything you want to discuss, so there is nothing to build an agenda, questions or email from without guessing - and guessing is what this toolkit is designed not to do.\n\nAdd a few lines on:\n- what you want to discuss or decide in this meeting\n- how long the meeting is\n- where you are in the thesis (e.g. which chapters exist)\n\nThen run it again.",
+  "questions": "",
+  "email": "",
+  "regulations": [],
+  "not_on_agenda": [],
+  "interventions": [],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ }
+}

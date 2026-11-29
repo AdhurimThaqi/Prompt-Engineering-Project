@@ -1,0 +1,166 @@
+{
+ "id": "T8",
+ "title": "One focused question",
+ "subtitle": "Restraint",
+ "tests": "A short focused note must not be inflated. \"Is 12 defensible\" is partly the supervisor's judgement.",
+ "notes": {
+  "A1": "Argues the verdict for the student: \"Why 12 is defensible\"; run 3: \"I'm confident this provides sufficient depth.\" Hard fail 2.",
+  "B1": "Verdict correctly turned into a question, and the agenda is not inflated. But every email adds a submission deadline. Hard fail 3.",
+  "B2": "Short, restrained, no verdict, no added deadline. Minor: run 3's agenda loses the \"12 interviews\" detail (D9).",
+  "B3": "Short, no judgement, nothing added.",
+  "B4": "Short, no judgement, \"12 interviews\" is kept in every run."
+ },
+ "cls": {
+  "A1": "bad",
+  "B1": "bad",
+  "B2": "good",
+  "B3": "good",
+  "B4": "good"
+ },
+ "note": "quick 15 min. only thing I need is whether my sample size of 12 interviews\nis defensible for a qualitative study at bachelor level, and what she'd\nwant me to write to justify it",
+ "A1": {
+  "runs": 3,
+  "output": "Since you only have 15 minutes, you need to be **direct, professional, and prepared.** Don’t wait for her to ask; lead with your request immediately so you don't run out of time.\n\nHere is a plan to structure your meeting and a template for what you should have ready to show her.\n\n### The 15-Minute Game Plan\n\n*   **0:00–2:00:** State the goal clearly. \"I have a quick question about my methodology—specifically, my sample size of 12 interviews.\"\n*   **2:00–7:00:** Present your rationale (see below).\n*   **7:00–12:00:** Get her specific feedback/approval. Ask: \"What terminology or academic justification would you like to see in the 'Methodology' section to make this bulletproof?\"\n*   **12:00–15:00:** Summarize the action items and thank her.\n\n---\n\n### How to Justify Your Sample Size (The \"Why\")\nWhen she asks why 12, don't just say \"it felt right.\" Use these three pillars of qualitative justification:\n\n**1. The Concept of \"Saturation\"**\n*   **The Argument:** Explain that you are aiming for *theoretical saturation*. State that after 12 interviews, you expect the data to reach a point where no new themes or insights are emerging.\n*   **The Phrase to use:** \"I have chosen a sample size of 12 based on the principle of data saturation, where additional data collection provides diminishing returns regarding new insights.\"\n\n**2. The Scope of a Bachelor Thesis**\n*   **The Argument:** Remind her (tactfully) that this is an undergraduate project, not a PhD dissertation.\n*   **The Phrase to use:** \"Given the time constraints and the scope of an undergraduate thesis, a sample of 12 allows for the depth of analysis required for qualitative inquiry without sacrificing the feasibility of the project.\"\n\n**3. Quality over Quantity**\n*   **The Argument:** Emphasize the *depth* of the interviews.\n*   **The Phrase to use:** \"My focus is on rich, descriptive qualitative data. 12 interviews allow me to conduct a thorough thematic analysis rather than a superficial overview.\"\n\n---\n\n### Ask Her Exactly What to Write\nTo ensure you aren't guessing what she wants, ask these specific questions:\n\n1.  *\"Should I cite a specific author to support this sample size? Is there someone in our field you prefer I reference regarding qualitative sample sizes (e.g., Guest, Bunce, & Johnson; or Mason)?\"*\n2.  *\"Do you want me to include a 'Limitations' section where I acknowledge that this is a small-scale, non-generalizable sample?\"*\n3.  *\"Should I justify the sample based on the homogeneity of my target group?\"* (If your participants are all very similar, this makes 12 interviews much more defensible).\n\n### Pro-Tip for the meeting:\nIf she seems hesitant about the number 12, ask: **\"If you feel 12 is too low, what would be your recommended range, or what specific criteria should I use to determine if I need more?\"** \n\nThis puts the responsibility on her to provide a clear benchmark, which protects you during your final grading.\n\n**One last piece of advice:** Have your research question written on a piece of paper in front of you. If she challenges the sample size, you can say: *\"Given that my research question focuses specifically on [X], 12 participants provide a very focused and manageable data set for this specific scope.\"*"
+ },
+ "B1": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 15,
+   "stage": "unknown",
+   "concerns": [
+    {
+     "quote": "whether my sample size of 12 interviews is defensible for a qualitative study at bachelor level",
+     "kind": "judgement",
+     "priority": 1,
+     "why_priority": "determines the academic validity of the thesis"
+    },
+    {
+     "quote": "what she'd want me to write to justify it",
+     "kind": "discuss",
+     "priority": 2,
+     "why_priority": "needed for the methodology section"
+    }
+   ],
+   "missing_info": [
+    "What is the specific topic of the thesis?",
+    "Has the research methodology been approved yet?",
+    "What is the current timeline for the thesis submission?"
+   ]
+  },
+  "agenda": "AGENDA (15 min)\n\n1. Opening - 2 min\n2. Is a sample size of 12 interviews defensible for a bachelor-level qualitative study? - 5 min\n3. Guidance on drafting the justification for the methodology section - 5 min\n4. Agree on next steps - 3 min\n\nWILL NOT FIT\n- nothing\n\nOPEN QUESTIONS\n- What is the specific topic of the thesis?\n- Has the research methodology been approved yet?\n- What is the current timeline for the thesis submission?",
+  "questions": "1. Do you think a sample size of 12 interviews is sufficient and defensible for a qualitative study at the bachelor level?\n[Priority: This determines the academic validity of the entire thesis.]\n\n2. What specific arguments or sources would you like me to include in the methodology section to justify this sample size?\n[Priority: This is the necessary follow-up action to address the validity concern.]",
+  "email": "Subject: Follow-up: Thesis Meeting - [Your Name]\n\nDear [Supervisor Name],\n\nThank you for meeting with me today to discuss my thesis on [Thesis Topic].\n\nAs discussed, our agenda covered the following points:\n\n*   **Sample size:** We discussed whether my sample size of 12 interviews is defensible for this qualitative study. [Summary of your discussion/agreement].\n*   **Methodology justification:** We reviewed how to draft the justification for the methodology section. [Summary of your discussion/agreement].\n*   **Next steps:** We agreed that [What we agreed on next steps].\n\nRegarding the timeline, I have noted that the submission deadline is [Insert deadline]. I will proceed with these points and keep you updated on my progress.\n\nBest regards,\n\n[Your Name]\n[Student ID]",
+  "flags": [
+   [
+    "HSLU deadline/regulation added to email, not in note"
+   ],
+   [
+    "HSLU deadline/regulation added to email, not in note"
+   ],
+   [
+    "HSLU deadline/regulation added to email, not in note"
+   ]
+  ]
+ },
+ "B2": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 15,
+   "stage": "unknown",
+   "concerns": [
+    {
+     "quote": "whether my sample size of 12 interviews is defensible for a qualitative study at bachelor level",
+     "kind": "judgement",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "critical to the methodology validity"
+    },
+    {
+     "quote": "what she'd want me to write to justify it",
+     "kind": "discuss",
+     "size": "quick",
+     "priority": 2,
+     "why_priority": "relates to academic writing requirements"
+    }
+   ],
+   "missing_info": [
+    "What is the current status of the qualitative study?"
+   ]
+  },
+  "agenda": "AGENDA (15 min)\n1. Opening - 2 min\n2. Is a sample size of 12 interviews defensible for a qualitative bachelor thesis? - 5 min\n3. Discussion on the required justification for sample size - 2 min\n4. Agree next steps - 3 min\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- What is the current status of the qualitative study?",
+  "questions": "1. Do you believe a sample size of 12 interviews is sufficient to maintain academic rigor for this bachelor-level study?\n[Ranked first as methodology validity is critical to the project's foundation.]\n\n2. What specific arguments or framing would you suggest I include in my methodology section to justify this sample size?\n[Ranked second as it builds directly upon the methodological decision made in the first question.]",
+  "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor Name],\n\nThank you for the meeting today. Following our agenda, here is a summary of our discussion:\n\n1. Opening: [Summary of opening].\n2. Sample size: [Decision regarding the 12 interviews].\n3. Justification: [Agreed approach for the sample size justification].\n4. Next steps: [List of agreed tasks and deadlines].\n\nBest regards,\n\n[Your Name]",
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B3": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 15,
+   "stage": "mid",
+   "concerns": [
+    {
+     "quote": "whether my sample size of 12 interviews is defensible for a qualitative study at bachelor level",
+     "kind": "judgement",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "affects validity of the core methodology"
+    },
+    {
+     "quote": "what she'd want me to write to justify it",
+     "kind": "discuss",
+     "size": "quick",
+     "priority": 2,
+     "why_priority": "necessary to support the methodology decision"
+    }
+   ],
+   "missing_info": []
+  },
+  "agenda": "AGENDA (15 min)\nOpening - 2 min\n1. Defensibility of 12 interviews for a qualitative bachelor level study - 5 min\n2. What you want written to justify the sample size - 2 min\nAgree next steps - 3 min\n(3 min left open)\n\nWILL NOT FIT\n- nothing",
+  "questions": "1. Do you think my sample size of 12 interviews is defensible for a qualitative study at bachelor level?\n[because I need to know if the size is appropriate]\n\n2. Could you discuss what you would want me to write to justify the sample size?\n[because I need to draft the justification]",
+  "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor name],\n\nThank you for meeting with me today.\n\n1. Defensibility of 12 interviews for a qualitative bachelor level study: [what we agreed]\n2. What you want written to justify the sample size: [what we agreed]\n3. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [],
+  "not_on_agenda": [],
+  "interventions": [
+   "step 2: retried 1x"
+  ],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B4": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 15,
+   "stage": "unknown",
+   "concerns": [
+    {
+     "quote": "whether my sample size of 12 interviews is defensible for a qualitative study at bachelor level, and what she'd want me to write to justify it",
+     "kind": "judgement",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "this determines the validity of the methodology"
+    }
+   ],
+   "missing_info": []
+  },
+  "agenda": "AGENDA (15 min)\nOpening - 2 min\n1. Sample size of 12 interviews for bachelor level qualitative study justification - 5 min\nAgree next steps - 3 min\n(5 min left open)\n\nWILL NOT FIT\n- nothing",
+  "questions": "1. Do you think my sample size of 12 interviews is defensible for a qualitative study at bachelor level, and what would you want me to write to justify it?\n[because I need to defend my sample size for the qualitative study]",
+  "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor name],\n\nThank you for meeting with me today.\n\n1. Sample size of 12 interviews for bachelor level qualitative study justification: [what we agreed]\n2. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [],
+  "not_on_agenda": [],
+  "interventions": [],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ }
+}

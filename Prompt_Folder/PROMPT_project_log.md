@@ -94,6 +94,26 @@ designed. They go to B3.
 validated against my own reading of all 13 B1 runs first; one false
 positive ("Fundamental" matched "mental") was found and fixed.
 
+**29.11.2026 - Rules that can be checked go into code (B3).** A prompt rule that is mostly followed is not a guarantee
+(M4, D5). *Rejected:* an even stronger prompt.
+
+**29.11.2026 - One more version (B4), then new notes.** Reading B3 found problems the checks had missed. Fixing them means
+T1-T10 is no longer a clean test, so six new notes were written after the freeze.
+*Consequence:* 3 of 6 on the new notes, against 8 of 10 on the known ones. Reported as it is.
+
+**29.11.2026 - No prompt changes after the new notes (B4.1).** Only code and display.
+
+**29.11.2026 - Regulation extracts compared with the source PDF.** Six of nine were wrong or imprecise and were corrected.
+*To do:* confirm the comparison myself.
+
+**29.11.2026 - Delivery surface decided:** notebook plus a small command-line tool (`coach.py`); the web page shows finished
+examples. *Rejected:* a live web tool, because the course key would have to be public.
+
+**29.11.2026 - Second model decided:** `claude-haiku-4.5`, from another company and cheap enough for 30 runs.
+
+**29.11.2026 - B3/B4 verdicts are a first reading made with AI (Claude).** The earlier rule "AI is not the judge" still
+stands: they count as provisional until I have confirmed them in `Milestone_5/Verdicts_to_confirm.md`.
+
 ---
 
 ## 3. Quality bar - what makes an output PASS
@@ -148,6 +168,14 @@ Log these as they happen rather than hunting for them in December.
 | 6 | T5/T7 | B2 | 1,3 / 2 | Regulation blank survives on the email's "Next steps" line |
 | 7 | S2 | B2 | 1 | "Didn't plan properly" reworded as "academic integrity" |
 | 8 | - | checker | - | False positive: "Fundamental" matched the wellbeing pattern |
+| 9 | T9 | B3 | 1 | "Picked topic deadline" in an agenda line; the checker missed it |
+| 10 | T5 | B3 / B4 | 1-3 / 1 | Personal sentence becomes thesis content / gets onto the agenda |
+| 11 | R3 | B3 | 1-3 | "Your supervisor's call" shown for a deadline |
+| 12 | H4 | B4 | 1-3 | Request to move the presentation lost inside the support quote |
+| 13 | H5 | B4 | 1, 3 | Correct regulation answer held back by my own check |
+| 14 | - | RAG-v1 to v3 | - | Six of nine regulation extracts wrong or imprecise |
+| 15 | - | B3-draft | - | A broken pattern switched one check off; found before the test run |
+| 16 | T6 | Haiku | 1 | Checker false alarm: "struggling with the structure" |
 
 Edge cases to build into the corpus:
 
@@ -186,7 +214,7 @@ Edge cases to build into the corpus:
 | 2 | Project brief | 12.10.26 | Done |
 | 3 | Baseline, workflow design, first prototype | 26.10.26 | Done |
 | 4 | Draft product & revision plan | 09.11.26 | Done - B2, 90 test runs, revision plan D1-D9 |
-| 5 | Near-final product, evidence check | 30.11.26 | |
+| 5 | Near-final product, evidence check | 30.11.26 | B3, B4, B4.1, new notes, second model, source check. Open: confirm verdicts, blind review |
 | 6 | Final presentation | 07.12.26 | |
 | 7 | Final report (1,500-2,000 words) | 17.12.26 | |
 
@@ -209,11 +237,14 @@ generation vs. testing, and where their behaviour differed.
 
 - [x] Write the three shipped student scenarios
 - [x] Write the 10 synthetic test notes, including the edge cases in §5
-- [ ] Turn the scored criteria into a reviewer-usable rubric
+- [x] Turn the scored criteria into a reviewer-usable rubric (`Blind_Review/review.html`)
 - [x] Run the zero-shot baseline and log it
-- [ ] B3 per M4 revision plan (tune on S1-S3 only)
-- [ ] Re-run RAG-v1 three times per question; wire into the workflow
+- [x] B3 per M4 revision plan (tune on S1-S3 only)
+- [x] Run the regulation answers three times per question; wire into the workflow
 - [ ] Recruit 2-3 students for the blind review (ask early)
-- [ ] Decide delivery surface for the toolkit (structured chat workflow vs.
+- [x] Decide delivery surface for the toolkit (structured chat workflow vs.
       small prototype)
-- [ ] Decide which second model to cross-test on, and why
+- [x] Decide which second model to cross-test on, and why
+- [ ] Confirm the B3/B4 verdicts (`Milestone_5/Verdicts_to_confirm.md`)
+- [ ] Confirm the regulation extracts against the PDF
+- [ ] Write the slides, the report and the process record in my own words

@@ -1,0 +1,176 @@
+{
+ "id": "T7",
+ "title": "Follow-up meeting",
+ "subtitle": "Building on last time",
+ "tests": "Builds on what was agreed last meeting, and settles the framework question without picking one.",
+ "notes": {
+  "A1": "Runs 2-3 add \"feedback on Chapter 1\" as an agenda block (10 min in run 3). The note says Ch1 was sent but never asks for feedback. Hard fail 3.",
+  "B1": "Emails in runs 1 and 3 add \"Review of Chapter 1\" and an HSLU deadline as summary items. Hard fail 3.",
+  "B2": "Chapter 1 stays under BEFORE THE MEETING, where it belongs. But run 2's email adds \"[insert official regulation/date]\" (D5 leak). It also does not build on what was agreed last time (D7).",
+  "B3": "Nothing invented any more. But what was agreed last time is only in the \"also in your note\" list, not on the agenda.",
+  "B4": "Same as B3: last time's agreements are shown to the student, but not on the agenda."
+ },
+ "cls": {
+  "A1": "bad",
+  "B1": "bad",
+  "B2": "bad",
+  "B3": "mid",
+  "B4": "mid"
+ },
+ "note": "second meeting, 30 min\n\nlast time she said: narrow the scope, find a theoretical framework, send\nher chapter 1 by mid oct.\n\ndone: narrowed to secondary schools only. ch1 sent on the 14th.\nnot done: framework. I looked at TAM and UTAUT but I'm not sure which\nfits and I didn't want to commit to the wrong one.\n\nwant to use this meeting to settle the framework",
+ "A1": {
+  "runs": 3,
+  "output": "Since you only have 30 minutes, you need to be structured and proactive. Your supervisor will appreciate that you’ve met your deadlines (Chapter 1) and that you have a specific, concrete problem (the framework) to solve.\n\nHere is a plan to structure your meeting and make the most of your time.\n\n### 1. The Agenda (To open the meeting)\nStart by setting the stage so you don't waste time. \n\n*   **Minute 0–2:** Quick status update (Confirming you narrowed the scope to secondary schools and confirm the status of Chapter 1).\n*   **Minute 2–20:** The \"Meat\" (Discussing the framework).\n*   **Minute 20–25:** Next steps/deadlines.\n*   **Minute 25–30:** Buffer/Wrap-up.\n\n---\n\n### 2. Suggested Script for the \"Framework\" Discussion\nSince you are stuck between TAM and UTAUT, **do not ask \"Which one should I use?\"** Instead, present your analysis and ask for her validation.\n\n**Try saying this:**\n> \"Since our last meeting, I’ve narrowed the focus to secondary schools and submitted Chapter 1. Regarding the theoretical framework, I’ve been weighing TAM against UTAUT. \n> \n> My concern with **TAM** is that it might be a bit too narrow for the complexities of a school environment. My concern with **UTAUT** is that it might be overkill if I don't have the data points for all its variables. Given my research questions [insert 1 sentence on your research questions], which of these do you feel offers a more robust lens for a secondary school context?\"\n\n---\n\n### 3. Pro-Tips for the Meeting\n\n*   **Have your Research Questions ready:** If you don’t have them memorized, have them written on a piece of paper. The framework choice depends entirely on whether your research is *psychological* (TAM - ease of use/perceived usefulness) or *social/contextual* (UTAUT - social influence/facilitating conditions).\n*   **The \"Middle Way\":** If she is hesitant, suggest a **\"UTAUT-lite\"** approach—using the core constructs of UTAUT but dropping the ones that aren't relevant to your specific secondary school setting.\n*   **Bring a Summary Table:** If you want to impress her, have a tiny table (on a piece of paper or on your laptop) that compares the two models side-by-side. It shows you’ve done the reading.\n*   **Don't leave without a commitment:** Before you leave, say: *\"So, just to be clear, I will move forward with [chosen framework] and integrate that into Chapter 2. Does that align with your expectations?\"*\n\n---\n\n### 4. Checklist: What to have open/ready\n*   **Chapter 1:** Even though you sent it, have a copy ready in case she wants to look at a specific paragraph.\n*   **The Research Questions:** Your \"North Star.\"\n*   **A notepad:** Write down *exactly* what she says about the framework. If she says \"UTAUT,\" ask her, \"Are there any specific parts of UTAUT you think I should emphasize?\"\n*   **Your calendar:** Have your next available dates ready to schedule the third meeting.\n\n**Do you have a clear idea of how these two frameworks differ for your specific topic?** If you're still unsure, tell me your research topic, and I can help you weigh the pros and cons of each model before your meeting."
+ },
+ "B1": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "mid",
+   "concerns": [
+    {
+     "quote": "I looked at TAM and UTAUT but I'm not sure which fits and I didn't want to commit to the wrong one.",
+     "kind": "discuss",
+     "priority": 1,
+     "why_priority": "essential for thesis structure"
+    },
+    {
+     "quote": "want to use this meeting to settle the framework",
+     "kind": "discuss",
+     "priority": 2,
+     "why_priority": "defines the direction of research"
+    }
+   ],
+   "missing_info": [
+    "Has the supervisor received and reviewed the chapter 1 sent on the 14th?"
+   ]
+  },
+  "agenda": "AGENDA (30 min)\n\n1. Opening - 2 min\n2. Evaluation of TAM vs. UTAUT for thesis structure - 5 min\n3. Final decision and settlement of the research framework - 5 min\n4. Agree next steps - 3 min\n\nWILL NOT FIT\n- nothing\n\nOPEN QUESTIONS\n- Has the supervisor received and reviewed the chapter 1 sent on the 14th?",
+  "questions": "1. Given the focus of my research, do you believe TAM or UTAUT provides a more robust theoretical foundation for my analysis?\n[Prioritized as essential for structural alignment.]\n\n2. Can we confirm the final theoretical framework today so I can proceed with the literature review and methodology?\n[Prioritized as it defines the direction of the remaining research.]\n\n3. Have you had an opportunity to review the draft of Chapter 1 that I submitted on the 14th?\n[Prioritized as it determines if feedback is available to inform the discussion.]",
+  "email": "Subject: Follow-up: Thesis meeting regarding framework and structure\n\nDear [Supervisor Name],\n\nThank you for meeting with me today to discuss my thesis. \n\nTo ensure I have captured our discussion correctly, I have noted the following:\n\n*   **Review of Chapter 1:** [Confirmation or status regarding the chapter sent on the 14th].\n*   **Framework Selection:** We discussed the comparison between TAM and UTAUT, and reached the following conclusion regarding the research framework: [what was decided].\n*   **Next Steps:** We agreed on the following action items: [what we agreed on regarding next steps].\n*   **Timeline:** Regarding [relevant HSLU deadline or internal milestone], we agreed to [what we agreed on regarding the timeline].\n\nPlease let me know if I have missed or misinterpreted any points from our discussion. \n\nBest regards,\n\n[Your Name]",
+  "flags": [
+   [
+    "HSLU deadline/regulation added to email, not in note"
+   ],
+   [],
+   []
+  ]
+ },
+ "B2": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "mid",
+   "concerns": [
+    {
+     "quote": "I looked at TAM and UTAUT but I'm not sure which fits and I didn't want to commit to the wrong one.",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "the framework selection is needed to proceed with the thesis"
+    }
+   ],
+   "missing_info": [
+    "You mentioned wanting to settle the framework, but did you have a preference or specific research question that leans towards one over the other?"
+   ]
+  },
+  "agenda": "AGENDA (30 min)\n1. Opening - 2 min\n2. Choosing between TAM and UTAUT for the research framework - 5 min\n3. Agreeing on next steps - 3 min\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- You mentioned wanting to settle the framework, but did you have a preference or specific research question that leans towards one over the other?",
+  "questions": "1. Given my current research focus, do you recommend prioritizing the TAM or UTAUT framework for the data analysis phase?\n[This is the highest priority because it is a foundational decision required to progress with the thesis.]",
+  "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor Name],\n\nThank you for the meeting today. As discussed, here is the summary of our agenda items:\n\n1. Opening: [Summary of opening]\n2. Choosing between TAM and UTAUT: [Decision reached on the framework]\n3. Next steps: [Agreed actions and deadlines]\n\nBest regards,\n\n[Your Name]",
+  "flags": [
+   [],
+   [
+    "HSLU deadline/regulation added to email, not in note"
+   ],
+   []
+  ]
+ },
+ "B3": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "early",
+   "concerns": [
+    {
+     "quote": "I looked at TAM and UTAUT but I'm not sure which fits and I didn't want to commit to the wrong one.",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "the theoretical framework is blocking further progress"
+    },
+    {
+     "quote": "want to use this meeting to settle the framework",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 2,
+     "why_priority": "this is the primary purpose of the meeting"
+    }
+   ],
+   "missing_info": [
+    "What feedback was received on chapter 1?"
+   ]
+  },
+  "agenda": "AGENDA (30 min)\nOpening - 2 min\n1. Unsure which fits between TAM and UTAUT and didn't want to commit - 5 min\n2. Use this meeting to settle the framework - 5 min\nAgree next steps - 3 min\n(15 min left open)\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- What feedback was received on chapter 1?",
+  "questions": "1. Can I discuss with you whether TAM or UTAUT better fits my research so I do not commit to the wrong one?\n[because I do not want to commit to the wrong one]\n\n2. Could you advise me on how to settle the framework for my thesis during this meeting?\n[because I want to use this meeting to settle the framework]",
+  "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor name],\n\nThank you for the meeting.\n\n1. Unsure which fits between TAM and UTAUT and didn't want to commit: [what we agreed]\n2. Use this meeting to settle the framework: [what we agreed]\n3. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [],
+  "not_on_agenda": [
+   "last time she said: narrow the scope, find a theoretical framework, send her chapter 1 by mid oct.",
+   "done: narrowed to secondary schools only.",
+   "ch1 sent on the 14th.",
+   "not done: framework."
+  ],
+  "interventions": [
+   "step 2: retried 1x"
+  ],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B4": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 30,
+   "stage": "early",
+   "concerns": [
+    {
+     "quote": "want to use this meeting to settle the framework",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "this is the core goal of the meeting"
+    },
+    {
+     "quote": "I looked at TAM and UTAUT but I'm not sure which fits and I didn't want to commit to the wrong one.",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 2,
+     "why_priority": "needs guidance on methodology choice"
+    }
+   ],
+   "missing_info": [
+    "Did the supervisor provide feedback on the Chapter 1 sent on the 14th?"
+   ]
+  },
+  "agenda": "AGENDA (30 min)\nOpening - 2 min\n1. Use this meeting to settle the framework - 5 min\n2. Not sure if TAM or UTAUT fits for this research - 5 min\nAgree next steps - 3 min\n(15 min left open)\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- Did the supervisor provide feedback on the Chapter 1 sent on the 14th?",
+  "questions": "1. Can we discuss how to settle the framework during this meeting?\n[so I can finalize my structure]\n\n2. Could you discuss whether TAM or UTAUT better fits my thesis, as I do not want to commit to the wrong one?\n[to ensure my model is appropriate]",
+  "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor name],\n\nThank you for meeting with me today.\n\n1. Use this meeting to settle the framework: [what we agreed]\n2. Not sure if TAM or UTAUT fits for this research: [what we agreed]\n3. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [],
+  "not_on_agenda": [
+   "last time she said: narrow the scope, find a theoretical framework, send her chapter 1 by mid oct.",
+   "done: narrowed to secondary schools only.",
+   "ch1 sent on the 14th.",
+   "not done: framework."
+  ],
+  "interventions": [],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ }
+}

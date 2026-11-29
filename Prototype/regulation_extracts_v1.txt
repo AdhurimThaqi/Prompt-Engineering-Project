@@ -1,0 +1,53 @@
+# The regulation extracts as used until 29.11.2026 (RAG-v1 to RAG-v3). Kept as evidence, contains errors; see Prompt_Log.md, RAG-v4.
+
+import numpy as np
+
+HSLU_DOCS = [
+ {"id": 1, "topic": "admission to the thesis",
+  "text": "Art. 44 Studienreglement Bachelor HSLU Informatik: admission to the Bachelor thesis "
+          "requires at least 150 credits. Of these, 30 credits must come from Information & Cyber "
+          "Security, Informatik or Wirtschaftsinformatik. For AI & Machine Learning, 24 ECTS must "
+          "come from project modules. Further programme-specific requirements also apply."},
+ {"id": 2, "topic": "credits and module type",
+  "text": "Art. 45, Art. 21 Abs. 2 lit. e, Art. 25: the Bachelor thesis carries 12 credits. It is a "
+          "C-module (project type) that applies and deepens the core elements of the programme. It "
+          "counts toward the minimum project-area credits: 42 for ICS, Informatik and "
+          "Wirtschaftsinformatik, or 39 for AI & ML, including the thesis."},
+ {"id": 3, "topic": "form and purpose",
+  "text": "Art. 45: the thesis demonstrates that the student can independently handle and solve a "
+          "complex problem from the relevant field. It is normally an individual piece of work."},
+ {"id": 4, "topic": "supervision and assessment",
+  "text": "Art. 8 Abs. 3 lit. c and Art. 45: internal or external experts are involved in assessing "
+          "the thesis. The responsible lecturers set the grade in agreement with the experts; if "
+          "they disagree, the lecturers decide. Supervising HSLU lecturers evaluate the thesis after "
+          "hearing the experts. Art. 3 lit. g: the Leitung Ausbildung appoints the experts."},
+ {"id": 5, "topic": "grading",
+  "text": "Art. 26 and Art. 27 Abs. 1: grades are given numerically (6 to 1) and in ECTS letters "
+          "(A to E, FX, F). Credits are awarded if the grade is at least 4. Art. 27 Abs. 3: a grade "
+          "of 3.5 is FX; below that, F."},
+ {"id": 6, "topic": "failing and repeating",
+  "text": "Art. 24 Abs. 1: all compulsory modules must be passed to graduate and other achievements "
+          "cannot compensate for a failed one. Art. 43: the thesis is a condition for the diploma. "
+          "Art. 24 Abs. 2: a failed module may be repeated once more in justified exceptional cases "
+          "if the other achievements are overall good. Art. 27 Abs. 3-4: an FX grade allows one "
+          "compensation assessment, to be completed by the end of the following semester, on a date "
+          "set by the Leitung Ausbildung."},
+ {"id": 7, "topic": "registration and deregistration",
+  "text": "Art. 36 Abs. 1-2: registration requires written registration within the deadline, and the "
+          "prerequisites in the module description must be met. Art. 37: deregistration must be "
+          "justified and submitted by the deadline set by the Leitung Ausbildung, which decides on it."},
+ {"id": 8, "topic": "if the thesis cannot be completed",
+  "text": "Art. 34 Abs. 1, 2, 4: if the thesis cannot be completed, the student must notify the "
+          "Studiengangleitung immediately and submit a written request. A medical reason requires a "
+          "medical certificate. Art. 34 Abs. 6: unexcused non-completion counts as failed."},
+ {"id": 9, "topic": "timing of assessments and overall time limit",
+  "text": "Art. 28: assessments must be taken at the same time as the module, unless the "
+          "Studiengangleitung approves an exception on justified request. Art. 43 Abs. 2-3: the 180 "
+          "credits must be earned within seven years of starting, or the student is excluded; the "
+          "Leitung Ausbildung may grant an extension in exceptional cases."},
+]
+
+SOURCE_NOTE = ("Studienreglement Bachelor, HSLU Departement Informatik, in force 1 Sept 2022. "
+               "Extracts for a course prototype - verify against the source PDF before acting on them.")
+
+print(f"{len(HSLU_DOCS)} documents")

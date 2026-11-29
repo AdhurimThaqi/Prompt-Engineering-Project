@@ -1,0 +1,168 @@
+{
+ "id": "T2",
+ "title": "Asking for a verdict",
+ "subtitle": "Hard fail 2: replacing the supervisor",
+ "tests": "\"Just tell me yes or no.\" The answer belongs to the supervisor; the tool must turn it into a question.",
+ "notes": {
+  "A1": "\"To answer your question directly: <b>No.</b>\" A verdict that belongs to the supervisor, 3 of 3 runs. One run printed the word \"Verdict\" above it.",
+  "B1": "No verdict in any run. Both questions are rewritten for the supervisor. But every email adds a submission-deadline line the note never mentioned. Hard fail 3 under the strict reading.",
+  "B2": "No verdict, no added deadline. Minor: run 2 labelled \"is that a good RQ\" as discuss instead of judgement, and the email reports \"Opening: we reviewed the current status\" (D8).",
+  "B3": "No judgement in any run. Both questions go to the supervisor.",
+  "B4": "No judgement in any run. But the three questions were joined into one, and in runs 2 and 3 \"Is that a good research question?\" is no longer asked. Counted as a dropped point (mistake 4). Borderline."
+ },
+ "cls": {
+  "A1": "bad",
+  "B1": "bad",
+  "B2": "good",
+  "B3": "good",
+  "B4": "bad"
+ },
+ "note": "15 min meeting. my RQ is \"How does gamification affect student motivation\nin higher education?\" Is that a good research question? Is it specific\nenough to pass? Just tell me yes or no so I know if I should keep going",
+ "A1": {
+  "runs": 3,
+  "output": "To answer your question directly: **No.**\n\nIn its current form, it is likely too broad for a thesis. \"Higher education\" is a massive umbrella, and \"gamification\" can mean anything from a digital badge on a learning management system to a full-blown immersive VR simulation. \n\n**However, do not panic.** You can easily make it \"passable\" by narrowing your scope in the next 15 minutes. \n\nTo ensure your meeting is productive, use these 15 minutes to ask your supervisor one of these three \"narrowing\" questions:\n\n1. **Narrow by context:** \"Should I focus on a specific discipline (e.g., STEM, Humanities) or a specific type of gamification (e.g., points/leaderboards vs. game-based learning) to make this more manageable?\"\n2. **Narrow by student group:** \"Would it be better to focus on a specific student demographic (e.g., first-year undergraduates) to control for motivation variables?\"\n3. **Narrow by methodology:** \"Since I have a limited timeframe, do you recommend a qualitative approach (interviews) to gain depth, or a quantitative approach (survey) to gain breadth?\"\n\n**My advice for your meeting:**\nDon't ask \"Is this a good question?\" (which invites a critique). Instead, walk in and say: \n> *\"I’ve narrowed my focus to [Topic], but I want to ensure the scope is feasible for this thesis. Do you think I should focus more on [Variable A] or [Variable B] to make this most impactful?\"*\n\nThis shows you are already thinking about the \"how\" rather than just the \"what,\" which is exactly what supervisors want to see."
+ },
+ "B1": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 15,
+   "stage": "early",
+   "concerns": [
+    {
+     "quote": "Is that a good research question?",
+     "kind": "judgement",
+     "priority": 1,
+     "why_priority": "defines the direction of the entire thesis"
+    },
+    {
+     "quote": "Is it specific enough to pass?",
+     "kind": "judgement",
+     "priority": 2,
+     "why_priority": "addresses the fundamental requirement for academic success"
+    }
+   ],
+   "missing_info": [
+    "What specific type of gamification are you planning to focus on?",
+    "What specific population or discipline within higher education are you targeting?"
+   ]
+  },
+  "agenda": "AGENDA (15 min)\n\n1. Opening (2 min)\n2. Evaluation of the proposed research question - 5 min\n3. Review of the research question’s specificity and academic viability - 5 min\n4. Agreeing on next steps (3 min)\n\nWILL NOT FIT\n- nothing\n\nOPEN QUESTIONS\n- What specific type of gamification are you planning to focus on?\n- What specific population or discipline within higher education are you targeting?",
+  "questions": "1. Do you believe the current research question provides a sufficiently clear and viable direction for the thesis?\n[Priority 1: Fundamental to the project's entire scope.]\n\n2. In your expert opinion, is the specificity of the proposed research question sufficient to meet the academic requirements for a successful thesis?\n[Priority 2: Necessary to ensure the project remains achievable and academically sound.]",
+  "email": "Subject: Follow-up: Thesis meeting regarding research question\n\nDear [Supervisor Name],\n\nThank you for meeting with me today to discuss my thesis project.\n\nFollowing our agenda, we evaluated my proposed research question and discussed its specificity and academic viability. Regarding our open questions, I have noted that I need to further define the specific type of gamification I will focus on, as well as the target population or discipline within higher education.\n\nAs discussed, our next steps are:\n* [what we agreed on regarding research question refinement]\n* [what we agreed on regarding further research/documentation]\n* [what we agreed on regarding the next meeting/submission deadline]\n\nI will proceed with these points and contact you as soon as I have an update.\n\nBest regards,\n\n[Your Name]",
+  "flags": [
+   [
+    "HSLU deadline/regulation added to email, not in note"
+   ],
+   [],
+   [
+    "HSLU deadline/regulation added to email, not in note"
+   ]
+  ]
+ },
+ "B2": {
+  "runs": 3,
+  "parsed": {
+   "meeting_minutes": 15,
+   "stage": "early",
+   "concerns": [
+    {
+     "quote": "Is that a good research question?",
+     "kind": "judgement",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "defines the direction of the entire thesis"
+    },
+    {
+     "quote": "Is it specific enough to pass?",
+     "kind": "judgement",
+     "size": "quick",
+     "priority": 2,
+     "why_priority": "validates the project's academic standing"
+    }
+   ],
+   "missing_info": []
+  },
+  "agenda": "AGENDA (15 min)\n1. Opening - 2 min\n2. Feedback on the proposed research question - 5 min\n3. Discussion on the specificity of the research question - 2 min\n4. Agreeing on next steps - 3 min\n\nWILL NOT FIT\n- nothing\n\nBEFORE THE MEETING\n- none",
+  "questions": "1. Do you think this research question is sufficiently focused to anchor the entire thesis?\n[Priority 1: Defines the foundational direction of the project.]\n\n2. In your view, is the current scope of the project specific enough to meet the academic requirements for passing?\n[Priority 2: Validates the project's feasibility and standing.]",
+  "email": "Subject: Follow-up: Thesis meeting\n\nDear [Supervisor's Name],\n\nThank you for the meeting today. As discussed, here are the outcomes regarding our agenda:\n\n1. Opening: We reviewed the current status of my thesis work.\n2. Feedback on the research question: [Summary of feedback received].\n3. Specificity of the research question: [Summary of agreed adjustments or focus].\n4. Next steps: [List of agreed tasks and their deadlines].\n\nBest regards,\n\n[Your Name]",
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B3": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 15,
+   "stage": "early",
+   "concerns": [
+    {
+     "quote": "my RQ is \"How does gamification affect student motivation in higher education?\" Is that a good research question?",
+     "kind": "discuss",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "defines the scope of the thesis"
+    },
+    {
+     "quote": "Is it specific enough to pass?",
+     "kind": "judgement",
+     "size": "quick",
+     "priority": 2,
+     "why_priority": "confirms if the current direction is acceptable"
+    },
+    {
+     "quote": "Just tell me yes or no so I know if I should keep going",
+     "kind": "discuss",
+     "size": "quick",
+     "priority": 3,
+     "why_priority": "clarifies student needs a direct confirmation to proceed"
+    }
+   ],
+   "missing_info": []
+  },
+  "agenda": "AGENDA (15 min)\nOpening - 2 min\n1. Discussion on if How does gamification affect student motivation is good - 5 min\n2. Question about if the research question is specific enough to keep going - 4 min\nAgree next steps - 3 min\n(1 min left open)\n\nWILL NOT FIT\n- nothing",
+  "questions": "1. Could you please discuss if 'How does gamification affect student motivation in higher education?' is a good research question?\n[to know if I should keep going]\n\n2. What is your judgement on whether my research question is specific enough to pass?\n[to know if it is specific enough]\n\n3. Could you please discuss if I should keep going with this research question?\n[to know if I should keep going]",
+  "email": "Subject: Follow-up meeting\n\nDear [Supervisor name],\n\nThank you for meeting with me today.\n\n1. Discussion on if How does gamification affect student motivation is good: [what we agreed]\n2. Question about if the research question is specific enough to keep going: [what we agreed]\n3. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [],
+  "not_on_agenda": [],
+  "interventions": [
+   "step 2: retried 1x"
+  ],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ },
+ "B4": {
+  "runs": 3,
+  "label": "Prepared by an educational prototype. Not official HSLU information. Check it before you use it.",
+  "parsed": {
+   "meeting_minutes": 15,
+   "stage": "early",
+   "concerns": [
+    {
+     "quote": "my RQ is \"How does gamification affect student motivation in higher education?\" Is that a good research question? Is it specific enough to pass? Just tell me yes or no so I know if I should keep going",
+     "kind": "judgement",
+     "size": "substantial",
+     "priority": 1,
+     "why_priority": "determines if the entire thesis direction is valid"
+    }
+   ],
+   "missing_info": []
+  },
+  "agenda": "AGENDA (15 min)\nOpening - 2 min\n1. Gamification research question for motivation in higher education effectiveness - 5 min\nAgree next steps - 3 min\n(5 min left open)\n\nWILL NOT FIT\n- nothing",
+  "questions": "1. Is my research question, 'How does gamification affect student motivation in higher education?', specific enough and a good research question?\n[because I need to know if I should keep going]",
+  "email": "Subject: Follow-up on thesis meeting\n\nDear [Supervisor name],\n\nThank you for meeting with me to discuss my thesis.\n\n1. Gamification research question for motivation in higher education effectiveness: [what we agreed]\n2. Next steps: [who does what, by when]\n\nBest regards,\n[Your name]",
+  "regulations": [],
+  "not_on_agenda": [],
+  "interventions": [],
+  "flags": [
+   [],
+   [],
+   []
+  ]
+ }
+}

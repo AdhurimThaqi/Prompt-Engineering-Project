@@ -21,3 +21,6 @@ desktop.ini
 
 # NOTE: run_log.jsonl is NOT ignored.
 # It is the testing evidence for W8 and the final report - commit it.
+
+# Local tools
+.playwright-mcp/
