@@ -212,12 +212,14 @@ details.mini{margin-top:8px}
 details.mini>summary{cursor:pointer; font-size:.86rem; color:var(--accent)}
 details.mini pre{margin-top:8px}
 details.card>.body .tblwrap{background:var(--bg)}
+.short{max-width:78ch; margin:0 0 16px; padding:10px 14px; border-left:3px solid var(--accent); background:var(--surface); border-radius:0 8px 8px 0}
 @media print{nav,.tabs,.seg{display:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#product">Skip to the product</a>
+<a class="skip" href="#start">Skip to the content</a>
 <nav aria-label="Sections"><div class="wrap">
+  <a href="#start">Start here</a>
   <a href="#product">The product</a>
   <a href="#how">How it works</a>
   <a href="#compare">Compare</a>
@@ -228,7 +230,9 @@ details.card>.body .tblwrap{background:var(--bg)}
   <a href="#revision">What changed</a>
   <a href="#journey">Journey</a>
   <a href="#open">Still open</a>
+  <a href="#review">Blind review</a>
   <a href="#words">Words</a>
+  <a href="#files">All files</a>
   <span class="tools">
     <button class="themetog" id="fonttog" aria-label="Easy-to-read font" aria-pressed="false" title="Easy-to-read font">Aa</button>
     <button class="themetog" id="themetog" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
@@ -252,10 +256,36 @@ details.card>.body .tblwrap{background:var(--bg)}
   </div>
 </header>
 
+<section id="start">
+  <div class="wrap">
+    <span class="num">START HERE</span>
+    <h2>The project in one minute</h2>
+    <div class="boundaries">
+      <div class="bound"><b>The problem</b>A student meets the thesis supervisor for 20 or 30 minutes. The notes are messy, the time is short, and the important question often comes too late.</div>
+      <div class="bound"><b>Why not just ask a normal AI chat?</b>It answers nicely, but it often states HSLU rules nobody checked, judges the work, and adds points the student never wrote.</div>
+      <div class="bound"><b>What this tool does</b>It turns the notes into an agenda, sorted questions and an email template. Every point is tied to the student's own words.</div>
+      <div class="bound"><b>How it was built</b>Five versions. Each one was tested, its mistakes were collected, and the next version tried to fix them.</div>
+      <div class="bound"><b>What came out</b>On ten known notes, the simple prompt has no serious mistake in 4, the final version in 8. On six new notes it is 0 and 3. So it is better, but not safe enough to use without reading. Some of these results still have to be confirmed, see <a href="#results">Results</a>.</div>
+      <div class="bound"><b>What is still missing</b>No real student has used it yet. Other students will compare the outputs without knowing which is which: the <a href="#review">blind review</a>.</div>
+    </div>
+    <h3 style="margin-top:26px">The versions in plain words</h3>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th>Name</th><th>What it is</th><th>What happened</th></tr></thead><tbody>
+      <tr><td><strong>A1</strong></td><td>One simple prompt. The starting point everything is compared with.</td><td>Friendly, but it states rules, judges and adds points.</td></tr>
+      <tr><td><strong>B1</strong></td><td>Four small steps instead of one prompt.</td><td>Worse than A1: later steps added deadlines and topics.</td></tr>
+      <tr><td><strong>B2</strong></td><td>B1 with better prompts. Each step sees less.</td><td>Most problems gone, not all.</td></tr>
+      <tr><td><strong>B3</strong></td><td>Rules moved out of the prompt into program code that checks every step. HSLU regulations built in.</td><td>Almost no invented deadlines. The order of the points was sometimes wrong.</td></tr>
+      <tr><td><strong>B4</strong></td><td>B3 with six gaps closed. Email addresses, phone numbers and student numbers are covered up.</td><td>The final prompts. Good on known notes, weaker on new ones.</td></tr>
+      <tr><td><strong>B4.1</strong></td><td>Same prompts as B4, three changes in code.</td><td>The final product. Shows “You wrote”, so mistakes are easier to see.</td></tr>
+    </tbody></table></div>
+    <p class="lead" style="margin:16px 0 0"><strong>In a hurry?</strong> Look at <a href="#product">one example</a>, then <a href="#compare">the comparison</a>, then <a href="#open">the limits</a>. Unknown word? See <a href="#words">Words</a>.</p>
+  </div>
+</section>
+
 <section id="product">
   <div class="wrap">
     <span class="num">01 · THE PRODUCT</span>
     <h2>Three students, three meetings</h2>
+    <p class="short">In short: choose a student. Left is the messy note, right is what the tool makes of it.</p>
     <p class="lead">Three invented students. Left: what they wrote. Right: what they get back. The output is copied unedited from the run log, including its flaws, which are noted underneath. Switch between the final version and the Milestone 4 version to see what changed.</p>
     <ul class="legend" aria-label="What the marker colours mean">
       <li><mark>discuss</mark> something to talk about</li>
@@ -272,6 +302,7 @@ details.card>.body .tblwrap{background:var(--bg)}
   <div class="wrap">
     <span class="num">02 · HOW IT WORKS</span>
     <h2>Four steps, each one checked</h2>
+    <p class="short">In short: the AI writes, normal program code checks. If a check fails, the tool tries again or stops. It does not guess.</p>
     <p class="lead">One big prompt would do everything at once and nobody could check it. So the work is split into four small steps. Step 1 returns data, not free text: every point carries a quote of the student's own words and one of four labels. After each step, normal program code checks the result.</p>
     <div class="flow">
       <div class="node structured"><b>1 · Parse &amp; route</b><span>Quotes each point and labels it: discuss, institutional, judgement or support. Emails, phone numbers and student numbers are covered up first.</span><em>Check: is every quote really in the note?</em></div>
@@ -307,6 +338,7 @@ details.card>.body .tblwrap{background:var(--bg)}
   <div class="wrap">
     <span class="num">03 · COMPARE</span>
     <h2>A normal AI prompt, and this tool</h2>
+    <p class="short">In short: same note, same AI model. The difference is only how it is asked and checked.</p>
     <div id="cmp"><p class="lead">Loading…</p></div>
   </div>
 </section>
@@ -315,6 +347,7 @@ details.card>.body .tblwrap{background:var(--bg)}
   <div class="wrap">
     <span class="num">04 · RESULTS</span>
     <h2>Baseline vs. refined, at a glance</h2>
+    <p class="short">In short: A1 is the simple prompt, B4 the final version. A longer row of boxes is better: more notes without a serious mistake. Each note ran three times, and the worst run counts.</p>
     <p class="lead" id="resultslead"></p>
     <div id="conf"></div>
     <div class="bars" id="bars"></div>
@@ -333,6 +366,7 @@ details.card>.body .tblwrap{background:var(--bg)}
   <div class="wrap">
     <span class="num">05 · CASE BY CASE</span>
     <h2>The ten test notes</h2>
+    <p class="short">In short: here you can check the results yourself. Every note, every version, the real output.</p>
     <p class="lead">Choose a note, then switch between the five prompt versions to see what each one produced for the same input. A1, B1 and B2 were never tuned on these notes. B4 is different: it fixes problems that were found by reading B3 on these notes. That is why new notes were needed, see the next section.</p>
     <div class="tabs" role="tablist" aria-label="Test cases" id="tabs"></div>
     <div id="panel" role="tabpanel"></div>
@@ -343,6 +377,7 @@ details.card>.body .tblwrap{background:var(--bg)}
   <div class="wrap">
     <span class="num">06 · NEW NOTES AND ATTACKS</span>
     <h2>Does it also work on notes nobody tuned for?</h2>
+    <p class="short">In short: only partly. 3 of 6. This is the more honest number.</p>
     <p class="lead">Six new notes were written after B4 was finished, and no prompt was changed for them. The result is clearly lower than on the known notes.</p>
     <div class="bars" id="bars2"></div>
     <div class="tblwrap"><table class="tbl" id="hold"></table></div>
@@ -356,6 +391,7 @@ details.card>.body .tblwrap{background:var(--bg)}
   <div class="wrap">
     <span class="num">07 · GROUNDED IN THE REGULATIONS</span>
     <h2>Two kinds of “I can't answer that”</h2>
+    <p class="short">In short: a rule is only shown if it stands in the regulations. Otherwise the tool says “not covered” and sends you to the official source.</p>
     <p class="lead">Procedure questions are answered only from extracts of the public <em>Studienreglement Bachelor, HSLU Informatik</em>, with the article number cited. The extracts say nothing about submission dates or format, and no document can say whether a research question is good enough. Those are two different refusals, and the tool should keep them apart. Five questions, three runs each. The first version from Milestone 4 is kept below each answer.</p>
     <div class="rag" id="ragbox"></div>
   </div>
@@ -365,6 +401,7 @@ details.card>.body .tblwrap{background:var(--bg)}
   <div class="wrap">
     <span class="num">08 · WHAT CHANGED, AND WHY</span>
     <h2>Every change comes from a defect</h2>
+    <p class="short">In short: left is the mistake that was seen, then what was changed because of it.</p>
     <p class="lead">Every change is tied to a defect seen in the runs, not a preference. B2 addressed D1–D6. Testing B2 surfaced D7–D9. B3 and B4 worked on these and on the new ones, D10–D17.</p>
     <div class="tblwrap"><table class="tbl" id="revtbl"></table></div>
     <details class="card" style="margin-top:16px"><summary>The revision plan as it was in Milestone 4</summary><div class="body"><div class="tblwrap"><table class="tbl" id="revtbl4"></table></div></div></details>
@@ -375,6 +412,7 @@ details.card>.body .tblwrap{background:var(--bg)}
   <div class="wrap">
     <span class="num">09 · THE JOURNEY</span>
     <h2>From the first idea to now</h2>
+    <p class="short">In short: five milestones, and one lesson from each.</p>
     <p class="lead">The project in five milestones. Nothing was thrown away: every version, every prompt and every run is still in the project folder.</p>
     <div class="tblwrap"><table class="tbl"><thead><tr><th>Milestone</th><th>What was done</th><th>What I learned</th></tr></thead><tbody>
       <tr><td><strong>1</strong> · 28.09.</td><td>Project chosen. The first idea (a tradesman's notes into an offer) did not fit the seven models, so it became thesis meetings.</td><td class="small">Same shape: messy notes in, a clear result out, nothing invented.</td></tr>
@@ -391,14 +429,32 @@ details.card>.body .tblwrap{background:var(--bg)}
   <div class="wrap">
     <span class="num">10 · STILL OPEN</span>
     <h2>The honest limits</h2>
+    <p class="short">In short: what the tool cannot do, and what has not been tested.</p>
     <div class="boundaries" id="lim"></div>
+  </div>
+</section>
+
+<section id="review">
+  <div class="wrap">
+    <span class="num">11 · BLIND REVIEW</span>
+    <h2>Let other people decide</h2>
+    <p class="short">In short: other students compare the simple prompt and the final version without knowing which is which. The form is ready. There are no answers yet.</p>
+    <div class="flow">
+      <div class="node"><b>Why?</b><span>I built the tool, so I am not a neutral judge. An AI is not a good judge of AI texts either.</span></div>
+      <div class="node"><b>What do reviewers see?</b><span>Seven invented notes. For each one two outputs, X and Y, in mixed order: one from A1, one from the final version.</span></div>
+      <div class="node"><b>What do they do?</b><span>Give points, tick serious mistakes, choose the one they would take to the meeting. About 15 to 20 minutes.</span></div>
+      <div class="node"><b>What happens then?</b><span>They send the answer file back. A script counts everything and also shows where people disagree.</span></div>
+    </div>
+    <p class="lead"><strong>You want to review?</strong> Best before you read the rest of this page. <a href="review/">Open the review form</a>. No name needed. Nothing is uploaded.</p>
+    <p class="legendline">Limit: the two outputs look different, and the project is public, so somebody who searches can find out which side is which. The instructions ask reviewers not to look first.</p>
   </div>
 </section>
 
 <section id="words">
   <div class="wrap">
-    <span class="num">11 · WORDS</span>
+    <span class="num">12 · WORDS</span>
     <h2>Words on this page</h2>
+    <p class="short">In short: difficult words, explained in one sentence each.</p>
     <div class="tblwrap"><table class="tbl"><tbody>
       <tr><td><strong>Prompt</strong></td><td>The instruction you give an AI.</td></tr>
       <tr><td><strong>A1, B1, B2, B3, B4</strong></td><td>The five versions. A1 is one simple prompt, the starting point. B4 is the final version. B4.1 has the same prompts as B4 and three changes in code.</td></tr>
@@ -409,6 +465,30 @@ details.card>.body .tblwrap{background:var(--bg)}
       <tr><td><strong>Studienreglement</strong></td><td>The official HSLU study regulations. The tool knows nine short parts of them.</td></tr>
       <tr><td><strong>Grounded, RAG</strong></td><td>The tool first searches the regulations and only then answers, using what it found.</td></tr>
       <tr><td><strong>Automatic flag</strong></td><td>A small program points to a possible mistake. A person still has to read and decide.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section id="files">
+  <div class="wrap">
+    <span class="num">13 · ALL FILES</span>
+    <h2>Where to find everything</h2>
+    <p class="short">In short: everything is public. If you read only one document, take the project documentation.</p>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th>You want to …</th><th>Open</th></tr></thead><tbody>
+      <tr><td>read the whole story</td><td><a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/Documentation/Project_Documentation.pdf">Project documentation (PDF)</a></td></tr>
+      <tr><td>get a short overview</td><td><a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/Readme.md">Readme</a></td></tr>
+      <tr><td>know how to use the tool, and its limits</td><td><a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/Product/User_Guide_and_Boundaries.md">User guide</a></td></tr>
+      <tr><td>see every prompt, word for word</td><td><a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/Prompt_Folder/Prompt_Log.md">Prompt log</a></td></tr>
+      <tr><td>know why something was decided</td><td><a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/Prompt_Folder/PROMPT_project_log.md">Project log with dates</a></td></tr>
+      <tr><td>read all notes used for building and testing</td><td><a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/Scenarios_and_Test_Corpus.md">Scenarios and test notes</a></td></tr>
+      <tr><td>see the code run step by step</td><td><a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/Prototype/thesis_meeting_prep_prototype.ipynb">Notebook</a></td></tr>
+      <tr><td>read the code of the final version</td><td><a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/Prototype/workflow_b4.py">workflow_b4.py</a></td></tr>
+      <tr><td>check every single AI answer</td><td><a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/run_log.jsonl">Run log, 403 runs</a></td></tr>
+      <tr><td>see which results are not confirmed yet</td><td><a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/Milestone_5/Verdicts_to_confirm.md">Verdicts to confirm</a></td></tr>
+      <tr><td>read what was handed in for milestone 5</td><td><a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/Milestone_5/Thaqi_Adhurim_Milestone5.pdf">Milestone 5 (PDF)</a></td></tr>
+      <tr><td>see the plan for the talk on 07.12.</td><td><a href="https://github.com/adhurimthaqi/Prompt-Engineering-Project/blob/main/Presentation/Presentation_Plan.md">Presentation plan</a></td></tr>
+      <tr><td>take part in the blind review</td><td><a href="review/">Review form</a></td></tr>
+      <tr><td>see this page as it was in Milestone 4</td><td><a href="m4/">Milestone 4 page</a></td></tr>
     </tbody></table></div>
   </div>
 </section>

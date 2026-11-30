@@ -278,8 +278,8 @@ picked one already"*
 | What | When |
 |---|---|
 | Confirm the B3/B4 verdicts and the regulation parts myself | now |
-| Blind review with 2-3 students | before the presentation |
-| Presentation | 07.12.2026 |
+| Blind review with 2-3 students ([form online](https://adhurimthaqi.github.io/Prompt-Engineering-Project/review/), no answers yet) | before the presentation |
+| Presentation | 07.12.2026, 10:55 |
 | Report and process record in my own words | 17.12.2026 |
 
 ---
@@ -315,7 +315,8 @@ numbers are marked until I and other students have looked at them.
 | Every run | `run_log.jsonl` |
 | Notes | `Scenarios_and_Test_Corpus.md` |
 | Milestones | `Milestone_1/` to `Milestone_5/` |
-| Blind review | `Blind_Review/` |
+| Blind review | `Blind_Review/`, form: <https://adhurimthaqi.github.io/Prompt-Engineering-Project/review/> |
+| Presentation plan and deck | `Presentation/` |
 
 **Sources:** PROMPT H26 project brief and syllabus (Shaelom Fischer, HSLU); week 4
 material (Dr. Marc Bravin, HSLU); Studienreglement Bachelor, HSLU Departement Informatik,

@@ -114,6 +114,10 @@ examples. *Rejected:* a live web tool, because the course key would have to be p
 **29.11.2026 - B3/B4 verdicts are a first reading made with AI (Claude).** The earlier rule "AI is not the judge" still
 stands: they count as provisional until I have confirmed them in `Milestone_5/Verdicts_to_confirm.md`.
 
+**30.11.2026 - Talk planned for 6:40 of 7 minutes.** Slot 07.12., 10:55-11:05. Syllabus V2 replaces the older 5-6 minutes.
+Claude made the layout, charts and quotes of the deck, checked against the run log. The words stay empty until I write them
+(week 9 rule).
+
 ---
 
 ## 3. Quality bar - what makes an output PASS
@@ -215,8 +219,8 @@ Edge cases to build into the corpus:
 | 3 | Baseline, workflow design, first prototype | 26.10.26 | Done |
 | 4 | Draft product & revision plan | 09.11.26 | Done - B2, 90 test runs, revision plan D1-D9 |
 | 5 | Near-final product, evidence check | 30.11.26 | B3, B4, B4.1, new notes, second model, source check. Open: confirm verdicts, blind review |
-| 6 | Final presentation | 07.12.26 | |
-| 7 | Final report (1,500-2,000 words) | 17.12.26 | |
+| 6 | Final presentation | 07.12.26, 10:55-11:05 | Deck layout ready, words and rehearsal open |
+| 7 | Final report (4-6 pages in the guideline, 1,500-2,000 words in syllabus V2, to ask) | 17.12.26, 23:55 | |
 
 ---
 

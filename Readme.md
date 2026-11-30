@@ -192,7 +192,8 @@ Project/
 │   ├── test_workflow.py          44 tests for the checks, no AI needed
 │   ├── checks.py                 automatic check of all logged runs
 │   └── run_m5.py, run_m4.py      start the big test runs
-├── Blind_Review/                 form for other students, and the counting script
+├── Blind_Review/                 form for other students (online: docs/review/), and the counting script
+├── Presentation/                 plan, deck to fill in, page without internet
 ├── docs/                         the web page
 │   ├── index.html                old design, with the old and the new content
 │   ├── m4/                       the page as it was in Milestone 4
@@ -247,7 +248,7 @@ Never put a key into a file or a notebook cell.
 | Open point | Who |
 |---|---|
 | Confirm the B3 and B4 verdicts | me |
-| Blind review by 2-3 students (form is ready) | me + reviewers |
+| Blind review by 2-3 students ([form is online](https://adhurimthaqi.github.io/Prompt-Engineering-Project/review/), no answers yet) | me + reviewers |
 | Confirm the comparison of the nine regulation parts with the original PDF | me |
 | Final report (17.12.2026) and process record in my own words | me |
 
@@ -260,8 +261,8 @@ Never put a key into a file or a notebook cell.
 | 3 · Baseline, workflow, prototype | 26.10.26 | Done |
 | 4 · Draft product and revision plan | 09.11.26 | Done |
 | 5 · Near-final product and evidence check | 30.11.26 | Ready, except the open points above |
-| 6 · Final presentation | 07.12.26 | Next |
-| 7 · Final report | 17.12.26 | |
+| 6 · Final presentation | 07.12.26, 10:55 | Next. [Plan](Presentation/Presentation_Plan.md) and deck layout are ready |
+| 7 · Final report | 17.12.26 | [Checklist](Documentation/Report_Checklist.md) |
 
 **Nothing was thrown away.** The older texts are kept as they were:
 [readme](Milestone_4/Readme_as_of_Milestone_4.md),
