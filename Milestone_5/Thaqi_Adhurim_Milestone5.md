@@ -1,10 +1,10 @@
 # PROMPT H26 - Milestone 5: Near-final Product & Evidence Check
 
-**Student:** Adhurim Thaqi  
-**Project:** Modality 1 (Text) - Bachelor Thesis Meeting Prep Coach  
-**Date:** 30.11.2026  
-**Format:** Individual project  
-**Project page:** <https://adhurimthaqi.github.io/Prompt-Engineering-Project/>  
+**Student:** Adhurim Thaqi
+**Project:** Modality 1 (Text) - Bachelor Thesis Meeting Prep Coach
+**Date:** 30.11.2026
+**Format:** Individual project
+**Project page:** <https://adhurimthaqi.github.io/Prompt-Engineering-Project/>
 
 ---
 
