@@ -20,10 +20,11 @@ week 9 slide 10.
 
 | File | What it is |
 |---|---|
-| `Thaqi_Adhurim_FinalPresentation.pptx` / `.pdf` | The final deck, 12 slides plus 2 backup. Speaker notes under each slide |
+| `Thaqi_Adhurim_FinalPresentation.pptx` / `.pdf` | The final deck, 12 slides plus 2 backup. Speaker notes under each slide. Design from my Data Storytelling template (colours, Outfit font, pill labels, gradient title slide) |
 | `Speaker_Notes.md` | The same notes as a list, plus likely questions with short answers |
 | `build_final_deck.js` | Builds the deck. It stops if a quote is not really in the run log |
 | `demo_offline.bat` | Double-click: shows the web page without internet |
+| `Real-or-AI_final-presentation.pptx` / `.pdf` | The design template (my Data Storytelling deck) |
 
 | # | Slide | Time | Example on the slide |
 |---|---|---|---|
@@ -59,6 +60,7 @@ Total about 6:30. If time is short, shorten 4 and 6. Say "the simple prompt" and
 |---|---|
 | `Slides_to_fill.pptx` | Layout, charts and real test outputs, word for word. Titles and text fields are empty, I write them. Notes under each slide: time, facts, source |
 | `demo_offline.bat` | Double-click: shows the web page without internet |
+| `Real-or-AI_final-presentation.pptx` / `.pdf` | The design template (my Data Storytelling deck) |
 | `figures/` | Older pictures. Their labels were made with AI, so better not use them on slides |
 | `build_slides.py` | Built the deck. Do not run again, it would replace my text (it refuses without `--force`) |
 

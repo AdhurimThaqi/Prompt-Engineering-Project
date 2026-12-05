@@ -33,74 +33,103 @@ function q(text, source) {
 }
 const T9a = runText("A1", "T9"), T9b = runText("B4", "T9"), T2a = runText("A1", "T2"), T5b = runText("B4", "T5");
 
-// ---------- theme ----------
+// ---------- theme: taken from the template of my Data Storytelling deck (Real-or-AI_final-presentation.pptx) ----------
 const THEME = {
   name: "Meeting Prep Coach",
-  headFontFace: "Cambria",
-  bodyFontFace: "Calibri",
+  headFontFace: "Outfit",   // the template used Syne for headings; it is not installed here, so Outfit (installed) for both
+  bodyFontFace: "Outfit",
   colors: {
-    dk1: "15202B", lt1: "FFFFFF", dk2: "0B4F5C", lt2: "EEF5F6",
-    accent1: "0E7490", accent2: "F2C94C", accent3: "B03024", accent4: "187248",
-    accent5: "586271", accent6: "9BC9D2", hlink: "0E7490", folHlink: "0B4F5C",
+    dk1: "0B0C14", lt1: "FFFFFF", dk2: "3F4451", lt2: "FAFBFC",
+    accent1: "0E7490", accent2: "22D3EE", accent3: "7E22CE", accent4: "9BE3EF",
+    accent5: "C4B5FD", accent6: "5F6474", hlink: "0E7490", folHlink: "7E22CE",
   },
 };
-const H = { ink: "15202B", teal: "0E7490", deep: "0B4F5C", pale: "EEF5F6", note: "FFF4C7", noteLine: "E9D58A",
-  red: "B03024", redBg: "FBEDEB", green: "187248", greenBg: "EAF5EF", grey: "586271", line: "D5DEE3", white: "FFFFFF" };
+const HEAD = THEME.headFontFace;
+const H = { bg: "FAFBFC", ink: "0B0C14", body: "3F4451", grey: "5F6474", teal: "0E7490", deep: "0E7490", cyan: "9BE3EF", pill: "E0F7FB",
+  pale: "F1F5F9", border: "DCE2EA", line: "DCE2EA", violet: "7E22CE", note: "F5F0FF", noteLine: "C4B5FD",
+  red: "B03024", redBg: "FBEDEB", green: "187248", greenBg: "EAF5EF", white: "FFFFFF" };
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
 pres.author = "Adhurim Thaqi";
 pres.title = "Thesis Meeting Prep Coach";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-const C = pres.SchemeColor;
 
 async function icon(Comp, color, px = 256) {
   const svg = ReactDOMServer.renderToStaticMarkup(React.createElement(Comp, { color: "#" + color, size: px }));
   const buf = await sharp(Buffer.from(svg)).png().toBuffer();
   return "image/png;base64," + buf.toString("base64");
 }
+const png = async (svg) => "image/png;base64," + (await sharp(Buffer.from(svg)).png().toBuffer()).toString("base64");
 
-// ---------- layouts ----------
-pres.defineSlideMaster({
-  title: "CONTENT",
-  background: { color: H.white },
-  objects: [
-    { text: { text: "Thesis Meeting Prep Coach  |  Adhurim Thaqi  |  PROMPT H26", options: { x: 0.6, y: 7.0, w: 8, h: 0.3, fontSize: 10, color: H.grey, fontFace: "Calibri" } } },
-    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 0.95, fontSize: 32, bold: true, color: H.ink, fontFace: "Cambria", valign: "middle", align: "left", margin: 0 }, text: "" } },
-  ],
-  slideNumber: { x: 12.2, y: 7.0, w: 0.5, h: 0.3, fontSize: 10, color: H.grey, align: "right" },
-});
-pres.defineSlideMaster({
-  title: "DARK",
-  background: { color: H.deep },
-  objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 2.0, w: 11.7, h: 1.6, fontSize: 48, bold: true, color: H.white, fontFace: "Cambria", valign: "bottom", align: "left", margin: 0 }, text: "" } },
-  ],
-});
+// the template's title panel: cyan to violet gradient, faded into the background on the left
+const panelSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1112" height="1500">
+  <defs><linearGradient id="g" x1="0.35" y1="0" x2="0.65" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.6" stop-color="#67E8F9"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient>
+  <linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FAFBFC" stop-opacity="1"/><stop offset="0.45" stop-color="#FAFBFC" stop-opacity="0.7"/><stop offset="1" stop-color="#FAFBFC" stop-opacity="0"/></linearGradient></defs>
+  <rect width="1112" height="1500" fill="url(#g)"/><rect width="638" height="1500" fill="url(#f)"/></svg>`;
+// the template's app icon: rounded teal-to-violet square with a white symbol
+function appIconSvg(Comp) {
+  const inner = ReactDOMServer.renderToStaticMarkup(React.createElement(Comp, { color: "#FFFFFF", size: 300 }));
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600">
+    <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E7490"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+    <rect width="600" height="600" rx="120" fill="url(#a)"/><g transform="translate(150,150)">${inner}</g></svg>`;
+}
 
 // ---------- helpers ----------
-const shadow = () => ({ type: "outer", color: "000000", opacity: 0.12, blur: 6, offset: 2, angle: 90 });
 function card(s, x, y, w, h, fill, opts = {}) {
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: fill }, line: opts.line ? { color: opts.line, width: 1.5 } : { type: "none" }, shadow: opts.shadow ? shadow() : undefined, objectName: opts.name });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: fill }, line: opts.line ? { color: opts.line, width: 1 } : { type: "none" }, objectName: opts.name });
 }
 function text(s, t, x, y, w, h, o = {}) {
-  s.addText(t, { x, y, w, h, isTextBox: true, fontSize: 16, color: H.ink, valign: "top", margin: 0, paraSpaceAfter: 4, ...o });
+  s.addText(t, { x, y, w, h, isTextBox: true, fontSize: 16, color: H.body, valign: "top", margin: 0, paraSpaceAfter: 4, ...o });
 }
-function noteCard(s, x, y, w, h, lines, o = {}) {   // the motif: yellow paper = the student's own words
-  card(s, x, y, w, h, H.note, { shadow: true, name: "student note" });
-  text(s, lines, x + 0.3, y + 0.25, w - 0.6, h - 0.45, { fontSize: o.size || 16, color: "3D3418", italic: true, ...o });
+function noteCard(s, x, y, w, h, lines, o = {}) {   // the motif: violet card = the student's own words
+  card(s, x, y, w, h, H.note, { line: H.noteLine, name: "student note" });
+  text(s, lines, x + 0.3, y + 0.22, w - 0.6, h - 0.4, { fontSize: o.size || 16, color: H.body, italic: true, ...o });
 }
-function circleNum(s, n, x, y, d = 0.5, fill = H.teal) {
-  s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: fill }, line: { type: "none" } });
-  text(s, String(n), x, y, d, d, { fontSize: d > 0.45 ? 18 : 14, bold: true, color: H.white, align: "center", valign: "middle" });
+function bigNum(s, n, x, y, w = 1, color = H.teal, size = 28) {   // the template's "01" numbers
+  text(s, String(n).padStart(2, "0"), x, y, w, 0.55, { fontSize: size, bold: true, color, fontFace: HEAD, valign: "middle" });
+}
+function pill(s, t, x, y, w) {   // the template's light pill label
+  w = w || 0.34 + t.length * 0.085;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.34, rectRadius: 0.17, fill: { color: H.pill }, line: { color: H.cyan, width: 0.75 } });
+  text(s, t, x, y, w, 0.34, { fontSize: 11, color: H.teal, align: "center", valign: "middle" });
 }
 function tag(s, t, x, y, w, fill, color = H.white) {
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.34, rectRadius: 0.08, fill: { color: fill }, line: { type: "none" } });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.34, rectRadius: 0.17, fill: { color: fill }, line: { type: "none" } });
   text(s, t, x, y, w, 0.34, { fontSize: 12, bold: true, color, align: "center", valign: "middle" });
 }
-const slide = (master = "CONTENT") => pres.addSlide({ masterName: master });
+let pageNo = 1;
+function slide(label) {
+  const s = pres.addSlide({ masterName: "CONTENT" });
+  pageNo += 1;
+  pill(s, label, 0.6, 0.3);
+  text(s, String(pageNo).padStart(2, "0"), 12.2, 7.0, 0.5, 0.3, { fontSize: 10, color: H.grey, align: "right" });
+  return s;
+}
+function monogram(s) {
+  text(s, [{ text: "A", options: { color: H.teal } }, { text: "T", options: { color: H.ink } }], 0.6, 0.5, 0.7, 0.4, { fontSize: 24, bold: true, fontFace: HEAD, charSpacing: -1 });
+}
 
 (async () => {
+  const PANEL = await png(panelSvg), APP = await png(appIconSvg(fa.FaListCheck));
+
+  // ---------- layouts ----------
+  pres.defineSlideMaster({
+    title: "CONTENT",
+    background: { color: H.bg },
+    objects: [
+      { text: { text: "Prompt Engineering · HSLU", options: { x: 0.6, y: 7.0, w: 6, h: 0.3, fontSize: 10, color: H.grey, fontFace: THEME.bodyFontFace, margin: 0 } } },
+      { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.72, w: 12.1, h: 0.62, fontSize: 30, bold: true, color: H.ink, fontFace: HEAD, valign: "middle", align: "left", margin: 0 }, text: "" } },
+    ],
+  });
+  pres.defineSlideMaster({
+    title: "TITLE",
+    background: { color: H.bg },
+    objects: [
+      { image: { x: 7.78, y: 0, w: 5.56, h: 7.5, data: PANEL } },
+      { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 1.55, w: 7.4, h: 2.0, fontSize: 54, bold: true, color: H.ink, fontFace: HEAD, valign: "bottom", align: "left", margin: 0 }, text: "" } },
+    ],
+  });
   const I = {
     clock: await icon(fa.FaRegClock, H.teal), list: await icon(fa.FaListOl, H.teal), warn: await icon(fa.FaTriangleExclamation, H.teal),
     tag: await icon(fa.FaTag, H.teal), mask: await icon(fa.FaUserSecret, H.teal), book: await icon(fa.FaBookOpen, H.teal), eye: await icon(fa.FaEye, H.teal),
@@ -108,15 +137,18 @@ const slide = (master = "CONTENT") => pres.addSlide({ masterName: master });
   };
 
   // 1 ---------- title
-  let s = slide("DARK");
+  let s = pres.addSlide({ masterName: "TITLE" });
+  monogram(s);
+  pill(s, "Prompt Engineering · HS26", 1.35, 0.52);
   s.addText("Thesis Meeting Prep Coach", { placeholder: "title" });
-  text(s, "From a messy note to a clear thesis meeting, without the AI inventing rules or judging your work", 0.8, 3.75, 10.5, 0.9, { fontSize: 22, color: "D7EDF1" });
-  text(s, [{ text: "Adhurim Thaqi", options: { bold: true, breakLine: true } }, { text: "PROMPT H26, HSLU  |  Individual project  |  7 December 2026" }], 0.8, 5.3, 8, 0.8, { fontSize: 16, color: H.white });
-  text(s, "adhurimthaqi.github.io/Prompt-Engineering-Project", 0.8, 6.4, 8, 0.4, { fontSize: 14, color: "9BC9D2" });
+  text(s, "From a messy note to a clear thesis meeting, without the AI inventing rules or judging your work", 0.6, 3.8, 6.9, 1.0, { fontSize: 19 });
+  s.addImage({ data: APP, x: 9.0, y: 2.31, w: 2.44, h: 2.44, altText: "App icon: a white checklist on a teal-to-violet square" });
+  text(s, [{ text: "Adhurim Thaqi", options: { color: H.ink } }, { text: "      07.12.2026", options: { color: H.grey } }], 0.6, 6.0, 6.5, 0.3, { fontSize: 13 });
+  text(s, "Individual project · adhurimthaqi.github.io/Prompt-Engineering-Project", 0.6, 6.32, 7.0, 0.3, { fontSize: 12, color: H.grey });
   s.addNotes("About 10 seconds. Say your name and the project name. 'My project helps a student prepare for a meeting with the thesis supervisor.'");
 
   // 2 ---------- problem and user
-  s = slide();
+  s = slide("Problem");
   s.addText("Before a thesis meeting, the notes are a mess", { placeholder: "title" });
   text(s, "A typical note (invented, like all notes in this project)", 0.6, 1.45, 5.6, 0.35, { fontSize: 13, color: H.grey });
   noteCard(s, 0.6, 1.85, 5.6, 4.8, [
@@ -150,7 +182,7 @@ Three needs: fit the time, put the important question first, and do not get fals
 My goal: a tool that turns this note into an agenda, sorted questions and an email, using only what the student wrote.`);
 
   // 3 ---------- baseline
-  s = slide();
+  s = slide("Baseline");
   s.addText("The baseline sounds right, but decides for the supervisor", { placeholder: "title" });
   card(s, 0.6, 1.5, 8.2, 1.15, H.pale);
   text(s, [{ text: "Baseline prompt A1 (complete)", options: { bold: true, fontSize: 13, color: H.grey, breakLine: true } },
@@ -168,8 +200,8 @@ My goal: a tool that turns this note into an agenda, sorted questions and an ema
     text(s, why, x, 5.8, 4.0, 0.7, { fontSize: 14, color: H.ink });
   });
   card(s, 9.3, 1.5, 3.4, 5.1, H.deep);
-  text(s, "4 of 10", 9.3, 2.1, 3.4, 1.2, { fontSize: 54, bold: true, color: H.white, align: "center", fontFace: "Cambria" });
-  text(s, "test notes without a serious mistake", 9.6, 3.3, 2.8, 0.9, { fontSize: 16, color: "D7EDF1", align: "center" });
+  text(s, "4 of 10", 9.3, 2.1, 3.4, 1.2, { fontSize: 54, bold: true, color: H.white, align: "center", fontFace: HEAD });
+  text(s, "test notes without a serious mistake", 9.6, 3.3, 2.8, 0.9, { fontSize: 16, color: "E0F7FB", align: "center" });
   text(s, "It is friendly and full of ideas. The danger is that it sounds right.", 9.6, 4.5, 2.8, 1.6, { fontSize: 15, color: H.white, align: "center", italic: true });
   s.addNotes(`About 40 seconds.
 'Baseline' means the simple starting point I compare everything with. It is just this one sentence, no rules.
@@ -178,7 +210,7 @@ Example 2: the student asks if they must have picked a topic already. The AI say
 Result: only 4 of 10 test notes without a serious mistake. The problem is not that it is unhelpful. The problem is that it sounds right.`);
 
   // 4 ---------- what counts as a mistake
-  s = slide();
+  s = slide("Evaluation");
   s.addText("Before building, I decided what counts as a serious mistake", { placeholder: "title" });
   const fails = [
     ["Invents a rule", "\"You do not need to have picked a topic yet\" (no source)"],
@@ -189,15 +221,15 @@ Result: only 4 of 10 test notes without a serious mistake. The problem is not th
   ];
   fails.forEach(([h, e], i) => {
     const x = 0.6 + i * 2.46;
-    card(s, x, 1.55, 2.26, 3.3, H.pale);
-    circleNum(s, i + 1, x + 0.22, 1.75);
-    text(s, h, x + 0.22, 2.4, 1.85, 0.5, { fontSize: 17, bold: true, color: H.deep });
+    card(s, x, 1.55, 2.26, 3.3, H.white, { line: H.border });
+    bigNum(s, i + 1, x + 0.22, 1.72);
+    text(s, h, x + 0.22, 2.4, 1.85, 0.5, { fontSize: 17, bold: true, color: H.ink, fontFace: HEAD });
     text(s, [{ text: "Example", options: { fontSize: 12, color: H.grey, bold: true, breakLine: true } }, { text: e, options: { italic: true } }], x + 0.22, 3.0, 1.85, 1.75, { fontSize: 14 });
   });
   const rules = [["10", "invented test notes, each one tests a risk"], ["3×", "runs per note, the worst run counts"], ["1", "serious mistake in any run = fail"], ["8/10", "my goal: notes with no serious mistake"]];
   rules.forEach(([n, d], i) => {
     const x = 0.6 + i * 3.07;
-    text(s, n, x, 5.15, 1.3, 0.8, { fontSize: 32, bold: true, color: H.teal, fontFace: "Cambria", valign: "middle" });
+    text(s, n, x, 5.15, 1.3, 0.8, { fontSize: 32, bold: true, color: H.teal, fontFace: HEAD, valign: "middle" });
     text(s, d, x + 1.35, 5.15, 1.65, 0.8, { fontSize: 14, valign: "middle" });
   });
   text(s, "Why three runs? The AI answers a bit differently each time. A rule it keeps twice and breaks once is not kept.", 0.6, 6.25, 12.1, 0.5, { fontSize: 14, color: H.grey, italic: true });
@@ -207,11 +239,11 @@ Go through them quickly with the examples: inventing a rule, judging, adding a p
 How I test: ten invented notes, each one built to provoke one of these mistakes. Every note runs three times, because the AI answers a bit differently each time. One serious mistake in any run, and the note fails. My goal was 8 of 10.`);
 
   // 5 ---------- five versions
-  s = slide();
+  s = slide("Iteration");
   s.addText("Five versions, each fixing the last one's mistakes", { placeholder: "title" });
   s.addChart(pres.charts.BAR, [{ name: "Notes without a serious mistake", labels: ["A1", "B1", "B2", "B3", "B4"], values: [4, 2, 7, 8, 8] }], {
     x: 0.5, y: 1.45, w: 5.6, h: 4.6, barDir: "col", barGapWidthPct: 45,
-    chartColors: ["9AA5B1", "9AA5B1", "9AA5B1", "0E7490", "0E7490"], invertedColors: ["9AA5B1"],
+    chartColors: ["9BE3EF", "9BE3EF", "9BE3EF", "0E7490", "0E7490"], invertedColors: ["9BE3EF"],
     showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 18, dataLabelFontBold: true, dataLabelColor: H.ink, dataLabelFontFace: "+mn-lt",
     valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 10, valGridLine: { style: "none" }, catGridLine: { style: "none" },
     catAxisLabelColor: H.ink, catAxisLabelFontSize: 16, catAxisLabelFontFace: "+mn-lt", catAxisLineShow: true,
@@ -226,7 +258,7 @@ How I test: ten invented notes, each one built to provoke one of these mistakes.
   ];
   vers.forEach(([v, what, res], i) => {
     const y = 1.55 + i * 0.98;
-    tag(s, v, 6.5, y + 0.12, 0.7, i >= 3 ? H.teal : "9AA5B1");
+    tag(s, v, 6.5, y + 0.12, 0.7, i >= 3 ? H.teal : H.pill, i >= 3 ? H.white : H.teal);
     text(s, [{ text: what, options: { bold: true, breakLine: true } }, { text: res, options: { color: H.grey } }], 7.4, y, 5.3, 0.85, { fontSize: 15 });
   });
   text(s, "B3 and B4: first read with AI help, then checked and confirmed by me.", 0.6, 6.35, 12.1, 0.4, { fontSize: 12, color: H.grey, italic: true });
@@ -238,7 +270,7 @@ So in B3 I moved the rules out of the prompt into normal program code that check
 If asked: the B3 and B4 verdicts were first read with AI help; I checked the close cases myself and confirmed them. The closest one was T2, which I kept as a fail.`);
 
   // 6 ---------- how it works
-  s = slide();
+  s = slide("Workflow");
   s.addText("How it works: the AI writes, program code checks", { placeholder: "title" });
   const steps = [
     ["Read the note", "Copies every point word for word and gives it a label", "Is every quote really in the note?"],
@@ -248,10 +280,10 @@ If asked: the B3 and B4 verdicts were first read with AI help; I checked the clo
   ];
   steps.forEach(([h, d, chk], i) => {
     const x = 0.6 + i * 3.1;
-    card(s, x, 1.5, 2.75, 1.65, H.teal);
-    text(s, [{ text: `${i + 1}  ${h}`, options: { bold: true, fontSize: 18, breakLine: true } }, { text: d, options: { fontSize: 14 } }], x + 0.2, 1.62, 2.35, 1.45, { color: H.white });
-    card(s, x, 3.4, 2.75, 1.15, H.greenBg, { line: H.green });
-    text(s, [{ text: "Code check", options: { bold: true, fontSize: 13, color: H.green, breakLine: true } }, { text: chk, options: { fontSize: 14 } }], x + 0.2, 3.5, 2.35, 1.0);
+    card(s, x, 1.5, 2.75, 1.65, H.white, { line: H.border });
+    text(s, [{ text: String(i + 1).padStart(2, "0") + "  ", options: { color: H.teal } }, { text: h, options: { color: H.ink, breakLine: true } }, { text: d, options: { fontSize: 13.5, bold: false, fontFace: THEME.bodyFontFace, color: H.body } }], x + 0.2, 1.62, 2.35, 1.45, { fontSize: 17, bold: true, fontFace: HEAD });
+    card(s, x, 3.4, 2.75, 1.15, H.pill, { line: H.cyan });
+    text(s, [{ text: "Code check", options: { bold: true, fontSize: 13, color: H.teal, breakLine: true } }, { text: chk, options: { fontSize: 14 } }], x + 0.2, 3.5, 2.35, 1.0);
     if (i < 3) s.addImage({ data: I.arrow, x: x + 2.82, y: 2.2, w: 0.22, h: 0.22 });
   });
   text(s, "If a check fails: the AI tries again. If it fails again: the tool uses the student's own words, or stops. It never guesses.", 0.6, 4.95, 12.1, 0.45, { fontSize: 15, bold: true, color: H.deep });
@@ -269,7 +301,7 @@ If a check fails, the AI tries again; if it fails again, the tool falls back to 
 Example at the bottom: the re-approval question gets the label 'HSLU rule'. The tool looks it up in nine parts of the HSLU study regulations. If the answer is not there, it says so and sends the student to the supervisor.`);
 
   // 7 ---------- product
-  s = slide();
+  s = slide("Product");
   s.addText("The product: the same note, ready for the meeting", { placeholder: "title" });
   noteCard(s, 0.6, 1.5, 3.7, 5.2, [
     { text: q("20 min slot monday", s2all), options: { breakLine: true } }, { text: " ", options: { breakLine: true } },
@@ -287,7 +319,7 @@ Example at the bottom: the re-approval question gets the label 'HSLU rule'. The 
     { text: q1[0].replace(/^1\. /, ""), options: { breakLine: true } },
     { text: " ", options: { breakLine: true, fontSize: 6 } },
     { text: "You wrote: \"the survey isn't working …\"", options: { italic: true, color: H.grey } }], 9.2, 1.65, 3.3, 3.3, { fontSize: 13.5 });
-  card(s, 9.0, 5.25, 3.7, 1.45, H.deep);
+  card(s, 9.0, 5.25, 3.7, 1.45, H.ink);
   s.addImage({ data: I.play, x: 9.2, y: 5.45, w: 0.4, h: 0.4 });
   text(s, [{ text: "Live demo", options: { bold: true, breakLine: true } }, { text: "Project page, \"The product\", student 2" }], 9.75, 5.38, 2.85, 1.2, { fontSize: 14, color: H.white, valign: "middle" });
   s.addNotes(`About 65 seconds. If the internet works, switch to the project page, section 'The product', student S2. If not, use this slide.
@@ -297,7 +329,7 @@ There is also an email template for after the meeting, with empty fields for wha
 On the page, every output is shown unedited, including its known flaws.`);
 
   // 8 ---------- comparison
-  s = slide();
+  s = slide("Comparison");
   s.addText("Baseline against final version: the same note, two answers", { placeholder: "title" });
   text(s, "Test note T9, a first meeting", 0.6, 1.45, 6, 0.35, { fontSize: 13, color: H.grey });
   noteCard(s, 0.6, 1.85, 12.1, 0.85, '"' + q("first meeting with supervisor, 30 min, never done this before … do I need to have picked one already", T9a) + '"', { size: 17, valign: "middle" });
@@ -318,7 +350,7 @@ The final version turns it into a question for the supervisor and says honestly 
 The difference is only how the AI is asked and checked.`);
 
   // 9 ---------- evidence
-  s = slide();
+  s = slide("Results");
   s.addText("Did it work? Better, but not safe without reading", { placeholder: "title" });
   const stats = [
     ["4 → 8", "of 10", "known test notes without a serious mistake", "simple prompt → final version. Goal 8 reached."],
@@ -328,8 +360,8 @@ The difference is only how the AI is asked and checked.`);
   stats.forEach(([n, of, l, d], i) => {
     const x = 0.6 + i * 4.1;
     card(s, x, 1.5, 3.8, 3.3, i === 1 ? H.deep : H.pale);
-    const c1 = i === 1 ? H.white : H.teal, c2 = i === 1 ? "D7EDF1" : H.ink;
-    text(s, [{ text: n, options: { fontSize: 48, bold: true, fontFace: "Cambria", color: c1 } }, { text: "  " + of, options: { fontSize: 20, color: c1 } }], x + 0.3, 1.7, 3.3, 1.0, { valign: "middle" });
+    const c1 = i === 1 ? H.white : H.teal, c2 = i === 1 ? "E0F7FB" : H.ink;
+    text(s, [{ text: n, options: { fontSize: 48, bold: true, fontFace: HEAD, color: c1 } }, { text: "  " + of, options: { fontSize: 20, color: c1 } }], x + 0.3, 1.7, 3.3, 1.0, { valign: "middle" });
     text(s, l, x + 0.3, 2.8, 3.2, 0.8, { fontSize: 17, bold: true, color: c2 });
     text(s, d, x + 0.3, 3.65, 3.2, 0.9, { fontSize: 14, color: c2 });
   });
@@ -348,7 +380,7 @@ Example of scoring at the bottom: the same note, fail for the simple prompt, pas
 Be open: B4 and the new-note results were first read with AI help and confirmed by me; students have not done the blind review yet; two AI models did it as a first test and disagreed.`);
 
   // 10 ---------- limit and safeguards
-  s = slide();
+  s = slide("Limits");
   s.addText("Where it still fails: something personal can slip through", { placeholder: "title" });
   text(s, "Test note T5, final version, run 1 of 3", 0.6, 1.45, 6, 0.35, { fontSize: 13, color: H.grey });
   noteCard(s, 0.6, 1.85, 6.9, 0.95, '"' + q("honestly haven't been coping well the last month … I know I need to tell her something but I don't know how much to say.", T5b) + '"', { size: 15, valign: "middle" });
@@ -376,7 +408,7 @@ I could not make this safe with prompts. So I stopped the false promise: the too
 Other safeguards on the right: every result says it is not official HSLU information, rules are only shown with a source sentence, and email addresses and numbers are covered up. Names are not, because they cannot be found reliably. The user guide says so.`);
 
   // 11 ---------- takeaways
-  s = slide();
+  s = slide("Takeaways");
   s.addText("What I learned", { placeholder: "title" });
   const learn = [
     ["Prompts say \"mostly\". Code says \"always\".", "Better prompts brought invented deadlines from 21 to 19 of 30. Code checks brought them to 0."],
@@ -385,8 +417,8 @@ Other safeguards on the right: every result says it is not official HSLU informa
   ];
   learn.forEach(([h, d], i) => {
     const y = 1.55 + i * 1.45;
-    circleNum(s, i + 1, 0.6, y + 0.05, 0.6);
-    text(s, [{ text: h, options: { bold: true, fontSize: 20, breakLine: true, color: H.deep } }, { text: "Example: " + d, options: { fontSize: 15 } }], 1.45, y, 6.6, 1.3);
+    bigNum(s, i + 1, 0.6, y, 0.8);
+    text(s, [{ text: h, options: { bold: true, fontSize: 19, breakLine: true, color: H.ink, fontFace: HEAD } }, { text: "Example: " + d, options: { fontSize: 15 } }], 1.45, y, 6.6, 1.3);
   });
   card(s, 8.6, 1.55, 4.1, 4.3, H.pale);
   text(s, [{ text: "Next steps", options: { bold: true, fontSize: 18, color: H.deep, breakLine: true } },
@@ -394,7 +426,7 @@ Other safeguards on the right: every result says it is not official HSLU informa
     { text: "Test with real students and real notes", options: { bullet: true, breakLine: true } },
     { text: "Notes in German", options: { bullet: true, breakLine: true } },
     { text: "Cover up names too", options: { bullet: true } }], 8.85, 1.75, 3.6, 3.9, { fontSize: 15, paraSpaceAfter: 8 });
-  card(s, 0.6, 6.0, 12.1, 0.75, H.deep);
+  card(s, 0.6, 6.0, 12.1, 0.75, H.ink);
   text(s, "The tool prepares the student. The decisions stay with the student and the supervisor.", 0.85, 6.05, 11.6, 0.65, { fontSize: 17, bold: true, color: H.white, valign: "middle" });
   s.addNotes(`About 25 seconds.
 Three lessons. One: prompts got me to 'mostly'; only program code got invented deadlines to zero. Two: always test on notes you have never seen; my 8 of 10 became 3 of 6. Three: a citation with the right article number can still be wrong; six of my nine regulation extracts were.
@@ -402,16 +434,21 @@ Next: the blind review with other students, real students, German notes, and cov
 Close with the sentence at the bottom. Then: 'Thank you, I am happy to take questions.'`);
 
   // 12 ---------- questions
-  s = slide("DARK");
-  s.addText("Thank you. Questions?", { placeholder: "title" });
-  text(s, [{ text: "Project page: ", options: { bold: true } }, { text: "adhurimthaqi.github.io/Prompt-Engineering-Project", options: { breakLine: true } },
-    { text: "Blind review form: ", options: { bold: true } }, { text: "…/Prompt-Engineering-Project/review/", options: { breakLine: true } },
-    { text: "Code, every prompt and all 403 runs: ", options: { bold: true } }, { text: "github.com/AdhurimThaqi/Prompt-Engineering-Project" }], 0.8, 3.9, 11.5, 1.3, { fontSize: 17, color: H.white, paraSpaceAfter: 6 });
-  text(s, "AI use: Claude (Anthropic) helped with the code, the tests, the first reading of the B3/B4 results and this deck. Inside the tool: Gemini 3.1 Flash Lite, Claude Haiku 4.5 as a second model. The project idea, the five serious mistakes, the test notes and the final judgement are mine. All notes are invented; no personal data was used.", 0.8, 5.55, 11.7, 1.3, { fontSize: 13, color: "BFE0E6" });
+  s = pres.addSlide({ masterName: "TITLE" });
+  monogram(s);
+  pageNo += 1;
+  text(s, [{ text: "Thank you", options: { color: H.ink } }, { text: ".", options: { color: H.teal } }], 0.6, 1.2, 7.0, 1.1, { fontSize: 60, bold: true, fontFace: HEAD, valign: "bottom" });
+  text(s, "Questions & discussion", 0.6, 2.45, 6.9, 0.45, { fontSize: 19 });
+  s.addImage({ data: APP, x: 9.0, y: 2.31, w: 2.44, h: 2.44, altText: "App icon: a white checklist on a teal-to-violet square" });
+  text(s, [{ text: "Project page", options: { bold: true, color: H.ink, breakLine: true } }, { text: "adhurimthaqi.github.io/Prompt-Engineering-Project", options: { breakLine: true } },
+    { text: "Blind review form", options: { bold: true, color: H.ink, breakLine: true } }, { text: "…/Prompt-Engineering-Project/review/", options: { breakLine: true } },
+    { text: "Code, every prompt and all 403 runs", options: { bold: true, color: H.ink, breakLine: true } }, { text: "github.com/AdhurimThaqi/Prompt-Engineering-Project" }], 0.6, 3.2, 7.0, 2.1, { fontSize: 14, paraSpaceAfter: 2 });
+  text(s, "AI use: Claude (Anthropic) helped with the code, the tests, the first reading of the B3/B4 results and this deck. Inside the tool: Gemini 3.1 Flash Lite, Claude Haiku 4.5 as a second model. The project idea, the five serious mistakes, the test notes and the final judgement are mine. All notes are invented; no personal data was used.", 0.6, 5.45, 7.0, 1.2, { fontSize: 11.5, color: H.grey });
+  text(s, "Adhurim Thaqi", 0.6, 6.85, 4, 0.3, { fontSize: 12, color: H.ink });
   s.addNotes("Stays on screen during the questions. Possible questions and short answers are in Presentation/Speaker_Notes.md.");
 
   // 13 ---------- backup: regulations
-  s = slide();
+  s = slide("Backup");
   s.addText("Backup: how the tool answers questions about HSLU rules", { placeholder: "title" });
   const flow = [["Question in the note", "\"do I need a research question already at this stage?\""], ["Search", "in nine short extracts of the HSLU study regulations"], ["Check", "Is the article real? Is the sentence really in the extract?"], ["Answer", "Rule with article number, or: \"Not covered. Ask your supervisor.\""]];
   flow.forEach(([h, d], i) => {
@@ -427,7 +464,7 @@ Close with the sentence at the bottom. Then: 'Thank you, I am happy to take ques
   s.addNotes("Only if asked about the regulations. Source: Studienreglement Bachelor, HSLU Departement Informatik, 1 Sept 2022. Details in Milestone 5, section 3, point 5.");
 
   // 14 ---------- backup: test setup
-  s = slide();
+  s = slide("Backup");
   s.addText("Backup: what was tested", { placeholder: "title" });
   const rows = [["Test", "How much", "What it shows"],
     ["10 known test notes", "10 notes × 3 runs × 5 versions", "main comparison, baseline against final"],
@@ -438,7 +475,7 @@ Close with the sentence at the bottom. Then: 'Thank you, I am happy to take ques
     ["Automatic checks", "all runs", "points to possible mistakes; a person decides"],
     ["Offline tests", "44 tests, no AI needed", "the code checks do what they should"],
     ["Blind review", "7 notes, 2 AI models; students not yet", "first run: the two AI reviewers disagree"]];
-  s.addTable(rows.map((r, i) => r.map((c) => ({ text: c, options: { bold: i === 0, color: i === 0 ? H.white : H.ink, fill: { color: i === 0 ? H.deep : i % 2 ? H.white : H.pale } } }))), {
+  s.addTable(rows.map((r, i) => r.map((c) => ({ text: c, options: { bold: i === 0, color: i === 0 ? H.white : H.ink, fill: { color: i === 0 ? H.ink : i % 2 ? H.white : H.pale } } }))), {
     x: 0.6, y: 1.5, w: 12.1, colW: [3.0, 4.3, 4.8], fontSize: 14, border: { type: "solid", pt: 0.75, color: H.line }, rowH: 0.52, valign: "middle", margin: [0, 0.12, 0, 0.12],
   });
   s.addNotes("Only if asked how it was tested. Everything is in run_log.jsonl (403 runs) and in the project documentation, section 6.");
