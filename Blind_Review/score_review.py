@@ -7,7 +7,9 @@ import collections, glob, json, os, statistics
 HERE = os.path.dirname(os.path.abspath(__file__))
 key = json.load(open(os.path.join(HERE, "key.json"), encoding="utf-8"))
 CRITERIA = ["most important first", "fits the time", "gaps asked for", "email matches", "tone", "usable"]
-files = sorted(glob.glob(os.path.join(HERE, "answers", "*.json")))
+import sys
+FOLDER = sys.argv[1] if len(sys.argv) > 1 else "answers"   # "ai_answers" for the AI reviewers
+files = sorted(glob.glob(os.path.join(HERE, FOLDER, "answers_*.json")))
 if not files:
     raise SystemExit("No answers yet. Put the returned files into Blind_Review/answers/.")
 

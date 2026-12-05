@@ -248,7 +248,7 @@ Never put a key into a file or a notebook cell.
 | Open point | Who |
 |---|---|
 | Confirm the B3 and B4 verdicts | me |
-| Blind review by 2-3 students ([form is online](https://adhurimthaqi.github.io/Prompt-Engineering-Project/review/), no answers yet) | me + reviewers |
+| Blind review by 2-3 students ([form is online](https://adhurimthaqi.github.io/Prompt-Engineering-Project/review/), no student answers yet; a first run with two AI models as reviewers is in `Blind_Review/ai_answers/`) | me + reviewers |
 | Confirm the comparison of the nine regulation parts with the original PDF | me |
 | Final report (17.12.2026) and process record in my own words | me |
 

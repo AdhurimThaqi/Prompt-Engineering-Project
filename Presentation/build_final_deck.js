@@ -339,13 +339,13 @@ The difference is only how the AI is asked and checked.`);
     { text: "Final version: asks the supervisor, in all 3 runs → ", options: {} }, { text: "pass", options: { bold: true, color: H.green } }], 0.85, 5.15, 7.6, 1.45, { fontSize: 14 });
   card(s, 8.85, 5.05, 3.85, 1.65, H.pale);
   text(s, [{ text: "Also tested", options: { bold: true, breakLine: true, color: H.deep } }, { text: "403 logged runs, 5 attack notes, a second AI model (Claude Haiku), 44 automatic tests" }], 9.05, 5.15, 3.45, 1.45, { fontSize: 14 });
-  text(s, "Results of B4 and the new notes: my first reading with AI help, being confirmed by me. Blind review by other students: form online, answers pending.", 0.6, 6.75, 12.1, 0.25, { fontSize: 11, color: H.grey, italic: true });
+  text(s, "Results of B4 and the new notes: my first reading with AI help, being confirmed by me. Blind review by students: not done yet (backup slide 15 has a first run with two AI models).", 0.6, 6.75, 12.1, 0.25, { fontSize: 11, color: H.grey, italic: true });
   s.addNotes(`About 45 seconds.
 Three numbers. First: on the ten known notes, from 4 to 8 of 10. The goal is reached.
 Second, and this is the honest one: I wrote six new notes after the last change. There the final version gets only 3 of 6, the simple prompt 0 of 6. So it is clearly better, but 8 of 10 was too optimistic, because the known notes had shaped my versions.
 Third: invented deadlines. B1 put a deadline nobody asked about into 21 of 30 runs. The final version: 0. This one is counted by code, so it does not depend on my judgement.
 Example of scoring at the bottom: the same note, fail for the simple prompt, pass for the final version.
-Be open: B4 and the new-note results are my first reading with AI help; I am confirming them, and the blind review form for other students is online.`);
+Be open: B4 and the new-note results are my first reading with AI help; I am confirming them, students have not done the blind review yet; two AI models did it as a first test and disagreed (backup slide 15).`);
 
   // 10 ---------- limit and safeguards
   s = slide();
@@ -437,11 +437,29 @@ Close with the sentence at the bottom. Then: 'Thank you, I am happy to take ques
     ["Second AI model", "Claude Haiku 4.5, 10 notes × 3 runs", "what depends on the model, what on the code"],
     ["Automatic checks", "all runs", "points to possible mistakes; a person decides"],
     ["Offline tests", "44 tests, no AI needed", "the code checks do what they should"],
-    ["Blind review", "form online, 7 notes", "what other students think (answers pending)"]];
+    ["Blind review", "7 notes, 2 AI models; students not yet", "first run: AI reviewers disagree (slide 15)"]];
   s.addTable(rows.map((r, i) => r.map((c) => ({ text: c, options: { bold: i === 0, color: i === 0 ? H.white : H.ink, fill: { color: i === 0 ? H.deep : i % 2 ? H.white : H.pale } } }))), {
     x: 0.6, y: 1.5, w: 12.1, colW: [3.0, 4.3, 4.8], fontSize: 14, border: { type: "solid", pt: 0.75, color: H.line }, rowH: 0.52, valign: "middle", margin: [0, 0.12, 0, 0.12],
   });
   s.addNotes("Only if asked how it was tested. Everything is in run_log.jsonl (403 runs) and in the project documentation, section 6.");
+
+  // 15 ---------- backup: AI blind review
+  s = slide();
+  s.addText("Backup: blind review by two AI models (not students)", { placeholder: "title" });
+  text(s, "Same form as for students: 7 notes, outputs X and Y in mixed order, no labels. Run on 05.12.2026.", 0.6, 1.45, 12.1, 0.4, { fontSize: 15, color: H.grey });
+  const rv = [["Claude Haiku 4.5", "7 of 7", "final version", H.green, H.greenBg, "\"stays close to your note without adding unsolicited advice or judging your work\""],
+    ["Gemini 3.7 Flash", "5 of 7", "simple prompt", H.red, H.redBg, "liked the extra advice and scripts; found the final version \"overly mechanical\" with minutes left unplanned"]];
+  rv.forEach(([m, n, w, c, bg, why], i) => {
+    const x = 0.6 + i * 6.2;
+    card(s, x, 2.0, 5.9, 2.05, bg, { line: c });
+    text(s, [{ text: m, options: { bold: true, fontSize: 16, color: c, breakLine: true } }, { text: n, options: { bold: true, fontSize: 40, fontFace: "Cambria", color: c } }, { text: "  chose the " + w, options: { fontSize: 17, color: H.ink, breakLine: true } },
+      { text: why, options: { italic: true, fontSize: 14 } }], x + 0.3, 2.15, 5.3, 1.8);
+  });
+  card(s, 0.6, 4.3, 12.1, 1.55, H.pale);
+  text(s, [{ text: "Together: final version 9, simple prompt 5 of 14 choices. The two AI reviewers disagree.", options: { bold: true, color: H.deep, breakLine: true } },
+    { text: "Serious mistakes they ticked: simple prompt judges the work 8×, adds points 12×. Final version states a rule 2×, leaves out a point 4×.", options: { breakLine: true } },
+    { text: "What it shows: AI reviewers are not enough. The student review is still needed." }], 0.85, 4.42, 11.6, 1.35, { fontSize: 15, paraSpaceAfter: 6 });
+  s.addNotes("Only if asked about the blind review. Students have not done it yet. As a first test, two AI models got the same form. They disagreed: Haiku preferred my final version every time, Gemini preferred the simple prompt in 5 of 7 because it gives more advice. That is exactly why I want real students to do it. Script: Blind_Review/ai_review.py.");
 
   await pres.writeFile({ fileName: OUT });
   const { applyTheme } = require(process.env.PPTX_SKILL + "/scripts/apply_theme.js");

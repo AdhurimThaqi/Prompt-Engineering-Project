@@ -438,7 +438,7 @@ details.card>.body .tblwrap{background:var(--bg)}
   <div class="wrap">
     <span class="num">11 · BLIND REVIEW</span>
     <h2>Let other people decide</h2>
-    <p class="short">In short: other students compare the simple prompt and the final version without knowing which is which. The form is ready. There are no answers yet.</p>
+    <p class="short">In short: other students compare the simple prompt and the final version without knowing which is which. The form is ready; no student answers yet. As a first test, two AI models did the same review (not students, see below).</p>
     <div class="flow">
       <div class="node"><b>Why?</b><span>I built the tool, so I am not a neutral judge. An AI is not a good judge of AI texts either.</span></div>
       <div class="node"><b>What do reviewers see?</b><span>Seven invented notes. For each one two outputs, X and Y, in mixed order: one from A1, one from the final version.</span></div>
@@ -446,6 +446,7 @@ details.card>.body .tblwrap{background:var(--bg)}
       <div class="node"><b>What happens then?</b><span>They send the answer file back. A script counts everything and also shows where people disagree.</span></div>
     </div>
     <p class="lead"><strong>You want to review?</strong> Best before you read the rest of this page. <a href="review/">Open the review form</a>. No name needed. Nothing is uploaded.</p>
+    <div class="bound"><b>First test: two AI models as reviewers (not students), 05.12.2026</b>They got exactly the same form: same notes, same X/Y order, no labels. They <b>disagreed</b>. Claude Haiku 4.5 chose the final version for 7 of 7 notes. Gemini 3.7 Flash chose the simple prompt for 5 of 7: it liked the extra advice and scripts, and found the final version "mechanical" with unplanned minutes. Together: final version 9, simple prompt 5 of 14. Serious mistakes they ticked: simple prompt judges the work 8 times and adds points 12 times; final version states a rule 2 times and leaves out a point 4 times. This shows why the review needs people. Script: <code>Blind_Review/ai_review.py</code>, answers in <code>Blind_Review/ai_answers/</code>.</div>
     <p class="legendline">Limit: the two outputs look different, and the project is public, so somebody who searches can find out which side is which. The instructions ask reviewers not to look first.</p>
   </div>
 </section>

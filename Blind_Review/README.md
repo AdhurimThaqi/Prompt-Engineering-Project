@@ -4,7 +4,12 @@
 (B4.1). They see two results, X and Y, and do not know which is which. I am not a neutral
 judge of my own tool, so their answers count more than mine.
 
-**State:** the form is ready and online. There are no answers yet.
+**State:** the form is ready and online. There are no student answers yet.
+
+**AI reviewers (not students), 05.12.2026.** `ai_review.py` gave two AI models the same form (same notes,
+same X/Y order, no labels). Answers in `ai_answers/`, count them with `python Blind_Review/score_review.py ai_answers`.
+They disagreed: Claude Haiku 4.5 chose the final version 7 of 7, Gemini 3.7 Flash chose the simple prompt 5 of 7.
+Together 9 to 5 for the final version. This is not a replacement for the student review.
 
 **Link for reviewers:** <https://adhurimthaqi.github.io/Prompt-Engineering-Project/review/>
 

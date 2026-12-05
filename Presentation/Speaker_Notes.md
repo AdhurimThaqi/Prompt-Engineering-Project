@@ -3,7 +3,7 @@
 Made from the notes under each slide of `Thaqi_Adhurim_FinalPresentation.pptx` (they are the same text).
 If you change a note, change it in `build_final_deck.js` too, so both stay the same.
 
-Talk: about 6:30 of 7:00. Slides 1-11 are the talk, 12 stays up for questions, 13-14 are backup.
+Talk: about 6:30 of 7:00. Slides 1-11 are the talk, 12 stays up for questions, 13-15 are backup.
 
 ## 1. Thesis Meeting Prep Coach
 
@@ -73,7 +73,7 @@ Three numbers. First: on the ten known notes, from 4 to 8 of 10. The goal is rea
 Second, and this is the honest one: I wrote six new notes after the last change. There the final version gets only 3 of 6, the simple prompt 0 of 6. So it is clearly better, but 8 of 10 was too optimistic, because the known notes had shaped my versions.
 Third: invented deadlines. B1 put a deadline nobody asked about into 21 of 30 runs. The final version: 0. This one is counted by code, so it does not depend on my judgement.
 Example of scoring at the bottom: the same note, fail for the simple prompt, pass for the final version.
-Be open: B4 and the new-note results are my first reading with AI help; I am confirming them, and the blind review form for other students is online.
+Be open: B4 and the new-note results are my first reading with AI help; I am confirming them, students have not done the blind review yet; two AI models did it as a first test and disagreed (backup slide 15).
 
 ## 10. Where it still fails: something personal can slip through
 
@@ -100,6 +100,10 @@ Only if asked about the regulations. Source: Studienreglement Bachelor, HSLU Dep
 ## 14. Backup: what was tested
 
 Only if asked how it was tested. Everything is in run_log.jsonl (403 runs) and in the project documentation, section 6.
+## 15. Backup: blind review by two AI models (not students)
+
+Only if asked about the blind review. Students have not done it yet. As a first test, two AI models got the same form. They disagreed: Haiku preferred my final version every time, Gemini preferred the simple prompt in 5 of 7 because it gives more advice. That is exactly why I want real students to do it. Script: Blind_Review/ai_review.py.
+
 ## Questions that may come, with short answers
 
 | Question | Short answer |
@@ -109,7 +113,7 @@ Only if asked how it was tested. Everything is in run_log.jsonl (403 runs) and i
 | Why four steps and not one good prompt? | One big answer cannot be checked. After each small step, code can check it, for example that every quote is really in the note. |
 | Who decided what counts as a serious mistake? | Me, in Milestone 2, before building. The list did not change later. |
 | Is 8 of 10 real? Why only 3 of 6 on new notes? | 8 of 10 is on notes that shaped my versions, so it is too optimistic. 3 of 6 on new notes is the honest number. The B4 results are my first reading with AI help; I am confirming them. |
-| Did a real student use it? | Not yet. The blind review form is online, but there are no answers yet. |
+| Did a real student use it? | Not yet. The blind review form is online, but no student answers yet. As a first test two AI models did the review (backup slide 15): they disagreed, 9 to 5 for the final version. |
 | What did AI do, and what did I do? | Claude helped with code, tests, the first reading of results and the slides. The idea, the five mistakes, the test notes and the final judgement are mine. |
 | What happens with a personal problem? | It can slip onto the agenda (T5, 1 of 3 runs). So the tool tells the student to read before sending and names HSLU support. It does not promise it cannot happen. |
 | What about names and privacy? | Email addresses, phone and student numbers are covered up. Names are not, they cannot be found reliably. The user guide says so. |
