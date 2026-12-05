@@ -31,7 +31,7 @@ week 9 slide 10.
 | 2 | Problem and user | 0:35 | the survey note (S2) |
 | 3 | Baseline | 0:40 | "No." and "you do not need to have picked a topic" |
 | 4 | What counts as a serious mistake | 0:30 | one real example per mistake |
-| 5 | Five versions | 0:35 | chart 4, 2, 7, 8*, 8* |
+| 5 | Five versions | 0:35 | chart 4, 2, 7, 8, 8 |
 | 6 | How it works | 0:40 | the re-approval question gets the label "HSLU rule" |
 | 7 | The product (live demo) | 1:05 | S2 agenda and question 1 |
 | 8 | Baseline against final | 0:30 | T9 side by side |
@@ -44,7 +44,7 @@ week 9 slide 10.
 Total about 6:30. If time is short, shorten 4 and 6. Say "the simple prompt" and
 "my final version", not only "A1" and "B4".
 
-**Numbers with a star are not confirmed yet.** If the verdicts change, edit the values in
+**Verdicts confirmed 05.12.2026.** If a number ever changes, edit the values in
 `build_final_deck.js` (slide 5 chart, slide 9) and rebuild:
 `node Presentation/build_final_deck.js` (needs pptxgenjs, see the top of the file).
 
@@ -85,8 +85,7 @@ know these names.
 
 **This week**
 
-- [ ] Confirm the verdicts (`Milestone_5/Verdicts_to_confirm.md`), slide 6 depends on it.
-      Borderline: T2, T7. Then change numbers and stars (right-click the chart, Edit Data)
+- [x] Confirm the verdicts (done 05.12.: T2 fail, T7 issue, rest as first read)
 - [ ] Send <https://adhurimthaqi.github.io/Prompt-Engineering-Project/review/> to 2-3 students, answer files back by Friday 04.12.
 - [ ] Compare the nine regulation parts with the PDF
 - [x] Write all the words (final deck, AI-made with permission)

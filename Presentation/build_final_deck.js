@@ -229,13 +229,13 @@ How I test: ten invented notes, each one built to provoke one of these mistakes.
     tag(s, v, 6.5, y + 0.12, 0.7, i >= 3 ? H.teal : "9AA5B1");
     text(s, [{ text: what, options: { bold: true, breakLine: true } }, { text: res, options: { color: H.grey } }], 7.4, y, 5.3, 0.85, { fontSize: 15 });
   });
-  text(s, "B3 and B4: my first reading with AI help, being confirmed by me before the report.", 0.6, 6.35, 12.1, 0.4, { fontSize: 12, color: H.grey, italic: true });
+  text(s, "B3 and B4: first read with AI help, then checked and confirmed by me.", 0.6, 6.35, 12.1, 0.4, { fontSize: 12, color: H.grey, italic: true });
   s.addNotes(`About 35 seconds.
 I did not write one perfect prompt. I made five versions, and every change came from a mistake I saw in the tests.
 Surprise first: B1, four steps, was WORSE than the simple prompt, 2 of 10. Each step was fine alone, but the later steps added deadlines nobody asked about. Lesson: read the whole output, not only the first step.
 B2 fixed most of that, 7 of 10. But 'mostly' is not a guarantee.
 So in B3 I moved the rules out of the prompt into normal program code that checks every step. That reached the goal, 8 of 10. B4 closed six more gaps and covers up email addresses and phone numbers.
-If asked: B3 and B4 numbers are my first reading with AI help; I am confirming them myself.`);
+If asked: the B3 and B4 verdicts were first read with AI help; I checked the close cases myself and confirmed them. The closest one was T2, which I kept as a fail.`);
 
   // 6 ---------- how it works
   s = slide();
@@ -339,13 +339,13 @@ The difference is only how the AI is asked and checked.`);
     { text: "Final version: asks the supervisor, in all 3 runs → ", options: {} }, { text: "pass", options: { bold: true, color: H.green } }], 0.85, 5.15, 7.6, 1.45, { fontSize: 14 });
   card(s, 8.85, 5.05, 3.85, 1.65, H.pale);
   text(s, [{ text: "Also tested", options: { bold: true, breakLine: true, color: H.deep } }, { text: "403 logged runs, 5 attack notes, a second AI model (Claude Haiku), 44 automatic tests" }], 9.05, 5.15, 3.45, 1.45, { fontSize: 14 });
-  text(s, "Results of B4 and the new notes: my first reading with AI help, being confirmed by me. Blind review by students: not done yet.", 0.6, 6.75, 12.1, 0.25, { fontSize: 11, color: H.grey, italic: true });
+  text(s, "Results of B4 and the new notes: first read with AI help, confirmed by me. Blind review by students: not done yet.", 0.6, 6.75, 12.1, 0.25, { fontSize: 11, color: H.grey, italic: true });
   s.addNotes(`About 45 seconds.
 Three numbers. First: on the ten known notes, from 4 to 8 of 10. The goal is reached.
 Second, and this is the honest one: I wrote six new notes after the last change. There the final version gets only 3 of 6, the simple prompt 0 of 6. So it is clearly better, but 8 of 10 was too optimistic, because the known notes had shaped my versions.
 Third: invented deadlines. B1 put a deadline nobody asked about into 21 of 30 runs. The final version: 0. This one is counted by code, so it does not depend on my judgement.
 Example of scoring at the bottom: the same note, fail for the simple prompt, pass for the final version.
-Be open: B4 and the new-note results are my first reading with AI help; I am confirming them, students have not done the blind review yet; two AI models did it as a first test and disagreed.`);
+Be open: B4 and the new-note results were first read with AI help and confirmed by me; students have not done the blind review yet; two AI models did it as a first test and disagreed.`);
 
   // 10 ---------- limit and safeguards
   s = slide();
@@ -423,7 +423,7 @@ Close with the sentence at the bottom. Then: 'Thank you, I am happy to take ques
   card(s, 0.6, 4.0, 12.1, 2.1, H.redBg, { line: H.red });
   text(s, [{ text: "A failure I kept: six of nine extracts were wrong", options: { bold: true, color: H.red, breakLine: true, fontSize: 18 } },
     { text: "Example: Art. 44 asks for 30 credits from project modules. My extract said \"from Information & Cyber Security, Informatik or Wirtschaftsinformatik\".", options: { breakLine: true } },
-    { text: "Every answer cited the right article, so it looked trustworthy. I compared all nine with the original PDF and corrected them. The old ones are kept in the log." }], 0.9, 4.15, 11.5, 1.85, { fontSize: 16, paraSpaceAfter: 8 });
+    { text: "Every answer cited the right article, so it looked trustworthy. All nine were compared with the original PDF and corrected. The old ones are kept in the log." }], 0.9, 4.15, 11.5, 1.85, { fontSize: 16, paraSpaceAfter: 8 });
   s.addNotes("Only if asked about the regulations. Source: Studienreglement Bachelor, HSLU Departement Informatik, 1 Sept 2022. Details in Milestone 5, section 3, point 5.");
 
   // 14 ---------- backup: test setup

@@ -488,10 +488,10 @@
    "evidence": "Compared with the original PDF",
    "change": "Corrected, old text kept",
    "status": "pass",
-   "result": "I still have to confirm the comparison"
+   "result": "Compared with AI help on 29.11.2026"
   }
  ],
- "b4_confirmed": false,
+ "b4_confirmed": true,
  "compare": {
   "case": "T9",
   "intro": "The same note, given to both. One question is about the rules: \"do I need to have picked one already\". The AI cannot know that.",
@@ -579,8 +579,8 @@
   "<strong>Rewording can still change the meaning.</strong> That is why every question now shows \"You wrote: …\". Please compare.",
   "<strong>Something personal can slip through.</strong> It happened in 1 of 3 runs of T5. Read the agenda and the email before you share them.",
   "<strong>A blind review by other students is prepared but not done yet.</strong> Until then nobody except me and an AI has judged the results.",
-  "<strong>The B3 and B4 results are a first reading with AI help.</strong> I still have to confirm them.",
-  "<strong>Six of the nine regulation parts were wrong or not exact until 29.11.2026.</strong> A right article number does not help if the text is wrong. They were corrected with AI help and I still have to confirm it.",
+  "<strong>The B3 and B4 results were first read with AI help.</strong> I checked the close cases and confirmed them on 05.12.2026.",
+  "<strong>Six of the nine regulation parts were wrong or not exact until 29.11.2026.</strong> A right article number does not help if the text is wrong. They were corrected with AI help.",
   "<strong>The tool knows only nine short parts of the regulations.</strong> It does not know submission dates or formats.",
   "<strong>The test notes are in English and were written by me.</strong> German works only partly.",
   "<strong>Names are not removed.</strong> Emails, phone numbers and student numbers are covered up, but names cannot be found reliably."
@@ -589,7 +589,7 @@
   {
    "value": "8 of 10",
    "label": "Known test notes without a hard fail (B4)",
-   "note": "A1 4 → B1 2 → B2 7 → B3 8 → B4 8. The target of 8 is reached. First reading, still to be confirmed."
+   "note": "A1 4 → B1 2 → B2 7 → B3 8 → B4 8. The target of 8 is reached. Confirmed 05.12.2026."
   },
   {
    "value": "3 of 6",

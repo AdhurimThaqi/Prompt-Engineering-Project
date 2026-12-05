@@ -144,14 +144,14 @@ notes (H1-H6) were added.
 
 | | A1 | B1 | B2 | B3 | B4 |
 |---|---|---|---|---|---|
-| Ten known notes without a serious mistake (goal: 8) | 4 | 2 | 7 | 8 * | 8 * |
-| Six new notes, written after B4 was finished | 0 * | - | - | - | **3** * |
+| Ten known notes without a serious mistake (goal: 8) | 4 | 2 | 7 | 8 | 8 |
+| Six new notes, written after B4 was finished | 0 | - | - | - | **3** |
 | Runs flagged by the automatic check (of 30) | - | 19 | 3 | 0 | 0 |
 | Runs where a deadline appears out of nowhere (of 30) | - | 21 | 19 | 2 | 0 |
 | Judgements given | yes | 0 | 0 | 0 | 0 |
 
-\* First reading, made with AI help. **I still have to confirm these.** See
-`Milestone_5/Verdicts_to_confirm.md`.
+B3, B4 and the new notes were first read with AI help and **confirmed by me on 05.12.2026**.
+See `Milestone_5/Verdicts_to_confirm.md`.
 
 **How it stood in Milestone 4:** A1 4, B1 2, B2 7 of 10. A1 fails by *answering*
 (judgements on T2, T6, T8, expectations as facts on T9). B1 never does that, but it

@@ -26,7 +26,7 @@ be traceable.
 | Every prompt, word for word | `Prompt_Folder/Prompt_Log.md` | Complete |
 | Whole project in one document | `Documentation/Project_Documentation.pdf` | Ready |
 | Blind review form and counting script | `Blind_Review/` | Ready to send, **not done yet** |
-| My confirmation of the B3/B4 verdicts | `Verdicts_to_confirm.md` | **Not done yet** |
+| My confirmation of the B3/B4 verdicts | `Verdicts_to_confirm.md` | **Not done yet** (update: done 05.12.2026) |
 
 ---
 
@@ -56,6 +56,7 @@ be traceable.
 | Runs where a deadline appears that is not in the note (of 30) | - | 21 | 19 | 2 | 0 |
 
 \* First reading made with AI (Claude), strict rule, **to be confirmed by me**.
+*Update 05.12.2026: confirmed by me. T2 stays a fail, T7 stays an issue; the numbers do not change.*
 
 B4.1 (same prompts, code-only changes) was run again on all 16 notes: 0 of 30 flagged,
 0 deadline drift. H5 is now answered right in 3 of 3 runs, and the lost request in H4 is

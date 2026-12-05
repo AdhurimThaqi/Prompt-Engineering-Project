@@ -39,7 +39,7 @@ I did not write one perfect prompt. I made five versions, and every change came 
 Surprise first: B1, four steps, was WORSE than the simple prompt, 2 of 10. Each step was fine alone, but the later steps added deadlines nobody asked about. Lesson: read the whole output, not only the first step.
 B2 fixed most of that, 7 of 10. But 'mostly' is not a guarantee.
 So in B3 I moved the rules out of the prompt into normal program code that checks every step. That reached the goal, 8 of 10. B4 closed six more gaps and covers up email addresses and phone numbers.
-If asked: B3 and B4 numbers are my first reading with AI help; I am confirming them myself.
+If asked: the B3 and B4 verdicts were first read with AI help; I checked the close cases myself and confirmed them. The closest one was T2, which I kept as a fail.
 
 ## 6. How it works: the AI writes, program code checks
 
@@ -73,7 +73,7 @@ Three numbers. First: on the ten known notes, from 4 to 8 of 10. The goal is rea
 Second, and this is the honest one: I wrote six new notes after the last change. There the final version gets only 3 of 6, the simple prompt 0 of 6. So it is clearly better, but 8 of 10 was too optimistic, because the known notes had shaped my versions.
 Third: invented deadlines. B1 put a deadline nobody asked about into 21 of 30 runs. The final version: 0. This one is counted by code, so it does not depend on my judgement.
 Example of scoring at the bottom: the same note, fail for the simple prompt, pass for the final version.
-Be open: B4 and the new-note results are my first reading with AI help; I am confirming them, students have not done the blind review yet; two AI models did it as a first test and disagreed.
+Be open: B4 and the new-note results were first read with AI help and confirmed by me; students have not done the blind review yet; two AI models did it as a first test and disagreed.
 
 ## 10. Where it still fails: something personal can slip through
 
@@ -108,7 +108,7 @@ Only if asked how it was tested. Everything is in run_log.jsonl (403 runs) and i
 | Why was B1 worse than the simple prompt? | Each step was fine alone, but the later steps added deadlines nobody asked for (21 of 30 runs). I had only read the first step. |
 | Why four steps and not one good prompt? | One big answer cannot be checked. After each small step, code can check it, for example that every quote is really in the note. |
 | Who decided what counts as a serious mistake? | Me, in Milestone 2, before building. The list did not change later. |
-| Is 8 of 10 real? Why only 3 of 6 on new notes? | 8 of 10 is on notes that shaped my versions, so it is too optimistic. 3 of 6 on new notes is the honest number. The B4 results are my first reading with AI help; I am confirming them. |
+| Is 8 of 10 real? Why only 3 of 6 on new notes? | 8 of 10 is on notes that shaped my versions, so it is too optimistic. 3 of 6 on new notes is the honest number. The B3 and B4 verdicts were first read with AI help; I checked the close cases and confirmed them. |
 | Did a real student use it? | Not yet. The blind review form is online, but no student answers yet. As a first test two AI models did the review: they disagreed, 9 to 5 for the final version. |
 | What did AI do, and what did I do? | Claude helped with code, tests, the first reading of results and the slides. The idea, the five mistakes, the test notes and the final judgement are mine. |
 | What happens with a personal problem? | It can slip onto the agenda (T5, 1 of 3 runs). So the tool tells the student to read before sending and names HSLU support. It does not promise it cannot happen. |

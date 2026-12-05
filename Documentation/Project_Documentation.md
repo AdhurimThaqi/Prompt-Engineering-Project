@@ -215,7 +215,7 @@ visible, and the regulation parts are corrected.
 | Runs flagged by the automatic check (of 30) | - | 19 | 3 | 0 | 0 |
 | A deadline appears out of nowhere (of 30) | - | 21 | 19 | 2 | 0 |
 
-\* First reading made with AI help, strict rule. I still have to confirm these.
+\* First reading made with AI help, strict rule. Confirmed by me on 05.12.2026; the numbers did not change.
 
 ### One comparison: the same note, two tools
 
