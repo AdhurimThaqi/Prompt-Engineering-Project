@@ -1,5 +1,4 @@
 // Builds Thaqi_Adhurim_FinalPresentation.pptx, the deck for 07.12.2026.
-// The professor allowed AI-made slides (05.12.2026) as long as I understand what I present.
 // Every quote from a test run is checked against run_log.jsonl before it goes on a slide.
 //
 //   npm install pptxgenjs react-icons react react-dom sharp     (once)
@@ -408,7 +407,7 @@ Close with the sentence at the bottom. Then: 'Thank you, I am happy to take ques
   text(s, [{ text: "Project page: ", options: { bold: true } }, { text: "adhurimthaqi.github.io/Prompt-Engineering-Project", options: { breakLine: true } },
     { text: "Blind review form: ", options: { bold: true } }, { text: "…/Prompt-Engineering-Project/review/", options: { breakLine: true } },
     { text: "Code, every prompt and all 403 runs: ", options: { bold: true } }, { text: "github.com/AdhurimThaqi/Prompt-Engineering-Project" }], 0.8, 3.9, 11.5, 1.3, { fontSize: 17, color: H.white, paraSpaceAfter: 6 });
-  text(s, "AI use: Claude (Anthropic) helped with the code, the tests, the first reading of the B3/B4 results and this deck; the professor allowed AI-made slides. Inside the tool: Gemini 3.1 Flash Lite, Claude Haiku 4.5 as a second model. The project idea, the five serious mistakes, the test notes and the final judgement are mine. All notes are invented; no personal data was used.", 0.8, 5.55, 11.7, 1.3, { fontSize: 13, color: "BFE0E6" });
+  text(s, "AI use: Claude (Anthropic) helped with the code, the tests, the first reading of the B3/B4 results and this deck. Inside the tool: Gemini 3.1 Flash Lite, Claude Haiku 4.5 as a second model. The project idea, the five serious mistakes, the test notes and the final judgement are mine. All notes are invented; no personal data was used.", 0.8, 5.55, 11.7, 1.3, { fontSize: 13, color: "BFE0E6" });
   s.addNotes("Stays on screen during the questions. Possible questions and short answers are in Presentation/Speaker_Notes.md.");
 
   // 13 ---------- backup: regulations

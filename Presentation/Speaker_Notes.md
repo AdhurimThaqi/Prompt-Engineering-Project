@@ -110,7 +110,7 @@ Only if asked how it was tested. Everything is in run_log.jsonl (403 runs) and i
 | Who decided what counts as a serious mistake? | Me, in Milestone 2, before building. The list did not change later. |
 | Is 8 of 10 real? Why only 3 of 6 on new notes? | 8 of 10 is on notes that shaped my versions, so it is too optimistic. 3 of 6 on new notes is the honest number. The B4 results are my first reading with AI help; I am confirming them. |
 | Did a real student use it? | Not yet. The blind review form is online, but there are no answers yet. |
-| What did AI do, and what did I do? | Claude helped with code, tests, the first reading of results and the slides (allowed by the professor). The idea, the five mistakes, the test notes and the final judgement are mine. |
+| What did AI do, and what did I do? | Claude helped with code, tests, the first reading of results and the slides. The idea, the five mistakes, the test notes and the final judgement are mine. |
 | What happens with a personal problem? | It can slip onto the agenda (T5, 1 of 3 runs). So the tool tells the student to read before sending and names HSLU support. It does not promise it cannot happen. |
 | What about names and privacy? | Email addresses, phone and student numbers are covered up. Names are not, they cannot be found reliably. The user guide says so. |
 | How do you know the regulations are right? | I compared all nine extracts with the official PDF. Six were wrong and are now corrected (backup slide 13). |
