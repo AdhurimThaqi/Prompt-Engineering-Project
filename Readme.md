@@ -193,7 +193,7 @@ Project/
 │   ├── checks.py                 automatic check of all logged runs
 │   └── run_m5.py, run_m4.py      start the big test runs
 ├── Blind_Review/                 form for other students (online: docs/review/), and the counting script
-├── Presentation/                 plan, deck to fill in, page without internet
+├── Presentation/                 final deck, speaker notes, plan, page without internet
 ├── docs/                         the web page
 │   ├── index.html                old design, with the old and the new content
 │   ├── m4/                       the page as it was in Milestone 4
@@ -261,7 +261,7 @@ Never put a key into a file or a notebook cell.
 | 3 · Baseline, workflow, prototype | 26.10.26 | Done |
 | 4 · Draft product and revision plan | 09.11.26 | Done |
 | 5 · Near-final product and evidence check | 30.11.26 | Ready, except the open points above |
-| 6 · Final presentation | 07.12.26, 10:55 | Next. [Plan](Presentation/Presentation_Plan.md) and deck layout are ready |
+| 6 · Final presentation | 07.12.26, 10:55 | Next. [Final deck](Presentation/Thaqi_Adhurim_FinalPresentation.pdf), [speaker notes](Presentation/Speaker_Notes.md), [plan](Presentation/Presentation_Plan.md) |
 | 7 · Final report | 17.12.26 | [Checklist](Documentation/Report_Checklist.md) |
 
 **Nothing was thrown away.** The older texts are kept as they were:

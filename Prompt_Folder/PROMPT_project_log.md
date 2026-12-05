@@ -219,7 +219,7 @@ Edge cases to build into the corpus:
 | 3 | Baseline, workflow design, first prototype | 26.10.26 | Done |
 | 4 | Draft product & revision plan | 09.11.26 | Done - B2, 90 test runs, revision plan D1-D9 |
 | 5 | Near-final product, evidence check | 30.11.26 | B3, B4, B4.1, new notes, second model, source check. Open: confirm verdicts, blind review |
-| 6 | Final presentation | 07.12.26, 10:55-11:05 | Deck layout ready, words and rehearsal open |
+| 6 | Final presentation | 07.12.26, 10:55-11:05 | Final deck ready (AI-made, allowed by the professor 05.12.), rehearsal open |
 | 7 | Final report (4-6 pages in the guideline, 1,500-2,000 words in syllabus V2, to ask) | 17.12.26, 23:55 | |
 
 ---

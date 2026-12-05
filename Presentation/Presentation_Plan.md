@@ -5,15 +5,53 @@
 
 | 10 minutes | Time |
 |---|---|
-| Talk and demo | 7:00 (plan for 6:40) |
+| Talk and demo | 7:00 (plan for 6:30) |
 | Questions | 2:00 |
 | Changeover | 1:00 |
 
 This replaces the older "5-6 minutes" (syllabus V1). Source: syllabus V2, schedule V1,
 week 9 slide 10.
 
-> **Course rule (week 9): "Don't use AI to write your slide text."** This file and the
-> deck have no slide text. The words are mine.
+> **Update 05.12.2026:** the professor allowed AI-made slides, as long as I understand
+> everything I present. The final deck was made with Claude. Every quote on it is checked
+> against `run_log.jsonl` by the build script. The AI use is named on slide 12.
+
+## Final deck (use this one)
+
+| File | What it is |
+|---|---|
+| `Thaqi_Adhurim_FinalPresentation.pptx` / `.pdf` | The final deck, 12 slides plus 2 backup. Speaker notes under each slide |
+| `Speaker_Notes.md` | The same notes as a list, plus likely questions with short answers |
+| `build_final_deck.js` | Builds the deck. It stops if a quote is not really in the run log |
+| `demo_offline.bat` | Double-click: shows the web page without internet |
+
+| # | Slide | Time | Example on the slide |
+|---|---|---|---|
+| 1 | Title | 0:10 | |
+| 2 | Problem and user | 0:35 | the survey note (S2) |
+| 3 | Baseline | 0:40 | "No." and "you do not need to have picked a topic" |
+| 4 | What counts as a serious mistake | 0:30 | one real example per mistake |
+| 5 | Five versions | 0:35 | chart 4, 2, 7, 8*, 8* |
+| 6 | How it works | 0:40 | the re-approval question gets the label "HSLU rule" |
+| 7 | The product (live demo) | 1:05 | S2 agenda and question 1 |
+| 8 | Baseline against final | 0:30 | T9 side by side |
+| 9 | Did it work? | 0:45 | 4 to 8, 0 to 3, 21 to 0 |
+| 10 | Where it still fails | 0:35 | T5 personal point on the agenda |
+| 11 | What I learned | 0:25 | |
+| 12 | Questions, links, AI use | - | stays up during questions |
+| 13-14 | Backup: regulations, what was tested | - | only if asked |
+
+Total about 6:30. If time is short, shorten 4 and 6. Say "the simple prompt" and
+"my final version", not only "A1" and "B4".
+
+**Numbers with a star are not confirmed yet.** If the verdicts change, edit the values in
+`build_final_deck.js` (slide 5 chart, slide 9) and rebuild:
+`node Presentation/build_final_deck.js` (needs pptxgenjs, see the top of the file).
+
+## Earlier plan (fill-in deck, before 05.12.)
+
+> **Course rule (week 9): "Don't use AI to write your slide text."** This was the rule
+> until the professor allowed AI-made slides on 05.12. The fill-in deck is kept.
 
 ## The files
 
@@ -51,12 +89,13 @@ know these names.
       Borderline: T2, T7. Then change numbers and stars (right-click the chart, Edit Data)
 - [ ] Send <https://adhurimthaqi.github.io/Prompt-Engineering-Project/review/> to 2-3 students, answer files back by Friday 04.12.
 - [ ] Compare the nine regulation parts with the PDF
-- [ ] Write all the words, delete fields that stay empty
+- [x] Write all the words (final deck, AI-made with permission)
+- [ ] Read every slide and its notes until I can explain it without reading
 - [ ] Rehearse with a clock at least twice, once in front of someone who does not know the project
 
 **Saturday / Sunday**
 
-- [ ] Save as `Thaqi_Adhurim_FinalPresentation.pptx` and as PDF (syllabus file name rule)
+- [x] Save as `Thaqi_Adhurim_FinalPresentation.pptx` and as PDF (syllabus file name rule)
 - [ ] Test `demo_offline.bat` with the wifi off
 - [ ] Check on ILIAS whether the slides must be uploaded, and until when
 
@@ -67,7 +106,7 @@ know these names.
 - [ ] Show the prepared page, do **not** rely on a live AI answer (week 9)
 - [ ] Look at people, do not read the slides
 
-## Questions that may come (my own answers)
+## Questions that may come (short answers in `Speaker_Notes.md`)
 
 | Question | Where the answer is |
 |---|---|
