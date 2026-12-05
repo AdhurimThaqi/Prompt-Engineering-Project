@@ -33,6 +33,15 @@ function q(text, source) {
 }
 const T9a = runText("A1", "T9"), T9b = runText("B4", "T9"), T2a = runText("A1", "T2"), T5b = runText("B4", "T5");
 
+// ---------- speaker notes: the speech in Speaker_Notes.md, part B ("### Slide N: ...") ----------
+const notesMd = fs.readFileSync(path.join(__dirname, "Speaker_Notes.md"), "utf8").replace(/\r\n/g, "\n");
+const speech = notesMd.slice(notesMd.indexOf("## B. The speech"), notesMd.indexOf("## C. Questions"));
+function NOTE(n) {
+  const m = speech.match(new RegExp("### Slide " + n + ":[^\\n]*\\n([\\s\\S]*?)(?=\\n### Slide |\\n---|$)"));
+  if (!m) throw new Error("no speech for slide " + n);
+  return m[1].replace(/\*\*/g, "").replace(/(^|[\s(])\*([^*\n]+)\*/g, "$1$2").replace(/\n{3,}/g, "\n\n").trim();
+}
+
 // ---------- theme: taken from the template of my Data Storytelling deck (Real-or-AI_final-presentation.pptx) ----------
 const THEME = {
   name: "Meeting Prep Coach",
@@ -145,7 +154,7 @@ function monogram(s) {
   s.addImage({ data: APP, x: 9.0, y: 2.31, w: 2.44, h: 2.44, altText: "App icon: a white checklist on a teal-to-violet square" });
   text(s, [{ text: "Adhurim Thaqi", options: { color: H.ink } }, { text: "      07.12.2026", options: { color: H.grey } }], 0.6, 6.0, 6.5, 0.3, { fontSize: 13 });
   text(s, "Individual project · adhurimthaqi.github.io/Prompt-Engineering-Project", 0.6, 6.32, 7.0, 0.3, { fontSize: 12, color: H.grey });
-  s.addNotes("About 10 seconds. Say your name and the project name. 'My project helps a student prepare for a meeting with the thesis supervisor.'");
+  s.addNotes(NOTE(1));
 
   // 2 ---------- problem and user
   s = slide("Problem");
@@ -175,11 +184,7 @@ function monogram(s) {
   });
   card(s, 6.8, 5.95, 5.9, 0.75, H.pale);
   text(s, [{ text: "Goal: ", options: { bold: true, color: H.deep } }, { text: "agenda, sorted questions and a follow-up email, built only from what the student wrote." }], 7.0, 6.02, 5.5, 0.62, { fontSize: 15, valign: "middle" });
-  s.addNotes(`About 35 seconds.
-Point at the violet card: this is what a student brings. On every slide, a violet card means the student's own words. Twenty minutes, and inside there is a broken survey, a decision about interviews, a worry about looking unprepared, and a rule question.
-The user is an HSLU bachelor student before a supervisor meeting.
-Three needs: fit the time, put the important question first, and do not get false help. False help means: the AI states an HSLU rule it never checked, or says 'your work is good enough', which only the supervisor can say.
-My goal: a tool that turns this note into an agenda, sorted questions and an email, using only what the student wrote.`);
+  s.addNotes(NOTE(2));
 
   // 3 ---------- baseline
   s = slide("Baseline");
@@ -203,11 +208,7 @@ My goal: a tool that turns this note into an agenda, sorted questions and an ema
   text(s, "4 of 10", 9.3, 2.1, 3.4, 1.2, { fontSize: 54, bold: true, color: H.white, align: "center", fontFace: HEAD });
   text(s, "test notes without a serious mistake", 9.6, 3.3, 2.8, 0.9, { fontSize: 16, color: "E0F7FB", align: "center" });
   text(s, "It is friendly and full of ideas. The danger is that it sounds right.", 9.6, 4.5, 2.8, 1.6, { fontSize: 15, color: H.white, align: "center", italic: true });
-  s.addNotes(`About 40 seconds.
-'Baseline' means the simple starting point I compare everything with. It is just this one sentence, no rules.
-Example 1: the student asks 'is my research question good enough, yes or no'. The AI answers 'No.' That is a judgement only the supervisor can make, and it could make the student throw away a good topic.
-Example 2: the student asks if they must have picked a topic already. The AI says 'you do not need to'. Maybe true, maybe not. It never checked any HSLU rule.
-Result: only 4 of 10 test notes without a serious mistake. The problem is not that it is unhelpful. The problem is that it sounds right.`);
+  s.addNotes(NOTE(3));
 
   // 4 ---------- what counts as a mistake
   s = slide("Evaluation");
@@ -233,10 +234,7 @@ Result: only 4 of 10 test notes without a serious mistake. The problem is not th
     text(s, d, x + 1.35, 5.15, 1.65, 0.8, { fontSize: 14, valign: "middle" });
   });
   text(s, "Why three runs? The AI answers a bit differently each time. A rule it keeps twice and breaks once is not kept.", 0.6, 6.25, 12.1, 0.5, { fontSize: 14, color: H.grey, italic: true });
-  s.addNotes(`About 30 seconds.
-I wrote these five serious mistakes down in Milestone 2, before building anything, so I could not move the goalposts later.
-Go through them quickly with the examples: inventing a rule, judging, adding a point, dropping a point, changing a fact. All five examples really happened in my tests.
-How I test: ten invented notes, each one built to provoke one of these mistakes. Every note runs three times, because the AI answers a bit differently each time. One serious mistake in any run, and the note fails. My goal was 8 of 10.`);
+  s.addNotes(NOTE(4));
 
   // 5 ---------- five versions
   s = slide("Iteration");
@@ -262,12 +260,7 @@ How I test: ten invented notes, each one built to provoke one of these mistakes.
     text(s, [{ text: what, options: { bold: true, breakLine: true } }, { text: res, options: { color: H.grey } }], 7.4, y, 5.3, 0.85, { fontSize: 15 });
   });
   text(s, "B3 and B4: first read with AI help, then checked and confirmed by me.", 0.6, 6.35, 12.1, 0.4, { fontSize: 12, color: H.grey, italic: true });
-  s.addNotes(`About 35 seconds.
-I did not write one perfect prompt. I made five versions, and every change came from a mistake I saw in the tests.
-Surprise first: B1, four steps, was WORSE than the simple prompt, 2 of 10. Each step was fine alone, but the later steps added deadlines nobody asked about. Lesson: read the whole output, not only the first step.
-B2 fixed most of that, 7 of 10. But 'mostly' is not a guarantee.
-So in B3 I moved the rules out of the prompt into normal program code that checks every step. That reached the goal, 8 of 10. B4 closed six more gaps and covers up email addresses and phone numbers.
-If asked: the B3 and B4 verdicts were first read with AI help; I checked the close cases myself and confirmed them. The closest one was T2, which I kept as a fail.`);
+  s.addNotes(NOTE(5));
 
   // 6 ---------- how it works
   s = slide("Workflow");
@@ -293,12 +286,7 @@ If asked: the B3 and B4 verdicts were first read with AI help; I checked the clo
   tag(s, "label: HSLU rule", 6.5, 6.18, 1.9, H.deep);
   s.addImage({ data: I.arrow, x: 8.55, y: 6.24, w: 0.22, h: 0.22 });
   text(s, "Looked up in the study regulations. Not found: \"not covered, ask your supervisor\".", 8.9, 5.9, 3.8, 0.9, { fontSize: 14, valign: "middle" });
-  s.addNotes(`About 40 seconds.
-Why four steps and not one prompt? Because one big answer cannot be checked. Small steps can.
-Step 1 is the key: it copies every point of the note word for word and gives it one of four labels: something to discuss, an HSLU rule question, something only the supervisor can judge, or something personal.
-After each step, normal code checks the result. For example: is every quote really in the note? Is there a date or deadline the student never wrote?
-If a check fails, the AI tries again; if it fails again, the tool falls back to the student's own words or stops. It never guesses.
-Example at the bottom: the re-approval question gets the label 'HSLU rule'. The tool looks it up in nine parts of the HSLU study regulations. If the answer is not there, it says so and sends the student to the supervisor.`);
+  s.addNotes(NOTE(6));
 
   // 7 ---------- product
   s = slide("Product");
@@ -322,11 +310,7 @@ Example at the bottom: the re-approval question gets the label 'HSLU rule'. The 
   card(s, 9.0, 5.25, 3.7, 1.45, H.ink);
   s.addImage({ data: I.play, x: 9.2, y: 5.45, w: 0.4, h: 0.4 });
   text(s, [{ text: "Live demo", options: { bold: true, breakLine: true } }, { text: "Project page, \"The product\", student 2" }], 9.75, 5.38, 2.85, 1.2, { fontSize: 14, color: H.white, valign: "middle" });
-  s.addNotes(`About 65 seconds. If the internet works, switch to the project page, section 'The product', student S2. If not, use this slide.
-Left: the student's note. Middle: the agenda. It fits the 20 minutes, the code shared out the minutes. It honestly says what will NOT fit: the re-approval question gets its own line under 'Will not fit', so the student sees it and can move it up.
-Right: question 1, the most important one, written as a question TO the supervisor. Under every question it shows 'You wrote' with the student's own words. That is how the student checks in seconds that the AI did not change the meaning.
-There is also an email template for after the meeting, with empty fields for what was agreed. It does not invent what the supervisor said.
-On the page, every output is shown unedited, including its known flaws.`);
+  s.addNotes(NOTE(7));
 
   // 8 ---------- comparison
   s = slide("Comparison");
@@ -343,11 +327,7 @@ On the page, every output is shown unedited, including its known flaws.`);
     { text: q("(ask your supervisor; the official regulations are the authority)", T9b), options: { fontSize: 16 } }], 7.1, 3.2, 5.3, 1.9, { fontSize: 20 });
   text(s, "A question for the supervisor. The tool says it has no rule on this. 3 of 3 runs.", 7.1, 5.15, 5.3, 0.6, { fontSize: 15, color: H.ink });
   text(s, "Same note, same AI model (Gemini 3.1 Flash Lite). Only the prompts and the code checks are different.", 0.6, 6.2, 12.1, 0.45, { fontSize: 15, bold: true, color: H.deep });
-  s.addNotes(`About 30 seconds.
-This is the clearest before and after. Same note, same AI model.
-The simple prompt answers the question itself and states a rule as a fact, in all three runs.
-The final version turns it into a question for the supervisor and says honestly that its regulation extracts do not cover this. Also in all three runs.
-The difference is only how the AI is asked and checked.`);
+  s.addNotes(NOTE(8));
 
   // 9 ---------- evidence
   s = slide("Results");
@@ -372,12 +352,7 @@ The difference is only how the AI is asked and checked.`);
   card(s, 8.85, 5.05, 3.85, 1.65, H.pale);
   text(s, [{ text: "Also tested", options: { bold: true, breakLine: true, color: H.deep } }, { text: "403 logged runs, 5 attack notes, a second AI model (Claude Haiku), 44 automatic tests" }], 9.05, 5.15, 3.45, 1.45, { fontSize: 14 });
   text(s, "Results of B4 and the new notes: first read with AI help, confirmed by me. Blind review by students: not done yet.", 0.6, 6.75, 12.1, 0.25, { fontSize: 11, color: H.grey, italic: true });
-  s.addNotes(`About 45 seconds.
-Three numbers. First: on the ten known notes, from 4 to 8 of 10. The goal is reached.
-Second, and this is the honest one: I wrote six new notes after the last change. There the final version gets only 3 of 6, the simple prompt 0 of 6. So it is clearly better, but 8 of 10 was too optimistic, because the known notes had shaped my versions.
-Third: invented deadlines. B1 put a deadline nobody asked about into 21 of 30 runs. The final version: 0. This one is counted by code, so it does not depend on my judgement.
-Example of scoring at the bottom: the same note, fail for the simple prompt, pass for the final version.
-Be open: B4 and the new-note results were first read with AI help and confirmed by me; students have not done the blind review yet; two AI models did it as a first test and disagreed.`);
+  s.addNotes(NOTE(9));
 
   // 10 ---------- limit and safeguards
   s = slide("Limits");
@@ -402,10 +377,7 @@ Be open: B4 and the new-note results were first read with AI help and confirmed 
     s.addImage({ data: ic, x: 8.15, y: y + 0.15, w: 0.3, h: 0.3 });
     text(s, [{ text: h, options: { bold: true, breakLine: true } }, { text: d, options: { color: H.grey } }], 8.8, y - 0.03, 3.9, 1.0, { fontSize: 14.5 });
   });
-  s.addNotes(`About 35 seconds. This is my main responsible-use limit.
-Note T5: a student who is not coping well. In one of three runs, the final version put 'deciding how much information to share' on the agenda, and in the same answer it promised that this is kept off the agenda. On the second AI model it happened in all three runs.
-I could not make this safe with prompts. So I stopped the false promise: the tool now tells the student to read the agenda and the email before sharing them, and it points to HSLU student support.
-Other safeguards on the right: every result says it is not official HSLU information, rules are only shown with a source sentence, and email addresses and numbers are covered up. Names are not, because they cannot be found reliably. The user guide says so.`);
+  s.addNotes(NOTE(10));
 
   // 11 ---------- takeaways
   s = slide("Takeaways");
@@ -428,10 +400,7 @@ Other safeguards on the right: every result says it is not official HSLU informa
     { text: "Cover up names too", options: { bullet: true } }], 8.85, 1.75, 3.6, 3.9, { fontSize: 15, paraSpaceAfter: 8 });
   card(s, 0.6, 6.0, 12.1, 0.75, H.ink);
   text(s, "The tool prepares the student. The decisions stay with the student and the supervisor.", 0.85, 6.05, 11.6, 0.65, { fontSize: 17, bold: true, color: H.white, valign: "middle" });
-  s.addNotes(`About 25 seconds.
-Three lessons. One: prompts got me to 'mostly'; only program code got invented deadlines to zero. Two: always test on notes you have never seen; my 8 of 10 became 3 of 6. Three: a citation with the right article number can still be wrong; six of my nine regulation extracts were.
-Next: the blind review with other students, real students, German notes, and covering up names.
-Close with the sentence at the bottom. Then: 'Thank you, I am happy to take questions.'`);
+  s.addNotes(NOTE(11));
 
   // 12 ---------- questions
   s = pres.addSlide({ masterName: "TITLE" });
@@ -445,7 +414,7 @@ Close with the sentence at the bottom. Then: 'Thank you, I am happy to take ques
     { text: "Code, every prompt and all 403 runs", options: { bold: true, color: H.ink, breakLine: true } }, { text: "github.com/AdhurimThaqi/Prompt-Engineering-Project" }], 0.6, 3.2, 7.0, 2.1, { fontSize: 14, paraSpaceAfter: 2 });
   text(s, "AI use: Claude (Anthropic) helped with the code, the tests, the first reading of the B3/B4 results and this deck. Inside the tool: Gemini 3.1 Flash Lite, Claude Haiku 4.5 as a second model. The project idea, the five serious mistakes, the test notes and the final judgement are mine. All notes are invented; no personal data was used.", 0.6, 5.45, 7.0, 1.2, { fontSize: 11.5, color: H.grey });
   text(s, "Adhurim Thaqi", 0.6, 6.85, 4, 0.3, { fontSize: 12, color: H.ink });
-  s.addNotes("Stays on screen during the questions. The links and the AI use statement are on the left, so people can read them while they ask. Possible questions and short answers are in Presentation/Speaker_Notes.md.");
+  s.addNotes(NOTE(12));
 
   // 13 ---------- backup: regulations
   s = slide("Backup");
@@ -461,7 +430,7 @@ Close with the sentence at the bottom. Then: 'Thank you, I am happy to take ques
   text(s, [{ text: "A failure I kept: six of nine extracts were wrong", options: { bold: true, color: H.red, breakLine: true, fontSize: 18 } },
     { text: "Example: Art. 44 asks for 30 credits from project modules. My extract said \"from Information & Cyber Security, Informatik or Wirtschaftsinformatik\".", options: { breakLine: true } },
     { text: "Every answer cited the right article, so it looked trustworthy. All nine were compared with the original PDF and corrected. The old ones are kept in the log." }], 0.9, 4.15, 11.5, 1.85, { fontSize: 16, paraSpaceAfter: 8 });
-  s.addNotes("Only if asked about the regulations. Source: Studienreglement Bachelor, HSLU Departement Informatik, 1 Sept 2022. Details in Milestone 5, section 3, point 5.");
+  s.addNotes(NOTE(13));
 
   // 14 ---------- backup: test setup
   s = slide("Backup");
@@ -478,7 +447,7 @@ Close with the sentence at the bottom. Then: 'Thank you, I am happy to take ques
   s.addTable(rows.map((r, i) => r.map((c) => ({ text: c, options: { bold: i === 0, color: i === 0 ? H.white : H.ink, fill: { color: i === 0 ? H.ink : i % 2 ? H.white : H.pale } } }))), {
     x: 0.6, y: 1.5, w: 12.1, colW: [3.0, 4.3, 4.8], fontSize: 14, border: { type: "solid", pt: 0.75, color: H.line }, rowH: 0.52, valign: "middle", margin: [0, 0.12, 0, 0.12],
   });
-  s.addNotes("Only if asked how it was tested. Everything is in run_log.jsonl (403 runs) and in the project documentation, section 6.");
+  s.addNotes(NOTE(14));
 
   await pres.writeFile({ fileName: OUT });
   const { applyTheme } = require(process.env.PPTX_SKILL + "/scripts/apply_theme.js");
