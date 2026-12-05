@@ -12,7 +12,7 @@ About 10 seconds. Say your name and the project name. 'My project helps a studen
 ## 2. Before a thesis meeting, the notes are a mess
 
 About 35 seconds.
-Point at the yellow note: this is what a student brings. Twenty minutes, and inside there is a broken survey, a decision about interviews, a worry about looking unprepared, and a rule question.
+Point at the violet card: this is what a student brings. On every slide, a violet card means the student's own words. Twenty minutes, and inside there is a broken survey, a decision about interviews, a worry about looking unprepared, and a rule question.
 The user is an HSLU bachelor student before a supervisor meeting.
 Three needs: fit the time, put the important question first, and do not get false help. False help means: the AI states an HSLU rule it never checked, or says 'your work is good enough', which only the supervisor can say.
 My goal: a tool that turns this note into an agenda, sorted questions and an email, using only what the student wrote.
@@ -89,9 +89,9 @@ Three lessons. One: prompts got me to 'mostly'; only program code got invented d
 Next: the blind review with other students, real students, German notes, and covering up names.
 Close with the sentence at the bottom. Then: 'Thank you, I am happy to take questions.'
 
-## 12. Thank you. Questions?
+## 12. Thank you. (Questions & discussion)
 
-Stays on screen during the questions. Possible questions and short answers are in Presentation/Speaker_Notes.md.
+Stays on screen during the questions. The links and the AI use statement are on the left, so people can read them while they ask. Possible questions and short answers are in Presentation/Speaker_Notes.md.
 
 ## 13. Backup: how the tool answers questions about HSLU rules
 

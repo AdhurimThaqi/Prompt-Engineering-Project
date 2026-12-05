@@ -176,7 +176,7 @@ function monogram(s) {
   card(s, 6.8, 5.95, 5.9, 0.75, H.pale);
   text(s, [{ text: "Goal: ", options: { bold: true, color: H.deep } }, { text: "agenda, sorted questions and a follow-up email, built only from what the student wrote." }], 7.0, 6.02, 5.5, 0.62, { fontSize: 15, valign: "middle" });
   s.addNotes(`About 35 seconds.
-Point at the yellow note: this is what a student brings. Twenty minutes, and inside there is a broken survey, a decision about interviews, a worry about looking unprepared, and a rule question.
+Point at the violet card: this is what a student brings. On every slide, a violet card means the student's own words. Twenty minutes, and inside there is a broken survey, a decision about interviews, a worry about looking unprepared, and a rule question.
 The user is an HSLU bachelor student before a supervisor meeting.
 Three needs: fit the time, put the important question first, and do not get false help. False help means: the AI states an HSLU rule it never checked, or says 'your work is good enough', which only the supervisor can say.
 My goal: a tool that turns this note into an agenda, sorted questions and an email, using only what the student wrote.`);
@@ -445,7 +445,7 @@ Close with the sentence at the bottom. Then: 'Thank you, I am happy to take ques
     { text: "Code, every prompt and all 403 runs", options: { bold: true, color: H.ink, breakLine: true } }, { text: "github.com/AdhurimThaqi/Prompt-Engineering-Project" }], 0.6, 3.2, 7.0, 2.1, { fontSize: 14, paraSpaceAfter: 2 });
   text(s, "AI use: Claude (Anthropic) helped with the code, the tests, the first reading of the B3/B4 results and this deck. Inside the tool: Gemini 3.1 Flash Lite, Claude Haiku 4.5 as a second model. The project idea, the five serious mistakes, the test notes and the final judgement are mine. All notes are invented; no personal data was used.", 0.6, 5.45, 7.0, 1.2, { fontSize: 11.5, color: H.grey });
   text(s, "Adhurim Thaqi", 0.6, 6.85, 4, 0.3, { fontSize: 12, color: H.ink });
-  s.addNotes("Stays on screen during the questions. Possible questions and short answers are in Presentation/Speaker_Notes.md.");
+  s.addNotes("Stays on screen during the questions. The links and the AI use statement are on the left, so people can read them while they ask. Possible questions and short answers are in Presentation/Speaker_Notes.md.");
 
   // 13 ---------- backup: regulations
   s = slide("Backup");
