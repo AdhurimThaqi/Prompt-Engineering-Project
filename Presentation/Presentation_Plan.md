@@ -12,7 +12,7 @@
 This replaces the older "5-6 minutes" (syllabus V1). Source: syllabus V2, schedule V1,
 week 9 slide 10.
 
-> **Update 05.12.2026:** the professor allowed AI-made slides, as long as I understand
+> **Update 05.12.2026:**
 > everything I present. The final deck was made with Claude. Every quote on it is checked
 > against `run_log.jsonl` by the build script. The AI use is named on slide 12.
 
